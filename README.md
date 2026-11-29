@@ -51,7 +51,7 @@
 
 Redrawn every day from [heyresearch.xyz](https://heyresearch.xyz)'s public API. Browsing HEY needs no wallet, and nothing on it is for sale.
 
-**Base:** [heyresearch.xyz/base](https://heyresearch.xyz/base) lists 131 Base builders, each checked by hand with the source for its Base evidence; each one's latest ship is read every day from its GitHub releases. Robinhood Chain stays home; daily tracking of Base starts in early December.
+**Base:** [heyresearch.xyz/base](https://heyresearch.xyz/base) lists 259 Base builders, each checked by hand with the source for its Base evidence; each one's latest ship is read every day from its GitHub releases. Robinhood Chain stays home; daily tracking of Base starts in early December.
 
 ## Security credits
 
@@ -180,7 +180,7 @@ on your repository, and we report there.
 | --- | --- |
 | [EqualFiLabs/statics-sdk](https://github.com/EqualFiLabs/statics-sdk/pull/47) | fix(config): read the protocol manifest from the parent repository |
 | [EqualFiLabs/statics-sdk](https://github.com/EqualFiLabs/statics-sdk/pull/46) | fix(fees): route unavailable basket-staker share to treasury when POL share is zero |
-| [millw14/merrymen](https://github.com/millw14/merrymen/pull/388) | Add the MIT LICENSE file that package.json declares |
+| [Merrymen-Labs/merrymen](https://github.com/Merrymen-Labs/merrymen/pull/388) | Add the MIT LICENSE file that package.json declares |
 | [priors-agents/priors](https://github.com/priors-agents/priors/pull/28) | Drop the OrdoFi RPC (domain gone) and fix the skill's explorer link |
 | [ethereum-lists/chains](https://github.com/ethereum-lists/chains/pull/8997) | Remove unresolvable OrdoFi RPC from Robinhood Chain (eip155-4663) |
 | [beefyfinance/beefy-api](https://github.com/beefyfinance/beefy-api/pull/1975) | fix(robinhood): drop the OrdoFi RPC, which no longer resolves |
@@ -288,7 +288,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,273 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **189** are tied to **87 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,310 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **193** are tied to **88 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
