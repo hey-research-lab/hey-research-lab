@@ -6,8 +6,8 @@
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace";
 export const THEMES = {
-  dark: { bg: '#0B0E11', panel: '#14181D', line: '#272D35', ink: '#E9ECF0', sec: '#94A0AD', faint: '#3A424D', lime: '#C2FB03', limeSoft: 'rgba(194,251,3,0.16)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.18)', baseInk: '#7D93FF' },
-  light: { bg: '#F5F6F8', panel: '#FFFFFF', line: '#DDE1E7', ink: '#0B0E11', sec: '#535B66', faint: '#C5CBD3', lime: '#4F7A00', limeSoft: 'rgba(79,122,0,0.14)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.08)', baseInk: '#0000FF' },
+  dark: { bg: '#0B0E11', panel: '#14181D', line: '#272D35', ink: '#E9ECF0', sec: '#94A0AD', faint: '#3A424D', lime: '#C2FB03', limeSoft: 'rgba(194,251,3,0.16)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.18)', baseText: '#E9ECF0' },
+  light: { bg: '#F5F6F8', panel: '#FFFFFF', line: '#DDE1E7', ink: '#0B0E11', sec: '#535B66', faint: '#C5CBD3', lime: '#4F7A00', limeSoft: 'rgba(79,122,0,0.14)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.08)', baseText: '#0000FF' },
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clip = (s, max) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
@@ -402,11 +402,13 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
 <rect x="48" y="50" width="14" height="14" rx="3" fill="${t.lime}"/>
 <text x="72" y="63" font-family="${MONO}" font-size="14" letter-spacing="3" fill="${t.ink}">HEY RESEARCH LAB<tspan class="k" fill="${t.lime}"> _</tspan></text>
 <text x="48" y="128" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">The public record of building</text>
-<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">on <tspan fill="${t.lime}">Robinhood Chain</tspan> and <tspan fill="${t.baseInk}">Base.</tspan></text>
+<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}" textLength="500" lengthAdjust="spacingAndGlyphs">on <tspan fill="${t.lime}">Robinhood Chain</tspan> and</text>
+<rect x="560" y="142" width="138" height="56" rx="9" fill="${t.base}"/>
+<text x="572" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="#FFFFFF" textLength="114" lengthAdjust="spacingAndGlyphs">Base.</text>
 <text x="48" y="226" font-family="${FONT}" font-size="19" fill="${t.sec}">Every ship with its source. Price is context, never the verdict.</text>
 <text x="48" y="254" font-family="${FONT}" font-size="19" fill="${t.sec}">${esc(`Each chain counted on its own, never added · free, no wallet.`)}</text>
 ${chip(48, 'Robinhood Chain', homeSub, t.lime, t.limeSoft)}
-${chip(48 + homeW + 12, 'Base', baseLine ? ` · ${baseLine.replace(' on Base', '')}` : ' · first chain added', t.baseInk, t.baseSoft)}
+${chip(48 + homeW + 12, 'Base', baseLine ? ` · ${baseLine.replace(' on Base', '')}` : ' · first chain added', t.base, t.baseSoft)}
 <text x="${gridRight}" y="63" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.lime}">ROBINHOOD CHAIN · BUILDERS SHIPPING · 14 DAYS</text>
 <text x="${gridRight}" y="84" text-anchor="end" font-family="${FONT}" font-size="13" fill="${t.sec}">one square, five builders who shipped that day</text>
 <line x1="${gridLeft - 4}" x2="${gridRight + 4}" y1="${base + 4}" y2="${base + 4}" stroke="${t.line}"/>
@@ -533,20 +535,24 @@ export function baseLive({ byChain, items, total }, theme) {
   // The activity status of every page on Base, read from the listing itself.
   const read = Array.isArray(items) && items.length > 0 && items.length === total;
   const counts = STATUS_WORDS.map(([code, word]) => ({ code, word, count: read ? items.filter((p) => p.activityStatus === code).length : 0 }));
-  const shade = { SHIPPING: 1, ACTIVE: 0.66, QUIET: 0.38 };
+  const BLUE = new Set(['SHIPPING', 'ACTIVE', 'QUIET']);
+  const mark = (code, x, y, w, h, r, extra = '') => {
+    if (code === 'SHIPPING') return `<rect ${extra} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${t.base}"`;
+    if (code === 'ACTIVE') return `<rect ${extra} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#hatch-${theme})" stroke="${t.base}" stroke-width="1.5"`;
+    if (code === 'QUIET') return `<rect ${extra} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${t.panel}" stroke="${t.base}" stroke-width="1.5"`;
+    return `<rect ${extra} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${code === 'DORMANT' ? t.faint : t.line}"`;
+  };
   const barX = 500, barW = 660, barY = 128, barH = 30;
   let x = barX;
   const segs = read ? counts.filter((c) => c.count > 0).map((c, i) => {
     const sw = (c.count / total) * barW;
-    const fill = shade[c.code] ? t.baseInk : c.code === 'DORMANT' ? t.faint : t.line;
-    const seg = `<rect class="s" style="animation-delay:${(i * 0.12).toFixed(2)}s" x="${x.toFixed(1)}" y="${barY}" width="${Math.max(sw - 2, 1).toFixed(1)}" height="${barH}" rx="4" fill="${fill}" opacity="${shade[c.code] ?? 1}"><title>${esc(`${c.word}: ${n(c.count)}`)}</title></rect>`;
+    const seg = `${mark(c.code, x.toFixed(1), barY, Math.max(sw - 2, 1).toFixed(1), barH, 4, `class="s" style="animation-delay:${(i * 0.12).toFixed(2)}s"`)}><title>${esc(`${c.word}: ${n(c.count)}`)}</title></rect>`;
     x += sw;
     return seg;
   }).join('') : `<text x="${barX}" y="${barY + 20}" font-family="${FONT}" font-size="15" fill="${t.sec}">Activity on Base: not read</text>`;
   const legend = read ? counts.map((c, i) => {
     const lx = barX + i * 134;
-    const fill = shade[c.code] ? t.baseInk : c.code === 'DORMANT' ? t.faint : t.line;
-    return `<rect x="${lx}" y="${barY + 48}" width="12" height="12" rx="3" fill="${fill}" opacity="${shade[c.code] ?? 1}"/><text x="${lx + 18}" y="${barY + 58}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(c.word)}</text><text x="${lx + 18}" y="${barY + 80}" font-family="${FONT}" font-size="18" font-weight="700" fill="${t.ink}">${esc(n(c.count))}</text>`;
+    return `${mark(c.code, lx, barY + 48, 12, 12, 3)}/><text x="${lx + 18}" y="${barY + 58}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(c.word)}</text><text x="${lx + 18}" y="${barY + 80}" font-family="${FONT}" font-size="18" font-weight="700" fill="${t.ink}">${esc(n(c.count))}</text>`;
   }).join('') : '';
 
   // The newest Base ships: the listing is newest counted ship first. Only Base builders: a page published on Base alone, or
@@ -574,10 +580,12 @@ export function baseLive({ byChain, items, total }, theme) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>.s{transform-box:fill-box;transform-origin:left;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}.r{animation:in .7s ease-out both}@keyframes in{from{opacity:0;transform:translateY(6px)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
-<text x="40" y="50" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.baseInk}">BASE · LIVE ON HEY</text>
+<defs><pattern id="hatch-${theme}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${t.panel}"/><rect width="3" height="6" fill="${t.base}"/></pattern></defs>
+<rect x="40" y="39" width="12" height="12" rx="3" fill="${t.base}"/>
+<text x="60" y="50" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.baseText}">BASE · LIVE ON HEY</text>
 <text x="40" y="78" font-family="${FONT}" font-size="15" fill="${t.sec}">Robinhood Chain stays home. Each chain is counted on its own, with its own Verified Builders; the two are never added.</text>
 ${tile(home, 'Robinhood Chain', 'home', 108, t.lime, t.lime)}
-${tile(base, 'Base', 'added, public since 28 Nov 2026', 256, t.baseInk, t.baseInk)}
+${tile(base, 'Base', 'added, public since 28 Nov 2026', 256, t.base, t.baseText)}
 <text x="${barX}" y="${barY - 14}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(read ? `Activity status of the ${n(total)} pages on Base` : 'Activity status on Base')}</text>
 ${segs}
 ${legend}
