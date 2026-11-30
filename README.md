@@ -94,7 +94,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </a>
 
 <details>
-<summary><b>Published advisories we found (42)</b></summary>
+<summary><b>Published advisories we found (43)</b></summary>
 
 | Project | Advisory | Severity | Our credit |
 | --- | --- | --- | --- |
@@ -140,6 +140,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 | [Rheilon](https://github.com/rheilonfinance/rheilon-contracts) | [GHSA-fq8r-2cgq-j3gg](https://github.com/rheilonfinance/rheilon-contracts/security/advisories/GHSA-fq8r-2cgq-j3gg): in an open crew a newcomer's money could be traded in the same second it arrived, with no cool-off, by whoever held the voting shares | Medium | Reporter · fixed and deployed in v2 within a day |
 | [Rheilon](https://github.com/rheilonfinance/rheilon-contracts) | [GHSA-3chj-vh32-38qv](https://github.com/rheilonfinance/rheilon-contracts/security/advisories/GHSA-3chj-vh32-38qv): the cool-off started once and never started over when share weight left, so a proposal made ready inside one transaction ran 12 hours later with no exit window | Medium | Reporter · fixed and deployed in v2 within a day |
 | [Cirrava](https://github.com/cirrava/cirrava-xyz) | [GHSA-7hw7-pqjf-gcxx](https://github.com/cirrava/cirrava-xyz/security/advisories/GHSA-7hw7-pqjf-gcxx): StockOracle never read the Stock Token's `oraclePaused()` flag, so an answer published while Robinhood processes a corporate action was used as Fresh for borrowing and liquidation | Low | Reporter · fixed in v2 within the hour |
+| [Sigil](https://github.com/SeierkDeveloper/Sigil) | [GHSA-fqh9-xcrq-cgpg](https://github.com/SeierkDeveloper/Sigil/security/advisories/GHSA-fqh9-xcrq-cgpg): a review Sigil asked for. A token cap kept the form's default 18 decimals, so a "50 USDG" cap became 50 trillion on chain (Medium); every listed contract or token was a recipient on chain, and `transferIdentity` could name a new owner who never agreed (Low) | Medium | Reporter · fixed about two hours after the report, before the contracts went live |
 
 </details>
 
@@ -161,7 +162,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </details>
 
 <!-- NOTPUBLIC:START -->
-As of 27 November, 106 more advisories we filed on GitHub are not public yet, and more reports went by email or direct
+As of 27 November, 105 more advisories we filed on GitHub are not public yet, and more reports went by email or direct
 message. We name none of them until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
 
