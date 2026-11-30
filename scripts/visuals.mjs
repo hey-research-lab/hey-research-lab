@@ -6,8 +6,8 @@
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace";
 export const THEMES = {
-  dark: { bg: '#0B0E11', panel: '#14181D', line: '#272D35', ink: '#E9ECF0', sec: '#94A0AD', faint: '#3A424D', lime: '#C2FB03', limeSoft: 'rgba(194,251,3,0.16)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.18)' },
-  light: { bg: '#F5F6F8', panel: '#FFFFFF', line: '#DDE1E7', ink: '#0B0E11', sec: '#535B66', faint: '#C5CBD3', lime: '#4F7A00', limeSoft: 'rgba(79,122,0,0.14)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.08)' },
+  dark: { bg: '#0B0E11', panel: '#14181D', line: '#272D35', ink: '#E9ECF0', sec: '#94A0AD', faint: '#3A424D', lime: '#C2FB03', limeSoft: 'rgba(194,251,3,0.16)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.18)', baseInk: '#7D93FF' },
+  light: { bg: '#F5F6F8', panel: '#FFFFFF', line: '#DDE1E7', ink: '#0B0E11', sec: '#535B66', faint: '#C5CBD3', lime: '#4F7A00', limeSoft: 'rgba(79,122,0,0.14)', base: '#0000FF', baseSoft: 'rgba(0,0,255,0.08)', baseInk: '#0000FF' },
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const clip = (s, max) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
@@ -364,7 +364,7 @@ ${weekBars}
  * one square for every five builders HEY read shipping that day (rounded up), today's column lighter while it is read.
  * Complete at rest: the squares only rise in.
  */
-export function hero({ chain, builders, pages, baseBuilders }, theme) {
+export function hero({ chain, builders, pages, baseChain }, theme) {
   const t = THEMES[theme];
   const w = 1200, h = 380;
   const days = (chain.days ?? []).filter((d) => Number.isFinite(d.buildersShipping)).slice(-14);
@@ -392,19 +392,21 @@ export function hero({ chain, builders, pages, baseBuilders }, theme) {
 <circle cx="${x + 20}" cy="318" r="4.5" fill="${accent}"/>
 <text x="${x + 34}" y="323" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(label)}<tspan font-weight="400" fill="${t.sec}">${esc(sub)}</tspan></text></g>`;
   };
-  const homeW = 24 + 'Robinhood Chain'.length * 8.6 + ' · home'.length * 7.2 + 16;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building on Robinhood Chain and Base, every ship with its source. ${n(builders)} teams proven building, ${n(pages)} project pages. Robinhood Chain is home; Base is the first chain added${Number.isFinite(baseBuilders) ? `, with ${n(baseBuilders)} builders checked by hand` : ''}.`)}">
+  const homeSub = ` · home · ${n(builders)} Verified Builders`;
+  const homeW = 24 + 'Robinhood Chain'.length * 8.6 + homeSub.length * 7.2 + 16;
+  const baseLine = Number.isFinite(baseChain?.verifiedBuilders) ? `${n(baseChain.verifiedBuilders)} Verified Builders on Base` : null;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building on Robinhood Chain and Base, every ship with its source. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages. Base${baseLine ? `: ${baseLine}` : ', the first chain added'}. Each chain is counted on its own.`)}">
 <style>.q{transform-box:fill-box;transform-origin:bottom;animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:scaleY(.2)}}.k{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="16" fill="${t.bg}"/>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="15.5" fill="none" stroke="${t.line}"/>
 <rect x="48" y="50" width="14" height="14" rx="3" fill="${t.lime}"/>
 <text x="72" y="63" font-family="${MONO}" font-size="14" letter-spacing="3" fill="${t.ink}">HEY RESEARCH LAB<tspan class="k" fill="${t.lime}"> _</tspan></text>
 <text x="48" y="128" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">The public record of building</text>
-<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">on <tspan fill="${t.lime}">Robinhood Chain</tspan> and <tspan fill="${t.base}">Base.</tspan></text>
+<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">on <tspan fill="${t.lime}">Robinhood Chain</tspan> and <tspan fill="${t.baseInk}">Base.</tspan></text>
 <text x="48" y="226" font-family="${FONT}" font-size="19" fill="${t.sec}">Every ship with its source. Price is context, never the verdict.</text>
-<text x="48" y="254" font-family="${FONT}" font-size="19" fill="${t.sec}">${esc(`${n(builders)} teams proven building · ${n(pages)} project pages · free, no wallet.`)}</text>
-${chip(48, 'Robinhood Chain', ' · home', t.lime, t.limeSoft)}
-${chip(48 + homeW + 12, 'Base', Number.isFinite(baseBuilders) ? ` · ${n(baseBuilders)} builders, checked by hand` : ' · first chain added', t.base, t.baseSoft)}
+<text x="48" y="254" font-family="${FONT}" font-size="19" fill="${t.sec}">${esc(`Each chain counted on its own, never added · free, no wallet.`)}</text>
+${chip(48, 'Robinhood Chain', homeSub, t.lime, t.limeSoft)}
+${chip(48 + homeW + 12, 'Base', baseLine ? ` · ${baseLine.replace(' on Base', '')}` : ' · first chain added', t.baseInk, t.baseSoft)}
 <text x="${gridRight}" y="63" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.lime}">ROBINHOOD CHAIN · BUILDERS SHIPPING · 14 DAYS</text>
 <text x="${gridRight}" y="84" text-anchor="end" font-family="${FONT}" font-size="13" fill="${t.sec}">one square, five builders who shipped that day</text>
 <line x1="${gridLeft - 4}" x2="${gridRight + 4}" y1="${base + 4}" y2="${base + 4}" stroke="${t.line}"/>
@@ -418,7 +420,7 @@ ${cols}
  * The launchpads HEY credits by name, A to Z (never ordered by a count): what HEY reads from each, and how many published
  * project pages on HEY were launched there, read live; then the launch factories HEY indexes in all.
  */
-export function launchpads({ pads, factories }, theme) {
+export function launchpads({ pads, factories, credited }, theme) {
   const t = THEMES[theme];
   const w = 1200, h = 340, top = 96, gap = 18, tw = (w - 80 - gap * (pads.length - 1)) / pads.length, th = 178;
   const tiles = pads.map((p, i) => {
@@ -438,12 +440,15 @@ ${lines.map((line, j) => `<text x="${x + 22}" y="${top + 72 + j * 19}" font-fami
 <text x="${x + 22}" y="${top + th - 20}" font-family="${FONT}" font-size="26" font-weight="700" letter-spacing="-0.5" fill="${t.lime}">${Number.isFinite(p.pages) ? esc(n(p.pages)) : 'not read'}</text>
 <text x="${x + tw - 20}" y="${top + th - 22}" text-anchor="end" font-family="${FONT}" font-size="13" fill="${t.sec}">published pages on HEY launched here</text></g>`;
   }).join('\n');
-  const tail = Number.isFinite(factories) ? `${n(factories)} launch factories indexed in all` : 'Launch factories indexed: not read';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`Launchpads HEY credits on Robinhood Chain, A to Z: ${pads.map((p) => `${p.name}, ${Number.isFinite(p.pages) ? n(p.pages) : 'not read'} published pages`).join('; ')}. ${tail}.`)}">
+  const tail = [
+    Number.isFinite(credited) ? `${n(credited)} launchpads credited in the Token Passport` : null,
+    Number.isFinite(factories) ? `${n(factories)} launch factories indexed in all` : 'Launch factories indexed: not read',
+  ].filter(Boolean).join(' · ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`Three launchpads whose launches HEY reads closely on Robinhood Chain, A to Z: ${pads.map((p) => `${p.name}, ${Number.isFinite(p.pages) ? n(p.pages) : 'not read'} published pages`).join('; ')}. ${tail}.`)}">
 <style>.t{animation:in .7s ease-out both}@keyframes in{from{opacity:0;transform:translateY(6px)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
-<text x="40" y="48" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.lime}">LAUNCHPADS CREDITED · A TO Z</text>
-<text x="40" y="74" font-family="${FONT}" font-size="15" fill="${t.sec}">Every token credits the launchpad that made it, with a Launched stamp in its Token Passport. Same rules for every launchpad.</text>
+<text x="40" y="48" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.lime}">LAUNCHPADS · THREE READ CLOSELY · A TO Z</text>
+<text x="40" y="74" font-family="${FONT}" font-size="15" fill="${t.sec}">Every token credits the launchpad that made it, with a Launched stamp in its Token Passport. Same rules for every one.</text>
 ${tiles}
 <text x="40" y="${h - 22}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`${tail} · heyresearch.xyz/passport`)}</text>
 </svg>
@@ -491,6 +496,87 @@ ${fig(c.requestsRead, 'requests read', 300, false)}${fig(c.answered, 'answered o
 ${flow}
 ${tiles}
 <text x="40" y="${h - 22}" font-family="${MONO}" font-size="12" fill="${t.sec}">How to ask: heyresearch.xyz/developers/agents#validate · counts: heyresearch.xyz/api/agent/stats</text>
+</svg>
+`;
+}
+
+// ---------------------------------------------------------------- Base, live (2026-12-01)
+
+/**
+ * Base beside Robinhood Chain, each chain counted on its own and never added: published pages and Verified Builders per
+ * chain from /api/projects's catalogue.byChain, then the activity status of every page HEY publishes on Base and the
+ * newest Base ships, from the same listing with chain=8453. A figure not read says so, never 0. Complete at rest.
+ */
+const STATUS_WORDS = [
+  ['SHIPPING', 'Shipping'],
+  ['ACTIVE', 'Active'],
+  ['QUIET', 'Quiet'],
+  ['DORMANT', 'Dormant'],
+  ['UNKNOWN', 'Not measured'],
+];
+export function baseLive({ byChain, items, total }, theme) {
+  const t = THEMES[theme];
+  const w = 1200, h = 470;
+  const home = byChain.find((c) => c.chainId === 4663);
+  const base = byChain.find((c) => c.chainId === 8453);
+  const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
+  const tile = (c, name, note, y, accent, ink) => `<g><rect x="40" y="${y}" width="420" height="132" rx="12" fill="${t.panel}" stroke="${t.line}"/>
+<rect x="40" y="${y + 20}" width="4" height="30" rx="2" fill="${accent}"/>
+<text x="62" y="${y + 42}" font-family="${FONT}" font-size="20" font-weight="700" fill="${t.ink}">${esc(name)}</text>
+<text x="440" y="${y + 41}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text>
+<text x="62" y="${y + 92}" font-family="${FONT}" font-size="32" font-weight="700" letter-spacing="-1" fill="${t.ink}">${esc(figure(c?.published))}</text>
+<text x="62" y="${y + 114}" font-family="${FONT}" font-size="13" fill="${t.sec}">published project pages</text>
+<text x="262" y="${y + 92}" font-family="${FONT}" font-size="32" font-weight="700" letter-spacing="-1" fill="${ink}">${esc(figure(c?.verifiedBuilders))}</text>
+<text x="262" y="${y + 114}" font-family="${FONT}" font-size="13" fill="${t.sec}">Verified Builders on this chain</text></g>`;
+
+  // The activity status of every page on Base, read from the listing itself.
+  const read = Array.isArray(items) && items.length > 0 && items.length === total;
+  const counts = STATUS_WORDS.map(([code, word]) => ({ code, word, count: read ? items.filter((p) => p.activityStatus === code).length : 0 }));
+  const shade = { SHIPPING: 1, ACTIVE: 0.66, QUIET: 0.38 };
+  const barX = 500, barW = 660, barY = 128, barH = 30;
+  let x = barX;
+  const segs = read ? counts.filter((c) => c.count > 0).map((c, i) => {
+    const sw = (c.count / total) * barW;
+    const fill = shade[c.code] ? t.baseInk : c.code === 'DORMANT' ? t.faint : t.line;
+    const seg = `<rect class="s" style="animation-delay:${(i * 0.12).toFixed(2)}s" x="${x.toFixed(1)}" y="${barY}" width="${Math.max(sw - 2, 1).toFixed(1)}" height="${barH}" rx="4" fill="${fill}" opacity="${shade[c.code] ?? 1}"><title>${esc(`${c.word}: ${n(c.count)}`)}</title></rect>`;
+    x += sw;
+    return seg;
+  }).join('') : `<text x="${barX}" y="${barY + 20}" font-family="${FONT}" font-size="15" fill="${t.sec}">Activity on Base: not read</text>`;
+  const legend = read ? counts.map((c, i) => {
+    const lx = barX + i * 134;
+    const fill = shade[c.code] ? t.baseInk : c.code === 'DORMANT' ? t.faint : t.line;
+    return `<rect x="${lx}" y="${barY + 48}" width="12" height="12" rx="3" fill="${fill}" opacity="${shade[c.code] ?? 1}"/><text x="${lx + 18}" y="${barY + 58}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(c.word)}</text><text x="${lx + 18}" y="${barY + 80}" font-family="${FONT}" font-size="18" font-weight="700" fill="${t.ink}">${esc(n(c.count))}</text>`;
+  }).join('') : '';
+
+  // The newest Base ships: the listing is newest counted ship first.
+  const newest = (items ?? []).filter((p) => p.latestShip?.title && !/^\d{4}-\d{2}-\d{2}$/.test(p.latestShip.title.trim())).slice(0, 4);
+  const rows = newest.map((p, i) => {
+    const y = 288 + i * 40;
+    return `<g class="r" style="animation-delay:${(0.3 + i * 0.15).toFixed(2)}s"><rect x="${barX}" y="${y - 24}" width="${barW}" height="32" rx="8" fill="${t.panel}" stroke="${t.line}"/>
+<text x="${barX + 16}" y="${y - 3}" font-family="${FONT}" font-size="14" font-weight="600" fill="${t.ink}">${esc(clip(brand(p.name ?? ''), 22))}</text>
+<text x="${barX + 200}" y="${y - 3}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(clip(p.latestShip.title, 52))}</text>
+<text x="${barX + barW - 14}" y="${y - 3}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc((p.latestShip.publishedAt ?? '').slice(0, 10))}</text></g>`;
+  }).join('\n');
+  const both = read ? items.filter((p) => p.alsoOnRobinhoodChain).length : null;
+  const foot = [
+    Number.isFinite(both) ? `${n(both)} Base pages are also published on Robinhood Chain` : null,
+    'HEY reads no market on Base yet',
+    'heyresearch.xyz/base',
+  ].filter(Boolean).join(' · ');
+  const label = `Base on HEY, counted on its own: ${figure(base?.published)} published pages and ${figure(base?.verifiedBuilders)} Verified Builders on Base; Robinhood Chain, home: ${figure(home?.published)} pages and ${figure(home?.verifiedBuilders)} Verified Builders.${read ? ` Activity on Base: ${counts.map((c) => `${c.word} ${c.count}`).join(', ')}.` : ''}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+<style>.s{transform-box:fill-box;transform-origin:left;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}.r{animation:in .7s ease-out both}@keyframes in{from{opacity:0;transform:translateY(6px)}}${REDUCED}</style>
+<rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
+<text x="40" y="50" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.baseInk}">BASE · LIVE ON HEY</text>
+<text x="40" y="78" font-family="${FONT}" font-size="15" fill="${t.sec}">Robinhood Chain stays home. Each chain is counted on its own, with its own Verified Builders; the two are never added.</text>
+${tile(home, 'Robinhood Chain', 'home', 108, t.lime, t.lime)}
+${tile(base, 'Base', 'added, public since 28 Nov 2026', 256, t.baseInk, t.baseInk)}
+<text x="${barX}" y="${barY - 14}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(read ? `Activity status of the ${n(total)} pages on Base` : 'Activity status on Base')}</text>
+${segs}
+${legend}
+<text x="${barX}" y="252" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">Newest ships on Base</text>
+${rows}
+<text x="40" y="${h - 22}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(foot)}</text>
 </svg>
 `;
 }

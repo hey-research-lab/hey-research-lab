@@ -5,7 +5,7 @@
 //   GITHUB_TOKEN=... node scripts/refresh.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
-import { agentCard, agentsChart, constellation, creditedAdvisories, fixesMap, fixesTimeline, hero, launchesVsBuilders, launchpads, shipTicker, THEMES, validator } from './visuals.mjs';
+import { agentCard, agentsChart, baseLive, constellation, creditedAdvisories, fixesMap, fixesTimeline, hero, launchesVsBuilders, launchpads, shipTicker, THEMES, validator } from './visuals.mjs';
 
 const ACCOUNT = 'hey-research-lab';
 const HEY = 'https://heyresearch.xyz';
@@ -83,7 +83,7 @@ function card(theme) {
   const t = { ...THEMES[theme], green: THEMES[theme].lime };
   const tiles = [
     [n(records), 'Robinhood Chain projects and tokens on record'],
-    [n(pages), 'project pages, every claim linked to its source'],
+    [n(pages), 'Robinhood Chain project pages, each claim with its source'],
     [n(builders), 'teams proven to be building on Robinhood Chain'],
     [n(prs.length), `fixes sent to ${n(repos.size)} repositories we don’t own`],
     [n(merged.length), 'of those fixes merged by their teams'],
@@ -177,15 +177,39 @@ for (const { project, repository } of securityData.publishedReadFrom ?? []) {
     if (a.state === 'published' && a.published_at && (a.credits ?? []).some((c) => c.login === ACCOUNT)) publishedAdvisories.push({ project, id: a.ghsa_id, publishedAt: a.published_at });
   }
 }
-// How many builders heyresearch.xyz/base lists (2026-11-21). The Base preview feeds no API, so this reads the public page's own
-// "of N Base builders" line; a page that does not say it leaves the number out (never 0) and the README line as it is.
-let baseBuilders = null;
+// Base, live on HEY since 28 Nov 2026 (2026-12-01): every page HEY publishes on Base, read from /api/projects?chain=8453,
+// and each chain's own published pages and Verified Builders from the same answer's catalogue.byChain. Robinhood Chain and
+// Base are counted apart and never added. A failed read draws "not read" and leaves the README line as it is, never 0.
+let baseChains = null;
+let baseItems = null;
+let baseTotal = null;
 try {
-  const page = await (await fetch(`${HEY}/base`, { headers: { 'user-agent': headers['user-agent'] } })).text();
-  const m = page.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').match(/of (\d{1,4}) Base builders/);
-  if (m) baseBuilders = Number(m[1]);
+  const items = [];
+  for (let offset = 0; offset < 5000; ) {
+    const body = await heyJson(`/api/projects?chain=8453&limit=100&offset=${offset}`, (b) => Number.isInteger(b?.total) && Array.isArray(b?.catalogue?.byChain));
+    if (!Array.isArray(body?.items) || !Number.isInteger(body?.total)) throw new Error('Base listing did not parse');
+    if (offset === 0) { baseChains = body.catalogue?.byChain ?? null; baseTotal = body.total; }
+    items.push(...body.items);
+    if (body.nextOffset == null || body.items.length === 0) break;
+    offset = body.nextOffset;
+  }
+  baseItems = items;
+} catch (error) {
+  console.warn(`Base not read (${error.message}): keeping the README line as it is`);
+}
+const chainOf = (id) => (Array.isArray(baseChains) ? baseChains.find((c) => c.chainId === id && Number.isInteger(c.published) && Number.isInteger(c.verifiedBuilders)) : undefined);
+const homeChain = chainOf(4663);
+const baseChain = chainOf(8453);
+// How many launchpads the Token Passport credits for the Launched stamp (2026-12-01). The page feeds no API, so this
+// counts the partner links of its "launched" kind; a page that does not say leaves the number out of the picture.
+let launchpadsCredited;
+try {
+  const page = await (await fetch(`${HEY}/passport`, { headers: { 'user-agent': headers['user-agent'] } })).text();
+  const block = page.match(/data-kind="launched"[\s\S]*?<\/li>/)?.[0] ?? '';
+  const count = (block.match(/data-testid="passport-partner-link"/g) ?? []).length;
+  if (count > 0) launchpadsCredited = count;
 } catch {}
-if (!Number.isFinite(baseBuilders)) console.warn('Base builders not read: keeping the README line as it is');
+if (!Number.isFinite(launchpadsCredited)) console.warn('Token Passport launchpads not read: leaving the count out');
 // The products heyresearch.xyz/developers/built-with lists (2026-11-24), in the page's own order (A to Z): its name, its
 // site, the oldest call HEY's 90-day request log holds and its HEY page when it has one. The page feeds no API, so this
 // reads the page's own data-testid marks; a page that lists nothing readable leaves the README table as it is.
@@ -217,8 +241,9 @@ for (const theme of ['light', 'dark']) {
   writeFileSync(`assets/agents-${theme}.svg`, agentsChart(agentStats, theme));
   writeFileSync(`assets/fixes-timeline-${theme}.svg`, fixesTimeline(prs, theme));
   writeFileSync(`assets/agent-${theme}.svg`, agentCard(theme));
-  writeFileSync(`assets/hero-${theme}.svg`, hero({ chain, builders, pages, baseBuilders }, theme));
-  writeFileSync(`assets/launchpads-${theme}.svg`, launchpads({ pads: PADS, factories }, theme));
+  writeFileSync(`assets/hero-${theme}.svg`, hero({ chain, builders, pages, baseChain }, theme));
+  writeFileSync(`assets/base-${theme}.svg`, baseLive({ byChain: [homeChain, baseChain].filter(Boolean), items: baseItems, total: baseTotal }, theme));
+  writeFileSync(`assets/launchpads-${theme}.svg`, launchpads({ pads: PADS, factories, credited: launchpadsCredited }, theme));
   writeFileSync(`assets/validator-${theme}.svg`, validator(agentStats, theme));
 }
 
@@ -251,7 +276,10 @@ between('LISTED', listedLinks.length
   : '**Where HEY is listed:** none merged yet.');
 between('HOOKS', `Of the **${n(hooksAggregate.seen)} hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **${n(hooksAggregate.listed)}** are tied to **${n(hooksAggregate.listedProjects)} published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](${HEY}/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>`);
 if (mcpVersion) between('MCP', `It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/${encodeURIComponent(MCP_NAME)}/versions/latest) as \`${MCP_NAME}\`, version ${mcpVersion}, and on [mcptry](https://mcptry.com/servers/${MCP_NAME}).`);
-if (Number.isFinite(baseBuilders)) readme = readme.replace(/lists \d+ Base builders/, `lists ${baseBuilders} Base builders`);
+if (homeChain && baseChain) between('BASE', `**${n(baseChain.published)} project pages on Base, ${n(baseChain.verifiedBuilders)} of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's ${n(homeChain.published)} pages and ${n(homeChain.verifiedBuilders)} Verified Builders. `
+  + 'Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. '
+  + 'The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. '
+  + `**[heyresearch.xyz/base](${HEY}/base)** · <sub>refreshed daily</sub>`);
 if (builtWith.length) between('BUILTWITH', [
   '| Product | Using HEY since | On HEY |',
   '| --- | --- | --- |',
@@ -267,4 +295,4 @@ if (builtWith.length) between('BUILTWITH', [
   if (notPublic >= 0) between('NOTPUBLIC', `As of ${asOf}, ${n(notPublic)} more advisories we filed on GitHub are not public yet, and more reports went by email or direct\nmessage. We name none of them until the team has fixed the issue and published it.`);
 }
 writeFileSync('README.md', readme);
-console.log(`launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);
+console.log(`base=${baseChain ? `${baseChain.published}/${baseChain.verifiedBuilders}` : 'not read'} home=${homeChain ? `${homeChain.published}/${homeChain.verifiedBuilders}` : 'not read'} baseItems=${baseItems?.length ?? 'not read'} passportPads=${launchpadsCredited ?? 'not read'} launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);

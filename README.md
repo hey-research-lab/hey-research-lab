@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="#robinhood-chain-live">The chain, live</a> ·
+  <a href="#base-live">Base</a> ·
   <a href="#security-credits">Security</a> ·
   <a href="#fixes-we-sent-upstream">Fixes upstream</a> ·
   <a href="#built-on-hey">Built on HEY</a> ·
@@ -51,7 +52,19 @@
 
 Redrawn every day from [heyresearch.xyz](https://heyresearch.xyz)'s public API. Browsing HEY needs no wallet, and nothing on it is for sale.
 
-**Base:** [heyresearch.xyz/base](https://heyresearch.xyz/base) lists 259 Base builders, each checked by hand with the source for its Base evidence; each one's latest ship is read every day from its GitHub releases. Robinhood Chain stays home; daily tracking of Base starts in early December.
+Each ship from a changelog or feed says what it links to: "Links a commit", "Links a transaction" or "Links a package
+version" when it points at something anyone can check, and "Project's own word" when it does not.
+
+## Base, live
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/base-dark.svg">
+  <img alt="Base beside Robinhood Chain, each counted on its own: published pages and Verified Builders per chain, the activity status of every page on Base, and the newest Base ships" src="assets/base-light.svg" width="100%">
+</picture>
+
+<!-- BASE:START -->
+**372 project pages on Base, 96 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,651 pages and 1,501 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+<!-- BASE:END -->
 
 ## Security credits
 
@@ -197,7 +210,7 @@ Every fix, open, merged or closed: **[heyresearch.xyz/contributions](https://hey
 </details>
 
 <!-- LISTED:START -->
-**Where HEY is listed:** [punkpeye/awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/1769) · [AIAnytime/Awesome-MCP-Servers](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/330) · [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis/pull/1520) · [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers/pull/423) · [davepoon/buildwithclaude](https://github.com/davepoon/buildwithclaude/pull/563) · [collabnix/awesome-mcp-lists](https://github.com/collabnix/awesome-mcp-lists/pull/272) · [ahmet/awesome-web3](https://github.com/ahmet/awesome-web3/pull/863) · [awesomedata/apd-core](https://github.com/awesomedata/apd-core/pull/955) · [public-apis/public-apis](https://github.com/public-apis/public-apis/pull/8411) · [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers/pull/16368). These are pull requests that add HEY to someone else's list or directory, so they are not counted as fixes.
+**Where HEY is listed:** [punkpeye/awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/1769) · [AIAnytime/Awesome-MCP-Servers](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/330) · [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis/pull/1520) · [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers/pull/423) · [davepoon/buildwithclaude](https://github.com/davepoon/buildwithclaude/pull/563) · [collabnix/awesome-mcp-lists](https://github.com/collabnix/awesome-mcp-lists/pull/272) · [ahmet/awesome-web3](https://github.com/ahmet/awesome-web3/pull/863) · [awesomedata/apd-core](https://github.com/awesomedata/apd-core/pull/955) · [public-apis/public-apis](https://github.com/public-apis/public-apis/pull/8411) · [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers/pull/16368) · [SecretiveShell/Awesome-llms-txt](https://github.com/SecretiveShell/Awesome-llms-txt/pull/344). These are pull requests that add HEY to someone else's list or directory, so they are not counted as fixes.
 <!-- LISTED:END -->
 
 <details>
@@ -263,7 +276,7 @@ What each does with HEY, A to Z:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/launchpads-dark.svg">
-  <img alt="The launchpads HEY credits, A to Z: FOBO, Pons and Torch, with how many published project pages on HEY were launched on each, and the launch factories HEY indexes" src="assets/launchpads-light.svg" width="100%">
+  <img alt="Three launchpads whose launches HEY reads closely, A to Z: FOBO, Pons and Torch, with how many published project pages on HEY were launched on each, how many launchpads the Token Passport credits, and the launch factories HEY indexes" src="assets/launchpads-light.svg" width="100%">
 </picture>
 
 Every token is credited to the launchpad that made it, in its [Token Passport](https://heyresearch.xyz/passport). Want builder context in your product? The API, the embed and the badge are free:
@@ -275,20 +288,21 @@ with public on-chain data or a public API? Ask to join the [Token Passport](http
 | | |
 | --- | --- |
 | **Check a token** | [heyresearch.xyz](https://heyresearch.xyz) · `npx @hey-research-lab/check '$TICKER'` · [Telegram bot](https://t.me/HeyResearch_Bot) |
-| **API** | free, no key: `GET /api/v1/builder?chain=4663&token=0x…` · [docs](https://heyresearch.xyz/developers) |
-| **Agents (MCP)** | `heyresearch.xyz/mcp`, no key, stdio or HTTP · skills and plugins for Claude Code, AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents) |
+| **API** | free, no key: `GET /api/v1/builder?chain=4663&token=0x…`, or `chain=8453` for Base; Robinhood Chain is the default · [docs](https://heyresearch.xyz/developers) · SDK: `npm i @hey-research-lab/sdk` |
+| **Agents (MCP)** | `heyresearch.xyz/mcp`, no key, stdio or HTTP, Base on request with `chainId: 8453` · skills and plugins for Claude Code, AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents) |
 | **ERC-8004** | agent #8783 on Robinhood Chain (#56081 Ethereum, #1148006 Base), and a validator that answers one claim from counted ships: [how to ask](https://heyresearch.xyz/developers/agents#validate) |
 | **Proof of Ship** | an escrow that pays a builder only when HEY signs that it counted real ships: [Robinhood Chain ($WIF)](https://github.com/hey-research-lab/proof-of-ship) · [NEAR (USDC)](https://github.com/hey-research-lab/proof-of-ship-near) |
+| **Research Terminal** | a builder screener with saved views, a catalyst calendar with each lock's unlock date, who can change a project's contracts and whether an upgrade is queued in a timelock, Launch Check, a diligence pack PDF with every receipt, alerts to your own Telegram chat, and `=HEY()` in Google Sheets. Everything on the public site and its API stays free: [how access works](https://heyresearch.xyz/terminal/access) |
 | **For builders** | your page, a live [badge](https://heyresearch.xyz/badges), fixes sent as pull requests, security notes sent privately. None of it buys a place: what you ship decides |
 | **Open data** | daily snapshots, CC BY 4.0, no price or holder field: [heyresearch.xyz/data](https://heyresearch.xyz/data) · [Hugging Face](https://huggingface.co/datasets/heyresearch/robinhood-chain-builders) |
 
 The hosted MCP server is listed as a community connector in [Claude's Connectors Directory](https://claude.ai/directory/hey-research-lab).
 <!-- MCP:START -->
-It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.hey-research-lab%2Fhey-research/versions/latest) as `io.github.hey-research-lab/hey-research`, version 0.3.5, and on [mcptry](https://mcptry.com/servers/io.github.hey-research-lab/hey-research).
+It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.hey-research-lab%2Fhey-research/versions/latest) as `io.github.hey-research-lab/hey-research`, version 0.4.0, and on [mcptry](https://mcptry.com/servers/io.github.hey-research-lab/hey-research).
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,310 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **193** are tied to **88 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,385 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **194** are tied to **89 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
