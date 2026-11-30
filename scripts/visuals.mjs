@@ -514,6 +514,7 @@ const STATUS_WORDS = [
   ['DORMANT', 'Dormant'],
   ['UNKNOWN', 'Not measured'],
 ];
+const NOT_BASE_BUILDERS = new Set(['gloam', 'bitty-vaults', 'strato-net-strato-platform', 'rainlanguage-rainix', 'lagoon', 'flooor-fun-flooor.fun', 'symbiosis-finance-sdk-types']);
 export function baseLive({ byChain, items, total }, theme) {
   const t = THEMES[theme];
   const w = 1200, h = 470;
@@ -548,8 +549,14 @@ export function baseLive({ byChain, items, total }, theme) {
     return `<rect x="${lx}" y="${barY + 48}" width="12" height="12" rx="3" fill="${fill}" opacity="${shade[c.code] ?? 1}"/><text x="${lx + 18}" y="${barY + 58}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(c.word)}</text><text x="${lx + 18}" y="${barY + 80}" font-family="${FONT}" font-size="18" font-weight="700" fill="${t.ink}">${esc(n(c.count))}</text>`;
   }).join('') : '';
 
-  // The newest Base ships: the listing is newest counted ship first.
-  const newest = (items ?? []).filter((p) => p.latestShip?.title && !/^\d{4}-\d{2}-\d{2}$/.test(p.latestShip.title.trim())).slice(0, 4);
+  // The newest Base ships: the listing is newest counted ship first. Only Base builders: a page published on Base alone, or
+  // one holding Base contract evidence. A page on both chains with no contract on Base is not a Base builder (founder
+  // ruling, Base film), and the pages that ruling named are left out by name as well.
+  const newest = (items ?? [])
+    .filter((p) => !NOT_BASE_BUILDERS.has(p.slug))
+    .filter((p) => p.alsoOnRobinhoodChain === false || (p.evidence?.contractDeploys ?? 0) > 0 || (p.evidence?.contractSources ?? 0) > 0)
+    .filter((p) => p.latestShip?.title && !/^\d{4}-\d{2}-\d{2}$/.test(p.latestShip.title.trim()))
+    .slice(0, 4);
   const rows = newest.map((p, i) => {
     const y = 288 + i * 40;
     return `<g class="r" style="animation-delay:${(0.3 + i * 0.15).toFixed(2)}s"><rect x="${barX}" y="${y - 24}" width="${barW}" height="32" rx="8" fill="${t.panel}" stroke="${t.line}"/>
