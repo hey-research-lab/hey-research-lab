@@ -1,7 +1,7 @@
 <a href="https://heyresearch.xyz">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img alt="HEY Research Lab: the public record of building on Robinhood Chain and Base" src="assets/hero-light.svg" width="100%">
+    <img alt="HEY Research Lab: the public record of building onchain — every ship with its source" src="assets/hero-light.svg" width="100%">
   </picture>
 </a>
 
@@ -14,13 +14,14 @@
 </p>
 
 <p align="center">
-  <b>Reads</b> the code, releases and deployments of teams building on Robinhood Chain, and now Base.<br>
+  <b>Reads</b> the code, releases and deployments of teams building onchain: live on Robinhood Chain and Base.<br>
   <b>Answers</b> one question with evidence: who is still building, and what did they ship?<br>
   <b>Links</b> every claim to its source. Price is context, never the verdict. Free, no wallet, nothing for sale.
 </p>
 
 <p align="center">
-  <a href="#robinhood-chain-live">The chain, live</a> ·
+  <a href="#the-chains-hey-reads">Chains</a> ·
+  <a href="#robinhood-chain-live">Robinhood Chain</a> ·
   <a href="#base-live">Base</a> ·
   <a href="#security-credits">Security</a> ·
   <a href="#fixes-we-sent-upstream">Fixes upstream</a> ·
@@ -32,6 +33,22 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <img alt="HEY Research Lab in numbers" src="assets/stats-light.svg" width="100%">
 </picture>
+
+## The chains HEY reads
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/chains-dark.svg">
+  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default, and Base, public since 28 November 2026. Tracked, not public yet: Ethereum and Elysium. Checked by hand, not tracked daily: Ethereum, BNB Smart Chain, Solana and Elysium" src="assets/chains-light.svg" width="100%">
+</picture>
+
+- **Live and public.** Robinhood Chain is home and every default. Base has been public since 28 November 2026, with its
+  own Verified Builders; the API and the MCP server read it when asked (`chain=8453`). The two are never added together.
+- **Tracked, not public yet.** HEY reads Ethereum and Elysium pages every day by the same rules and does not show them yet.
+- **Checked by hand.** Preview lists on the site, each checked by hand and not tracked daily, with no status, score or
+  badge: [Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc),
+  [Solana](https://heyresearch.xyz/solana) and [Elysium](https://heyresearch.xyz/elysium). BNB Smart Chain tracking is coming.
+
+HEY is independent. No chain, company or foundation named here endorses or works with HEY, and HEY speaks for none of them.
 
 ## Robinhood Chain, live
 
@@ -63,7 +80,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**372 project pages on Base, 97 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,693 pages and 1,556 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**374 project pages on Base, 98 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,684 pages and 1,554 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -94,7 +111,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </a>
 
 <details>
-<summary><b>Published advisories we found (43)</b></summary>
+<summary><b>Published advisories we found (45)</b></summary>
 
 | Project | Advisory | Severity | Our credit |
 | --- | --- | --- | --- |
@@ -105,6 +122,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 | [Ethernal](https://github.com/tryethernal/ethernal) | [GHSA-gcv3-72c3-2jq3](https://github.com/tryethernal/ethernal/security/advisories/GHSA-gcv3-72c3-2jq3): one unauthenticated contract-verification request with crafted constructor arguments looped the backend forever | High | Reporter · fixed in 5.19.5 |
 | [Hookr](https://github.com/Hookr-fun/hookr-contracts) | [GHSA-m3fx-pjvg-cmf7](https://github.com/Hookr-fun/hookr-contracts/security/advisories/GHSA-m3fx-pjvg-cmf7): the per-wallet launch cap counted per contract for router swaps, so one buyer could hold many caps | Low | Reporter |
 | [Hookr](https://github.com/Hookr-fun/hookr-contracts) | [GHSA-43mv-935h-rpm7](https://github.com/Hookr-fun/hookr-contracts/security/advisories/GHSA-43mv-935h-rpm7): in the first-release time shares, a lock made after a drop could share in that drop | Low | Finder · fixed in the 29 Oct release |
+| [Priors](https://github.com/priors-agents/priors) | [GHSA-w9hf-749g-9jv9](https://github.com/priors-agents/priors/security/advisories/GHSA-w9hf-749g-9jv9): a loan paid to the LineKey contract's own address left the USDG there for good, since LineKey has no way to move a token | Medium | Reporter |
 | [Priors](https://github.com/priors-agents/priors) | [GHSA-98wp-7ghc-6f3w](https://github.com/priors-agents/priors/security/advisories/GHSA-98wp-7ghc-6f3w): with the line board turned on (off by default), `line_send` in @priors/mcp 0.20.0 took a line's amount and premium from the board's answer and never checked the root owner's own signed offer | Medium | Reporter, with another reporter |
 | [Priors](https://github.com/priors-agents/priors) | [GHSA-cqcw-9qjc-5qc7](https://github.com/priors-agents/priors/security/advisories/GHSA-cqcw-9qjc-5qc7): in @priors/mcp 0.16.0, the Rialto route sent a quote's transaction data unchecked, so a quote could pay another address or drop the minimum | Medium | Reporter |
 | [Priors](https://github.com/priors-agents/priors) | [GHSA-p29w-c8p2-qfm5](https://github.com/priors-agents/priors/security/advisories/GHSA-p29w-c8p2-qfm5): the elizaOS plugin let any room member make the agent pay x402 merchants and open loans | Low | Reporter |
@@ -141,6 +159,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 | [Rheilon](https://github.com/rheilonfinance/rheilon-contracts) | [GHSA-3chj-vh32-38qv](https://github.com/rheilonfinance/rheilon-contracts/security/advisories/GHSA-3chj-vh32-38qv): the cool-off started once and never started over when share weight left, so a proposal made ready inside one transaction ran 12 hours later with no exit window | Medium | Reporter · fixed and deployed in v2 within a day |
 | [Cirrava](https://github.com/cirrava/cirrava-xyz) | [GHSA-7hw7-pqjf-gcxx](https://github.com/cirrava/cirrava-xyz/security/advisories/GHSA-7hw7-pqjf-gcxx): StockOracle never read the Stock Token's `oraclePaused()` flag, so an answer published while Robinhood processes a corporate action was used as Fresh for borrowing and liquidation | Low | Reporter · fixed in v2 within the hour |
 | [Sigil](https://github.com/SeierkDeveloper/Sigil) | [GHSA-fqh9-xcrq-cgpg](https://github.com/SeierkDeveloper/Sigil/security/advisories/GHSA-fqh9-xcrq-cgpg): a review Sigil asked for. A token cap kept the form's default 18 decimals, so a "50 USDG" cap became 50 trillion on chain (Medium); every listed contract or token was a recipient on chain, and `transferIdentity` could name a new owner who never agreed (Low) | Medium | Reporter · fixed about two hours after the report, before the contracts went live |
+| [Elyora](https://github.com/elyora-liquidity/elyora-hook) | [GHSA-h542-v2v4-r3fj](https://github.com/elyora-liquidity/elyora-hook/security/advisories/GHSA-h542-v2v4-r3fj): the contracts read the amount Uniswap v4 returns from `modifyLiquidity`, which includes the fees a position has earned, as principal: a one-coin deposit into ElyoraStakes (live on Elysium) got the vault's own swap fee back at the stakers' cost, and an order placed in ElyoraHook (not yet deployed) could fail or take an open epoch's fees | Medium | Reporter · fixed within a day, in v2 |
 
 </details>
 
@@ -162,8 +181,9 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </details>
 
 <!-- NOTPUBLIC:START -->
-As of 27 November, 109 more advisories we filed on GitHub are not public yet, and more reports went by email or direct
-message. We name none of them until the team has fixed the issue and published it.
+Read on 3 December: of the 157 advisories we filed on GitHub, 5 are accepted and awaiting publication, 100 are still in triage,
+6 were closed by the team and 6 are no longer reachable. More reports went by email or direct message. We name none of them
+until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
 
 Maintain a Robinhood Chain project and want a second pair of eyes? Ask for a review: public code, a pinned commit,
@@ -303,7 +323,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,542 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **198** are tied to **91 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,548 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **199** are tied to **92 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
@@ -315,6 +335,7 @@ Of the **33,542 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 po
 | --- | --- |
 | [awesome-robinhood-chain](https://github.com/hey-research-lab/awesome-robinhood-chain) | Projects building on Robinhood Chain, regenerated weekly from the open dataset |
 | [hey-check](https://github.com/hey-research-lab/hey-check) | Dev check for any Robinhood Chain token: is anyone building it? A terminal answer and a shareable card |
+| [hey-check-extension](https://github.com/hey-research-lab/hey-check-extension) | HEY Check in the browser: who is building behind a token, on the token page you already have open. Coming to Chrome and Firefox, MIT |
 | [chainprint](https://github.com/hey-research-lab/chainprint) | Offline scan of a source tree for evidence that the code targets Robinhood Chain, with a confidence anyone can recompute |
 | [rhchain-registry](https://github.com/hey-research-lab/rhchain-registry) | A CI-validated registry of Robinhood Chain infrastructure, a public source for every entry |
 | [hey-cli](https://github.com/hey-research-lab/hey-cli) | HEY's research from the terminal |
@@ -342,5 +363,5 @@ Small, well-described issues are labelled
 [good first issue](https://github.com/search?q=user%3Ahey-research-lab+label%3A%22good+first+issue%22+state%3Aopen&type=issues).
 Found a security issue in one of our repositories? Write to hi@heyresearch.xyz or [x.com/HeyResearch](https://x.com/HeyResearch).
 
-<p align="center"><sub>Community-run by HEY Research Lab · not affiliated with or endorsed by Robinhood, Base, Uniswap Labs, Hugging Face, NEAR or any other project named here · a HEY badge is verified from
+<p align="center"><sub>Community-run by HEY Research Lab · not affiliated with or endorsed by Robinhood, Base, Coinbase, the Ethereum Foundation, BNB Chain, Binance, the Solana Foundation, Solana Labs, Kinetiq, Uniswap Labs, Hugging Face, NEAR or any other project named here · a HEY badge is verified from
 public evidence, not a Robinhood certification · not investment advice.</sub></p>

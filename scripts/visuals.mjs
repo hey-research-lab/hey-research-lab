@@ -293,10 +293,18 @@ export function creditedAdvisories({ hand, published }, theme, now = new Date())
     const live = published.filter((a) => a.project === p.project).length;
     return { label: p.project, published: live, accepted: Math.max(p.count - live, 0) };
   });
-  if (hand.acceptedOrPublished.unnamed) rows.push({ label: `${hand.acceptedOrPublished.unnamed === 1 ? '1 more project' : 'More projects'}`, published: 0, accepted: hand.acceptedOrPublished.unnamed });
+  // Accepted but not yet public: a count only, never a project (2026-12-03).
+  if (hand.acceptedOrPublished.unnamed) rows.push({ label: 'Accepted, not yet public', published: 0, accepted: hand.acceptedOrPublished.unnamed });
   const acceptedOrPublished = Math.max(hand.acceptedOrPublished.total, rows.reduce((s, r) => s + r.published + r.accepted, 0));
-  const waiting = Math.max(hand.filed.advisories - acceptedOrPublished, 0);
-  if (waiting) rows.push({ label: 'Filed, not accepted or published', published: 0, accepted: 0, filed: waiting });
+  // The rest of what we filed, by its state on GitHub (data/advisories.json's states); without them, one row as before.
+  const st = hand.states;
+  if (st && [st.triage, st.closed, st.notReachable].every(Number.isInteger)) {
+    if (st.triage) rows.push({ label: 'In triage', published: 0, accepted: 0, filed: st.triage });
+    if (st.closed + st.notReachable) rows.push({ label: 'Closed, or no longer reachable', published: 0, accepted: 0, filed: st.closed + st.notReachable, note: `${st.closed} closed · ${st.notReachable} unreachable` });
+  } else {
+    const waiting = Math.max(hand.filed.advisories - acceptedOrPublished, 0);
+    if (waiting) rows.push({ label: 'Filed, not accepted or published', published: 0, accepted: 0, filed: waiting });
+  }
   const publishedTotal = published.length;
 
   const w = 1200, top = 112, rowH = 46, size = 22, gap = 7, sq = 650;
@@ -314,7 +322,7 @@ export function creditedAdvisories({ hand, published }, theme, now = new Date())
     for (let k = 0; k < r.published; k++) { const c = at(k); cells.push(`<rect class="m" style="animation-delay:${((i + k) * 0.31 % 4).toFixed(2)}s" x="${c.x}" y="${c.y}" width="${size}" height="${size}" rx="5" fill="${t.lime}"/>`); }
     for (let k = 0; k < r.accepted; k++) { const c = at(r.published + k); cells.push(`<rect x="${c.x + 0.75}" y="${c.y + 0.75}" width="${size - 1.5}" height="${size - 1.5}" rx="5" fill="${t.panel}" stroke="${t.lime}" stroke-width="1.5"/>`); }
     for (let k = 0; k < (r.filed ?? 0); k++) { const c = at(k); cells.push(`<rect x="${c.x}" y="${c.y}" width="${size}" height="${size}" rx="5" fill="${t.line}"/>`); }
-    const note = r.filed ? `${r.filed}` : [r.published && `${r.published} published`, r.accepted && `${r.accepted} accepted`].filter(Boolean).join(' · ');
+    const note = r.filed ? (r.note ?? `${r.filed}`) : [r.published && `${r.published} published`, r.accepted && `${r.accepted} accepted`].filter(Boolean).join(' · ');
     const end = at(total - 1);
     return `<text x="380" y="${y + 16}" font-family="${FONT}" font-size="15" font-weight="${r.filed ? 400 : 600}" fill="${r.filed ? t.sec : t.ink}">${esc(r.label)}</text>${cells.join('')}<text x="${end.x + size + 8}" y="${end.y + 16}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text>`;
   }).join('\n');
@@ -330,12 +338,12 @@ export function creditedAdvisories({ hand, published }, theme, now = new Date())
   }
   // The tallest week fits the 100 px under the heading: a busy week draws thinner bricks, never taller ones.
   const most = Math.max(1, ...weeks.map((wk) => published.filter((a) => isoWeekStart(a.publishedAt) === wk).length));
-  const bw = 64, unit = Math.max(4, Math.min(14, Math.floor(100 / most) - 3)), baseY = weeksTop + 126;
+  const bw = 64, brickGap = most > 12 ? 2 : 3, unit = Math.max(2, Math.min(14, Math.floor(100 / most) - brickGap)), baseY = weeksTop + 126;
   const weekBars = weeks.map((wk, i) => {
     const count = published.filter((a) => isoWeekStart(a.publishedAt) === wk).length;
     const x = 380 + i * (bw + 16);
-    const stack = Array.from({ length: count }, (_, k) => `<rect x="${x + 12}" y="${baseY - (k + 1) * (unit + 3)}" width="${bw - 24}" height="${unit}" rx="3" fill="${t.lime}"/>`).join('');
-    return `${stack}<text x="${x + bw / 2}" y="${baseY + 20}" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${t.sec}">${esc(shortDay(wk))}</text><text x="${x + bw / 2}" y="${baseY - count * (unit + 3) - 8}" text-anchor="middle" font-family="${MONO}" font-size="12" fill="${t.ink}">${count}</text>`;
+    const stack = Array.from({ length: count }, (_, k) => `<rect x="${x + 12}" y="${baseY - (k + 1) * (unit + brickGap)}" width="${bw - 24}" height="${unit}" rx="3" fill="${t.lime}"/>`).join('');
+    return `${stack}<text x="${x + bw / 2}" y="${baseY + 20}" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${t.sec}">${esc(shortDay(wk))}</text><text x="${x + bw / 2}" y="${baseY - count * (unit + brickGap) - 8}" text-anchor="middle" font-family="${MONO}" font-size="12" fill="${t.ink}">${count}</text>`;
   }).join('');
   const total = (value, label, y, lit) => `<text x="40" y="${y}" font-family="${FONT}" font-size="40" font-weight="700" letter-spacing="-1" fill="${lit ? t.lime : t.ink}">${esc(n(value))}</text><text x="40" y="${y + 24}" font-family="${FONT}" font-size="14" fill="${t.sec}">${esc(label)}</text>`;
   const asOf = shortDay(hand.asOf);
@@ -352,7 +360,7 @@ ${squares}
 <text x="380" y="${weeksTop + 6}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">Published, by week</text>
 <line x1="380" x2="${w - 40}" y1="${baseY}" y2="${baseY}" stroke="${t.line}"/>
 ${weekBars}
-<text x="40" y="${h - 20}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`Published: read daily from GitHub. Unpublished: counts only, as of ${asOf}. Policy: github.com/hey-research-lab/security`)}</text>
+<text x="40" y="${h - 20}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`Published: read daily from GitHub. Not yet public: counts only, read on ${asOf}. Policy: github.com/hey-research-lab/security`)}</text>
 </svg>
 `;
 }
@@ -395,18 +403,16 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
   const homeSub = ` · home · ${n(builders)} Verified Builders`;
   const homeW = 24 + 'Robinhood Chain'.length * 8.6 + homeSub.length * 7.2 + 16;
   const baseLine = Number.isFinite(baseChain?.verifiedBuilders) ? `${n(baseChain.verifiedBuilders)} Verified Builders on Base` : null;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building on Robinhood Chain and Base, every ship with its source. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages. Base${baseLine ? `: ${baseLine}` : ', the first chain added'}. Each chain is counted on its own.`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain — every ship with its source. Live on Robinhood Chain and Base. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages. Base${baseLine ? `: ${baseLine}` : ', the first chain added'}. Each chain is counted on its own.`)}">
 <style>.q{transform-box:fill-box;transform-origin:bottom;animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:scaleY(.2)}}.k{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="16" fill="${t.bg}"/>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="15.5" fill="none" stroke="${t.line}"/>
 <rect x="48" y="50" width="14" height="14" rx="3" fill="${t.lime}"/>
 <text x="72" y="63" font-family="${MONO}" font-size="14" letter-spacing="3" fill="${t.ink}">HEY RESEARCH LAB<tspan class="k" fill="${t.lime}"> _</tspan></text>
 <text x="48" y="128" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">The public record of building</text>
-<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}" textLength="500" lengthAdjust="spacingAndGlyphs">on <tspan fill="${t.lime}">Robinhood Chain</tspan> and</text>
-<rect x="560" y="142" width="138" height="56" rx="9" fill="${t.base}"/>
-<text x="572" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="#FFFFFF" textLength="114" lengthAdjust="spacingAndGlyphs">Base.</text>
-<text x="48" y="226" font-family="${FONT}" font-size="19" fill="${t.sec}">Every ship with its source. Price is context, never the verdict.</text>
-<text x="48" y="254" font-family="${FONT}" font-size="19" fill="${t.sec}">${esc(`Each chain counted on its own, never added · free, no wallet.`)}</text>
+<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.lime}">onchain<tspan fill="${t.ink}"> — every ship</tspan></text>
+<text x="48" y="240" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">with its source.</text>
+<text x="48" y="278" font-family="${FONT}" font-size="17" fill="${t.sec}">${esc(`Price is context, never the verdict. Each chain counted on its own · free, no wallet.`)}</text>
 ${chip(48, 'Robinhood Chain', homeSub, t.lime, t.limeSoft)}
 ${chip(48 + homeW + 12, 'Base', baseLine ? ` · ${baseLine.replace(' on Base', '')}` : ' · first chain added', t.base, t.baseSoft)}
 <text x="${gridRight}" y="63" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.lime}">ROBINHOOD CHAIN · BUILDERS SHIPPING · 14 DAYS</text>
@@ -592,6 +598,79 @@ ${legend}
 <text x="${barX}" y="252" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">Newest ships on Base</text>
 ${rows}
 <text x="40" y="${h - 22}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(foot)}</text>
+</svg>
+`;
+}
+
+// ---------------------------------------------------------------- the chains HEY reads (2026-12-03)
+
+/**
+ * Every chain on HEY by its stage, each with its own mark, as heyresearch.xyz's chain switcher draws it: the mark
+ * unmodified, Ethereum's on a light tile. Live and public (Robinhood Chain, home and every default, and Base), each
+ * counted on its own from /api/projects?chain=8453's catalogue.byChain; tracked but not public yet (pages read daily,
+ * not shown); and the hand-checked preview lists. Never an endorsement: HEY is independent of every chain named.
+ * `marks` maps a chain key to a data: URI, so the picture carries its marks and loads nothing (GitHub serves an SVG
+ * image without its external references).
+ */
+export function chains({ byChain, marks }, theme) {
+  const t = THEMES[theme];
+  const w = 1200, h = 520;
+  const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
+  const chainOf = (id) => (byChain ?? []).find((c) => c.chainId === id);
+  let clipN = 0;
+  // A mark in a rounded square; Ethereum's black diamond sits on a white tile with a hairline, as on the site.
+  const markAt = (key, x, y, size) => {
+    const uri = marks?.[key];
+    if (!uri) return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size / 5}" fill="${t.line}"/>`;
+    const id = `cm-${theme}-${clipN++}`;
+    const r = (size / 5).toFixed(1);
+    if (key === 'ethereum') {
+      const pad = Math.round(size * 0.12);
+      return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" fill="#FFFFFF" stroke="${t.line}"/><image href="${uri}" x="${x + pad}" y="${y + pad}" width="${size - 2 * pad}" height="${size - 2 * pad}"/>`;
+    }
+    return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}"/></clipPath><image href="${uri}" x="${x}" y="${y}" width="${size}" height="${size}" clip-path="url(#${id})"/>`;
+  };
+  const heading = (x, y, text) => `<text x="${x}" y="${y}" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.sec}">${esc(text)}</text>`;
+
+  // Live and public: two cards, each chain's own figures.
+  const live = (c, key, name, note, x, accent, ink) => `<g class="c"><rect x="${x}" y="120" width="550" height="150" rx="12" fill="${t.panel}" stroke="${t.line}"/>
+<rect x="${x}" y="140" width="4" height="40" rx="2" fill="${accent}"/>
+${markAt(key, x + 24, 138, 44)}
+<text x="${x + 82}" y="157" font-family="${FONT}" font-size="20" font-weight="700" fill="${t.ink}">${esc(name)}</text>
+<text x="${x + 82}" y="179" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(note)}</text>
+<text x="${x + 24}" y="234" font-family="${FONT}" font-size="30" font-weight="700" letter-spacing="-1" fill="${t.ink}">${esc(figure(c?.published))}</text>
+<text x="${x + 24}" y="255" font-family="${FONT}" font-size="13" fill="${t.sec}">published project pages</text>
+<text x="${x + 260}" y="234" font-family="${FONT}" font-size="30" font-weight="700" letter-spacing="-1" fill="${ink}">${esc(figure(c?.verifiedBuilders))}</text>
+<text x="${x + 260}" y="255" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(`Verified Builders on ${name}`)}</text></g>`;
+
+  // Tracked, not public yet; and checked by hand: one row each, a mark, a name and a short note.
+  const row = (key, name, note, x, y, wd) => `<g class="c"><rect x="${x}" y="${y}" width="${wd}" height="44" rx="10" fill="${t.panel}" stroke="${t.line}"/>
+${markAt(key, x + 12, y + 10, 24)}
+<text x="${x + 48}" y="${y + 27}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(name)}</text>
+<text x="${x + wd - 14}" y="${y + 27}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text></g>`;
+  const home = chainOf(4663);
+  const base = chainOf(8453);
+  const label = `The chains HEY reads, each counted on its own. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; Base, public since 28 Nov 2026, ${figure(base?.published)} pages and ${figure(base?.verifiedBuilders)} Verified Builders on Base. Tracked, not public yet: Ethereum and Elysium. Checked by hand, not tracked daily: Ethereum, BNB Smart Chain, Solana and Elysium. Independent of every chain named.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+<style>.c{animation:in .7s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}}${REDUCED}</style>
+<rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
+<rect x="40" y="39" width="12" height="12" rx="3" fill="${t.lime}"/>
+<text x="60" y="50" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.lime}">THE CHAINS HEY READS</text>
+<text x="40" y="78" font-family="${FONT}" font-size="15" fill="${t.sec}">The same rules on every chain. Each chain is counted on its own, with its own Verified Builders, and never added.</text>
+${heading(40, 108, 'LIVE AND PUBLIC')}
+${live(home, 'robinhood', 'Robinhood Chain', 'home · every default', 40, t.lime, t.lime)}
+${live(base, 'base', 'Base', 'public since 28 Nov 2026 · API chain=8453', 610, t.base, t.baseText ?? t.ink)}
+${heading(40, 310, 'TRACKED, NOT PUBLIC YET')}
+${row('ethereum', 'Ethereum', 'read daily, not shown yet', 40, 322, 550)}
+${row('elysium', 'Elysium', 'read daily, not shown yet', 40, 376, 550)}
+${heading(610, 310, 'CHECKED BY HAND · NOT TRACKED DAILY')}
+${row('ethereum', 'Ethereum', '/ethereum', 610, 322, 270)}
+${row('bnb', 'BNB Smart Chain', '/bsc', 890, 322, 270)}
+${row('solana', 'Solana', '/solana', 610, 376, 270)}
+${row('elysium', 'Elysium', '/elysium', 890, 376, 270)}
+<text x="610" y="448" font-family="${FONT}" font-size="13" fill="${t.sec}">Preview lists on heyresearch.xyz. BNB Smart Chain tracking is coming.</text>
+<text x="40" y="448" font-family="${FONT}" font-size="13" fill="${t.sec}">HEY reads these pages every day and does not show them yet.</text>
+<text x="40" y="${h - 24}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc('Independent: not affiliated with or endorsed by any chain, company or foundation named here · heyresearch.xyz')}</text>
 </svg>
 `;
 }

@@ -5,7 +5,7 @@
 //   GITHUB_TOKEN=... node scripts/refresh.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
-import { agentCard, agentsChart, baseLive, constellation, creditedAdvisories, fixesMap, fixesTimeline, hero, launchesVsBuilders, launchpads, shipTicker, THEMES, validator } from './visuals.mjs';
+import { agentCard, agentsChart, baseLive, chains, constellation, creditedAdvisories, fixesMap, fixesTimeline, hero, launchesVsBuilders, launchpads, shipTicker, THEMES, validator } from './visuals.mjs';
 
 const ACCOUNT = 'hey-research-lab';
 const HEY = 'https://heyresearch.xyz';
@@ -84,9 +84,10 @@ function card(theme) {
   const tiles = [
     [n(records), 'Robinhood Chain projects and tokens on record'],
     [n(pages), 'Robinhood Chain project pages, each claim with its source'],
-    [n(builders), 'teams proven to be building on Robinhood Chain'],
-    [n(prs.length), `fixes sent to ${n(repos.size)} repositories we don’t own`],
-    [n(merged.length), 'of those fixes merged by their teams'],
+    [n(builders), 'Verified Builders on Robinhood Chain'],
+    // Base, counted on its own and never added to Robinhood Chain's figures (2026-12-03).
+    [baseChain ? n(baseChain.verifiedBuilders) : 'not read', baseChain ? `Verified Builders on Base, of ${n(baseChain.published)} Base pages` : 'Verified Builders on Base'],
+    [n(prs.length), `fixes sent upstream, ${n(merged.length)} merged by their teams`],
   ];
   const w = 1200, h = 170, gap = 14, tw = (w - 48 - gap * (tiles.length - 1)) / tiles.length;
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -96,7 +97,7 @@ function card(theme) {
     const lines = [''];
     for (const word of words) (lines[lines.length - 1] + ' ' + word).trim().length > 26 ? lines.push(word) : (lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + word).trim());
     return `<g><rect x="${x}" y="24" width="${tw}" height="${h - 48}" rx="10" fill="${t.panel}" stroke="${t.line}"/>
-<text x="${x + 18}" y="72" font-size="34" font-weight="700" fill="${i >= 3 ? t.green : t.ink}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" letter-spacing="-1">${esc(value)}</text>
+<text x="${x + 18}" y="72" font-size="34" font-weight="700" fill="${i === 2 ? t.green : i === 3 ? t.baseText : t.ink}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" letter-spacing="-1">${esc(value)}</text>
 ${lines.map((line, j) => `<text x="${x + 18}" y="${98 + j * 17}" font-size="13" fill="${t.sec}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">${esc(line)}</text>`).join('\n')}</g>`;
   }).join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="HEY Research Lab in numbers">
@@ -105,8 +106,6 @@ ${body}
 </svg>
 `;
 }
-writeFileSync('assets/stats-light.svg', card('light'));
-writeFileSync('assets/stats-dark.svg', card('dark'));
 
 // ---------------------------------------------------------------- the live pictures (2026-11-01)
 async function listProjects(status) {
@@ -171,10 +170,16 @@ const securityData = await (await fetch('https://raw.githubusercontent.com/hey-r
 if (!Number.isInteger(securityData?.filed?.advisories) || !Number.isInteger(securityData?.acceptedOrPublished?.total)) throw new Error('security data/advisories.json did not parse');
 const publishedAdvisories = [];
 for (const { project, repository } of securityData.publishedReadFrom ?? []) {
-  const res = await fetch(`https://api.github.com/repos/${repository}/security-advisories?state=published&per_page=100`, { headers });
-  if (!res.ok) throw new Error(`GitHub advisories ${repository} ${res.status}`);
-  for (const a of await res.json()) {
-    if (a.state === 'published' && a.published_at && (a.credits ?? []).some((c) => c.login === ACCOUNT)) publishedAdvisories.push({ project, id: a.ghsa_id, publishedAt: a.published_at });
+  // Every page, by the Link header's cursor (this endpoint ignores ?page=): a repository can publish more than 100
+  // advisories (Priors has), and a first page alone drops ours.
+  let url = `https://api.github.com/repos/${repository}/security-advisories?state=published&per_page=100`;
+  for (let pages = 0; url && pages < 20; pages++) {
+    const res = await fetch(url, { headers });
+    if (!res.ok) throw new Error(`GitHub advisories ${repository} ${res.status}`);
+    for (const a of await res.json()) {
+      if (a.state === 'published' && a.published_at && (a.credits ?? []).some((c) => c.login === ACCOUNT) && !publishedAdvisories.some((p) => p.id === a.ghsa_id)) publishedAdvisories.push({ project, id: a.ghsa_id, publishedAt: a.published_at });
+    }
+    url = res.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1] ?? null;
   }
 }
 // Base, live on HEY since 28 Nov 2026 (2026-12-01): every page HEY publishes on Base, read from /api/projects?chain=8453,
@@ -232,7 +237,15 @@ try {
 }
 if (!builtWith.length) console.warn('Built with HEY not read: keeping the README table as it is');
 
+// The chains' own marks (2026-12-03), as heyresearch.xyz's chain switcher draws them (apps/web/public/brand/chains), kept
+// unmodified in assets/chains and carried inside the picture as data: URIs.
+const MARK_FILES = { robinhood: 'robinhood-chain.png', base: 'base.svg', ethereum: 'ethereum.svg', bnb: 'bnb-chain.png', solana: 'solana.png', elysium: 'elysium.png' };
+const chainMarks = Object.fromEntries(Object.entries(MARK_FILES).map(([key, file]) => [key, `data:${file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'};base64,${readFileSync(`assets/chains/${file}`).toString('base64')}`]));
+
+writeFileSync('assets/stats-light.svg', card('light'));
+writeFileSync('assets/stats-dark.svg', card('dark'));
 for (const theme of ['light', 'dark']) {
+  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain], marks: chainMarks }, theme));
   writeFileSync(`assets/advisories-${theme}.svg`, creditedAdvisories({ hand: securityData, published: publishedAdvisories }, theme));
   writeFileSync(`assets/chain-${theme}.svg`, constellation(building, theme));
   writeFileSync(`assets/ships-${theme}.svg`, shipTicker(week, theme));
@@ -289,10 +302,17 @@ if (builtWith.length) between('BUILTWITH', [
 ].join('\n'));
 // The advisories that are not public yet (2026-11-24): filed (kept by hand in the security repository) less the published
 // ones read live above, as of the day the hand count was made.
+// Since 2026-12-03 the security repository keeps every advisory's state as read from GitHub (counts only): accepted and
+// awaiting publication, in triage, closed, no longer reachable. Never a project, repository or severity for any of them.
 {
-  const notPublic = securityData.filed.advisories - publishedAdvisories.length;
   const asOf = new Date(`${securityData.asOf}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  if (notPublic >= 0) between('NOTPUBLIC', `As of ${asOf}, ${n(notPublic)} more advisories we filed on GitHub are not public yet, and more reports went by email or direct\nmessage. We name none of them until the team has fixed the issue and published it.`);
+  const st = securityData.states;
+  if (st && [st.acceptedNotPublished, st.triage, st.closed, st.notReachable].every(Number.isInteger)) {
+    between('NOTPUBLIC', `Read on ${asOf}: of the ${n(securityData.filed.advisories)} advisories we filed on GitHub, ${n(st.acceptedNotPublished)} are accepted and awaiting publication, ${n(st.triage)} are still in triage,\n${n(st.closed)} were closed by the team and ${n(st.notReachable)} are no longer reachable. More reports went by email or direct message. We name none of them\nuntil the team has fixed the issue and published it.`);
+  } else {
+    const notPublic = securityData.filed.advisories - publishedAdvisories.length;
+    if (notPublic >= 0) between('NOTPUBLIC', `As of ${asOf}, ${n(notPublic)} more advisories we filed on GitHub are not public yet, and more reports went by email or direct\nmessage. We name none of them until the team has fixed the issue and published it.`);
+  }
 }
 writeFileSync('README.md', readme);
 console.log(`base=${baseChain ? `${baseChain.published}/${baseChain.verifiedBuilders}` : 'not read'} home=${homeChain ? `${homeChain.published}/${homeChain.verifiedBuilders}` : 'not read'} baseItems=${baseItems?.length ?? 'not read'} passportPads=${launchpadsCredited ?? 'not read'} launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);
