@@ -608,13 +608,14 @@ ${rows}
  * Every chain on HEY by its stage, each with its own mark, as heyresearch.xyz's chain switcher draws it: the mark
  * unmodified, Ethereum's on a light tile. Live and public (Robinhood Chain, home and every default, and Base), each
  * counted on its own from /api/projects?chain=8453's catalogue.byChain; tracked but not public yet (pages read daily,
- * not shown); and the hand-checked preview lists. Never an endorsement: HEY is independent of every chain named.
+ * not shown: Ethereum, BNB Smart Chain since 3 Dec 2026, Elysium); Solana, whose groundwork is built and which HEY does
+ * not read yet; and the hand-checked preview lists. Never an endorsement: HEY is independent of every chain named.
  * `marks` maps a chain key to a data: URI, so the picture carries its marks and loads nothing (GitHub serves an SVG
  * image without its external references).
  */
 export function chains({ byChain, marks }, theme) {
   const t = THEMES[theme];
-  const w = 1200, h = 520;
+  const w = 1200, h = 574;
   const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
   const chainOf = (id) => (byChain ?? []).find((c) => c.chainId === id);
   let clipN = 0;
@@ -650,7 +651,7 @@ ${markAt(key, x + 12, y + 10, 24)}
 <text x="${x + wd - 14}" y="${y + 27}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text></g>`;
   const home = chainOf(4663);
   const base = chainOf(8453);
-  const label = `The chains HEY reads, each counted on its own. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; Base, public since 28 Nov 2026, ${figure(base?.published)} pages and ${figure(base?.verifiedBuilders)} Verified Builders on Base. Tracked, not public yet: Ethereum and Elysium. Checked by hand, not tracked daily: Ethereum, BNB Smart Chain, Solana and Elysium. Independent of every chain named.`;
+  const label = `The chains HEY reads, each counted on its own. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; Base, public since 28 Nov 2026, ${figure(base?.published)} pages and ${figure(base?.verifiedBuilders)} Verified Builders on Base. Tracked, not public yet: Ethereum, BNB Smart Chain and Elysium. Groundwork built, not read yet: Solana. Checked by hand: preview lists for Ethereum, BNB Smart Chain, Solana and Elysium. Independent of every chain named.`;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>.c{animation:in .7s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
@@ -662,14 +663,16 @@ ${live(home, 'robinhood', 'Robinhood Chain', 'home · every default', 40, t.lime
 ${live(base, 'base', 'Base', 'public since 28 Nov 2026 · API chain=8453', 610, t.base, t.baseText ?? t.ink)}
 ${heading(40, 310, 'TRACKED, NOT PUBLIC YET')}
 ${row('ethereum', 'Ethereum', 'read daily, not shown yet', 40, 322, 550)}
-${row('elysium', 'Elysium', 'read daily, not shown yet', 40, 376, 550)}
-${heading(610, 310, 'CHECKED BY HAND · NOT TRACKED DAILY')}
+${row('bnb', 'BNB Smart Chain', 'read daily, not shown yet', 40, 376, 550)}
+${row('elysium', 'Elysium', 'read daily, not shown yet', 40, 430, 550)}
+${heading(610, 310, 'CHECKED BY HAND · PREVIEW LISTS')}
 ${row('ethereum', 'Ethereum', '/ethereum', 610, 322, 270)}
 ${row('bnb', 'BNB Smart Chain', '/bsc', 890, 322, 270)}
 ${row('solana', 'Solana', '/solana', 610, 376, 270)}
 ${row('elysium', 'Elysium', '/elysium', 890, 376, 270)}
-<text x="610" y="448" font-family="${FONT}" font-size="13" fill="${t.sec}">Preview lists on heyresearch.xyz. BNB Smart Chain tracking is coming.</text>
-<text x="40" y="448" font-family="${FONT}" font-size="13" fill="${t.sec}">HEY reads these pages every day and does not show them yet.</text>
+<text x="610" y="448" font-family="${FONT}" font-size="13" fill="${t.sec}">Preview lists on heyresearch.xyz, each checked by hand.</text>
+<text x="610" y="470" font-family="${FONT}" font-size="13" fill="${t.sec}">Solana: groundwork built, not read yet.</text>
+<text x="40" y="502" font-family="${FONT}" font-size="13" fill="${t.sec}">HEY reads these pages every day and shows each chain when it opens.</text>
 <text x="40" y="${h - 24}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc('Independent: not affiliated with or endorsed by any chain, company or foundation named here · heyresearch.xyz')}</text>
 </svg>
 `;

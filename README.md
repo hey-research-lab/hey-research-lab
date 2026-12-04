@@ -38,15 +38,17 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chains-dark.svg">
-  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default, and Base, public since 28 November 2026. Tracked, not public yet: Ethereum and Elysium. Checked by hand, not tracked daily: Ethereum, BNB Smart Chain, Solana and Elysium" src="assets/chains-light.svg" width="100%">
+  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default, and Base, public since 28 November 2026. Tracked, not public yet: Ethereum, BNB Smart Chain and Elysium. Groundwork built, not read yet: Solana. Checked by hand: preview lists for Ethereum, BNB Smart Chain, Solana and Elysium" src="assets/chains-light.svg" width="100%">
 </picture>
 
 - **Live and public.** Robinhood Chain is home and every default. Base has been public since 28 November 2026, with its
   own Verified Builders; the API and the MCP server read it when asked (`chain=8453`). The two are never added together.
-- **Tracked, not public yet.** HEY reads Ethereum and Elysium pages every day by the same rules and does not show them yet.
-- **Checked by hand.** Preview lists on the site, each checked by hand and not tracked daily, with no status, score or
-  badge: [Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc),
-  [Solana](https://heyresearch.xyz/solana) and [Elysium](https://heyresearch.xyz/elysium). BNB Smart Chain tracking is coming.
+- **Tracked, not public yet.** HEY reads Ethereum, BNB Smart Chain and Elysium pages every day by the same rules, and a
+  person reviews them; each chain's pages go public when that chain opens.
+- **Groundwork built.** Solana's tables, ids and rules are in place; HEY does not read Solana yet.
+- **Checked by hand.** Preview lists on the site, each checked by hand, with no status, score or badge:
+  [Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc),
+  [Solana](https://heyresearch.xyz/solana) and [Elysium](https://heyresearch.xyz/elysium).
 
 HEY is independent. No chain, company or foundation named here endorses or works with HEY, and HEY speaks for none of them.
 
@@ -80,7 +82,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**374 project pages on Base, 98 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,684 pages and 1,554 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**374 project pages on Base, 99 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,686 pages and 1,569 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -185,6 +187,10 @@ Read on 3 December: of the 157 advisories we filed on GitHub, 5 are accepted and
 6 were closed by the team and 6 are no longer reachable. More reports went by email or direct message. We name none of them
 until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
+
+Every HEY security review now ends with a crypto inventory: each place a project's contracts trust an elliptic-curve
+signature or key, and whether it can be rotated without a redeploy. Why, in r00k's post-quantum write-up:
+[the article](https://x.com/r00k0x/status/2128689660474069178) · [on X](https://x.com/HeyResearch/status/2128690658492006628).
 
 Maintain a Robinhood Chain project and want a second pair of eyes? Ask for a review: public code, a pinned commit,
 findings sent to you privately first with a test, free for now, and a review, not an audit
@@ -308,10 +314,10 @@ with public on-chain data or a public API? Ask to join the [Token Passport](http
 
 | | |
 | --- | --- |
-| **Check a token** | [heyresearch.xyz](https://heyresearch.xyz) · `npx @hey-research-lab/check '$TICKER'` · [Telegram bot](https://t.me/HeyResearch_Bot) |
+| **Check a token** | [heyresearch.xyz](https://heyresearch.xyz) · `npx @hey-research-lab/check '$TICKER'` · [Telegram bot](https://t.me/HeyResearch_Bot) · [HEY Check](https://github.com/hey-research-lab/hey-check-extension), a browser extension that shows who is building behind a token on DEX Screener, Pons and Blockscout pages (Robinhood Chain and Base), in review on the Chrome Web Store and Firefox Add-ons |
 | **API** | free, no key: `GET /api/v1/builder?chain=4663&token=0x…`, or `chain=8453` for Base; Robinhood Chain is the default · [docs](https://heyresearch.xyz/developers) · SDK: `npm i @hey-research-lab/sdk` |
 | **Agents (MCP)** | `heyresearch.xyz/mcp`, no key, stdio or HTTP, Base on request with `chainId: 8453` · skills and plugins for Claude Code, AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents) |
-| **ERC-8004** | agent #8783 on Robinhood Chain (#56081 Ethereum, #1148006 Base), and a validator that answers one claim from counted ships: [how to ask](https://heyresearch.xyz/developers/agents#validate) |
+| **ERC-8004** | agent #8783 on Robinhood Chain (#56081 Ethereum, #1148006 Base), and a validator that answers one claim from counted ships: [how to ask](https://heyresearch.xyz/developers/agents#validate). It has answered its first shipping claim from a partner's agent on Robinhood Chain, restating the ships HEY counted ([the response](https://robinhoodchain.blockscout.com/tx/0xc68dd9777f9b685ba39e3b746d02c0d48228fe720e3c6e8d97984315444806bc)) |
 | **Proof of Ship** | an escrow that pays a builder only when HEY signs that it counted real ships: [Robinhood Chain ($WIF)](https://github.com/hey-research-lab/proof-of-ship) · [NEAR (USDC)](https://github.com/hey-research-lab/proof-of-ship-near) |
 | **Research Terminal** | a builder screener with saved views, a catalyst calendar with each lock's unlock date, who can change a project's contracts and whether an upgrade is queued in a timelock, Launch Check, a diligence pack PDF with every receipt, alerts to your own Telegram chat, and `=HEY()` in Google Sheets. Everything on the public site and its API stays free: [how access works](https://heyresearch.xyz/terminal/access) |
 | **For builders** | your page, a live [badge](https://heyresearch.xyz/badges), fixes sent as pull requests, security notes sent privately. None of it buys a place: what you ship decides |
@@ -323,7 +329,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,548 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **199** are tied to **92 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,594 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **201** are tied to **94 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
@@ -335,7 +341,7 @@ Of the **33,548 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 po
 | --- | --- |
 | [awesome-robinhood-chain](https://github.com/hey-research-lab/awesome-robinhood-chain) | Projects building on Robinhood Chain, regenerated weekly from the open dataset |
 | [hey-check](https://github.com/hey-research-lab/hey-check) | Dev check for any Robinhood Chain token: is anyone building it? A terminal answer and a shareable card |
-| [hey-check-extension](https://github.com/hey-research-lab/hey-check-extension) | HEY Check in the browser: who is building behind a token, on the token page you already have open. Coming to Chrome and Firefox, MIT |
+| [hey-check-extension](https://github.com/hey-research-lab/hey-check-extension) | HEY Check in the browser: who is building behind a token, on DEX Screener, Pons and Blockscout token pages (Robinhood Chain and Base). In review on the Chrome Web Store and Firefox Add-ons, MIT |
 | [chainprint](https://github.com/hey-research-lab/chainprint) | Offline scan of a source tree for evidence that the code targets Robinhood Chain, with a confidence anyone can recompute |
 | [rhchain-registry](https://github.com/hey-research-lab/rhchain-registry) | A CI-validated registry of Robinhood Chain infrastructure, a public source for every entry |
 | [hey-cli](https://github.com/hey-research-lab/hey-cli) | HEY's research from the terminal |
