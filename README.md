@@ -82,7 +82,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**374 project pages on Base, 99 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,687 pages and 1,569 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**369 project pages on Base, 120 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,672 pages and 1,573 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -214,10 +214,11 @@ on your repository, and we report there.
 <summary><b>The latest fixes merged</b></summary>
 
 <!-- FIXES:START -->
-**278 pull requests** sent to **220 repositories** we don’t own, **54 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
+**278 pull requests** sent to **220 repositories** we don’t own, **55 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
 
 | Merged into | The fix |
 | --- | --- |
+| [alloy-rs/chains](https://github.com/alloy-rs/chains/pull/347) | fix: set Robinhood Chain block time hints to measured values |
 | [EqualFiLabs/statics-sdk](https://github.com/EqualFiLabs/statics-sdk/pull/47) | fix(config): read the protocol manifest from the parent repository |
 | [EqualFiLabs/statics-sdk](https://github.com/EqualFiLabs/statics-sdk/pull/46) | fix(fees): route unavailable basket-staker share to treasury when POL share is zero |
 | [Merrymen-Labs/merrymen](https://github.com/Merrymen-Labs/merrymen/pull/388) | Add the MIT LICENSE file that package.json declares |
@@ -229,7 +230,6 @@ on your repository, and we report there.
 | [Twigpine/openlaunch](https://github.com/Twigpine/openlaunch/pull/109) | fix(math): fmtCompact promotes the suffix when rounding reaches 1000 |
 | [1inch/sdks](https://github.com/1inch/sdks/pull/140) | fix(sdk-core): pad HexString.fromBigInt to whole bytes |
 | [RevokeCash/revoke.cash](https://github.com/RevokeCash/revoke.cash/pull/311) | fix: keep multicall3 in exploit stats for genesis predeploys |
-| [0xfnzero/FnzSafe](https://github.com/0xfnzero/FnzSafe/pull/9) | extension: skip discovered tokens whose decimals are null instead of reading them as 0 |
 
 Every fix, open, merged or closed: **[heyresearch.xyz/contributions](https://heyresearch.xyz/contributions)** · <sub>refreshed daily</sub>
 <!-- FIXES:END -->
@@ -264,6 +264,7 @@ Products that read HEY's builder record and name themselves on their calls:
 | --- | --- | --- |
 | [Bucks (undertow)](https://www.undertow.agency) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/cleared) |
 | [Factor](https://factoragents.fun) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/factor) |
+| [Fillmark](https://fillmark.trade) | 2026-12-04 or earlier | [its page](https://heyresearch.xyz/project/fillmark-agents) |
 | [Loudscene](https://www.loudscene.com) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/loudscene) |
 | [OakAgentKit](https://oakagentkit.org) | 2026-10-29 or earlier | [its page](https://heyresearch.xyz/project/oakagentkit) |
 | [OddsEngine](https://oddsengine.live) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/oddsengine) |
@@ -329,7 +330,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,594 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **201** are tied to **94 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,682 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **199** are tied to **92 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
