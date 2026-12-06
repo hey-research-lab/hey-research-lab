@@ -82,7 +82,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**369 project pages on Base, 120 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,672 pages and 1,573 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**367 project pages on Base, 119 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,670 pages and 1,575 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -330,7 +330,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,682 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **199** are tied to **92 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,770 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **201** are tied to **94 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
