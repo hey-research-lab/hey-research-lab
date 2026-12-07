@@ -393,7 +393,7 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
     const label = i === 0 || i === days.length - 1 ? `<text x="${x + size / 2}" y="${base + 22}" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${t.sec}">${esc(shortDay(d.day))}</text>` : '';
     return `<g><title>${esc(`${d.day}: ${n(d.buildersShipping)} builders shipped${partial ? ' (day in progress)' : ''}`)}</title>${cells}</g>${label}`;
   }).join('');
-  // Each chain's chip in its own colour: Robinhood Chain in HEY's green, Base in Base's blue.
+  // Robinhood Chain's chip in HEY's green; the chains added since in one neutral chip, never pooled with home's count.
   const chip = (x, label, sub, accent, soft) => {
     const wch = 24 + label.length * 8.6 + sub.length * 7.2 + 16;
     return `<g><rect x="${x}" y="300" width="${wch.toFixed(0)}" height="36" rx="18" fill="${soft}" stroke="${accent}"/>
@@ -403,7 +403,7 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
   const homeSub = ` · home · ${n(builders)} Verified Builders`;
   const homeW = 24 + 'Robinhood Chain'.length * 8.6 + homeSub.length * 7.2 + 16;
   const baseLine = Number.isFinite(baseChain?.verifiedBuilders) ? `${n(baseChain.verifiedBuilders)} Verified Builders on Base` : null;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain — every ship with its source. Live on Robinhood Chain and Base. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages. Base${baseLine ? `: ${baseLine}` : ', the first chain added'}. Each chain is counted on its own.`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain — every ship with its source. Live on Robinhood Chain, Base, Ethereum, BNB Smart Chain and Elysium. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages.${baseLine ? ` ${baseLine}.` : ''} Each chain is counted on its own.`)}">
 <style>.q{transform-box:fill-box;transform-origin:bottom;animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:scaleY(.2)}}.k{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="16" fill="${t.bg}"/>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="15.5" fill="none" stroke="${t.line}"/>
@@ -414,7 +414,7 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
 <text x="48" y="240" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">with its source.</text>
 <text x="48" y="278" font-family="${FONT}" font-size="17" fill="${t.sec}">${esc(`Price is context, never the verdict. Each chain counted on its own · free, no wallet.`)}</text>
 ${chip(48, 'Robinhood Chain', homeSub, t.lime, t.limeSoft)}
-${chip(48 + homeW + 12, 'Base', baseLine ? ` · ${baseLine.replace(' on Base', '')}` : ' · first chain added', t.base, t.baseSoft)}
+${chip(48 + homeW + 12, 'Also live', ' · Base · Ethereum · BNB Smart Chain · Elysium', t.sec, t.panel)}
 <text x="${gridRight}" y="63" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.lime}">ROBINHOOD CHAIN · BUILDERS SHIPPING · 14 DAYS</text>
 <text x="${gridRight}" y="84" text-anchor="end" font-family="${FONT}" font-size="13" fill="${t.sec}">one square, five builders who shipped that day</text>
 <line x1="${gridLeft - 4}" x2="${gridRight + 4}" y1="${base + 4}" y2="${base + 4}" stroke="${t.line}"/>
@@ -615,7 +615,7 @@ ${rows}
  */
 export function chains({ byChain, marks }, theme) {
   const t = THEMES[theme];
-  const w = 1200, h = 574;
+  const w = 1200, h = 572;
   const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
   const chainOf = (id) => (byChain ?? []).find((c) => c.chainId === id);
   let clipN = 0;
@@ -633,7 +633,7 @@ export function chains({ byChain, marks }, theme) {
   };
   const heading = (x, y, text) => `<text x="${x}" y="${y}" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.sec}">${esc(text)}</text>`;
 
-  // Live and public: two cards, each chain's own figures.
+  // Live and public, the two largest: a wide card each, with the chain's own figures.
   const live = (c, key, name, note, x, accent, ink) => `<g class="c"><rect x="${x}" y="120" width="550" height="150" rx="12" fill="${t.panel}" stroke="${t.line}"/>
 <rect x="${x}" y="140" width="4" height="40" rx="2" fill="${accent}"/>
 ${markAt(key, x + 24, 138, 44)}
@@ -643,36 +643,43 @@ ${markAt(key, x + 24, 138, 44)}
 <text x="${x + 24}" y="255" font-family="${FONT}" font-size="13" fill="${t.sec}">published project pages</text>
 <text x="${x + 260}" y="234" font-family="${FONT}" font-size="30" font-weight="700" letter-spacing="-1" fill="${ink}">${esc(figure(c?.verifiedBuilders))}</text>
 <text x="${x + 260}" y="255" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(`Verified Builders on ${name}`)}</text></g>`;
-
-  // Tracked, not public yet; and checked by hand: one row each, a mark, a name and a short note.
+  // Live and public, the newer three: a smaller card each, the same two figures.
+  const small = (c, key, name, note, x, y, wd) => `<g class="c"><rect x="${x}" y="${y}" width="${wd}" height="132" rx="12" fill="${t.panel}" stroke="${t.line}"/>
+${markAt(key, x + 20, y + 18, 34)}
+<text x="${x + 66}" y="${y + 33}" font-family="${FONT}" font-size="17" font-weight="700" fill="${t.ink}">${esc(name)}</text>
+<text x="${x + 66}" y="${y + 52}" font-family="${FONT}" font-size="12" fill="${t.sec}">${esc(note)}</text>
+<text x="${x + 20}" y="${y + 98}" font-family="${FONT}" font-size="26" font-weight="700" letter-spacing="-1" fill="${t.ink}">${esc(figure(c?.published))}</text>
+<text x="${x + 20}" y="${y + 117}" font-family="${FONT}" font-size="12" fill="${t.sec}">published pages</text>
+<text x="${x + 180}" y="${y + 98}" font-family="${FONT}" font-size="26" font-weight="700" letter-spacing="-1" fill="${t.ink}">${esc(figure(c?.verifiedBuilders))}</text>
+<text x="${x + 180}" y="${y + 117}" font-family="${FONT}" font-size="12" fill="${t.sec}">Verified Builders</text></g>`;
+  // Not public yet; and checked by hand: one row each, a mark, a name and a short note.
   const row = (key, name, note, x, y, wd) => `<g class="c"><rect x="${x}" y="${y}" width="${wd}" height="44" rx="10" fill="${t.panel}" stroke="${t.line}"/>
 ${markAt(key, x + 12, y + 10, 24)}
 <text x="${x + 48}" y="${y + 27}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(name)}</text>
 <text x="${x + wd - 14}" y="${y + 27}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text></g>`;
   const home = chainOf(4663);
   const base = chainOf(8453);
-  const label = `The chains HEY reads, each counted on its own. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; Base, public since 28 Nov 2026, ${figure(base?.published)} pages and ${figure(base?.verifiedBuilders)} Verified Builders on Base. Tracked, not public yet: Ethereum, BNB Smart Chain and Elysium. Groundwork built, not read yet: Solana. Checked by hand: preview lists for Ethereum, BNB Smart Chain, Solana and Elysium. Independent of every chain named.`;
+  const eth = chainOf(1);
+  const bnb = chainOf(56);
+  const ely = chainOf(99901);
+  const said = (name, c) => `${name}, ${figure(c?.published)} pages and ${figure(c?.verifiedBuilders)} Verified Builders on ${name}`;
+  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. Tracked, not public yet: Solana, with a hand-checked preview list. Independent of every chain named.`;
+  const third = (1120 - 2 * 20) / 3;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>.c{animation:in .7s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
 <rect x="40" y="39" width="12" height="12" rx="3" fill="${t.lime}"/>
 <text x="60" y="50" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.lime}">THE CHAINS HEY READS</text>
 <text x="40" y="78" font-family="${FONT}" font-size="15" fill="${t.sec}">The same rules on every chain. Each chain is counted on its own, with its own Verified Builders, and never added.</text>
-${heading(40, 108, 'LIVE AND PUBLIC')}
+${heading(40, 108, 'LIVE AND PUBLIC ON HEYRESEARCH.XYZ')}
 ${live(home, 'robinhood', 'Robinhood Chain', 'home · every default', 40, t.lime, t.lime)}
 ${live(base, 'base', 'Base', 'public since 28 Nov 2026 · API chain=8453', 610, t.base, t.baseText ?? t.ink)}
-${heading(40, 310, 'TRACKED, NOT PUBLIC YET')}
-${row('ethereum', 'Ethereum', 'read daily, not shown yet', 40, 322, 550)}
-${row('bnb', 'BNB Smart Chain', 'read daily, not shown yet', 40, 376, 550)}
-${row('elysium', 'Elysium', 'read daily, not shown yet', 40, 430, 550)}
-${heading(610, 310, 'CHECKED BY HAND · PREVIEW LISTS')}
-${row('ethereum', 'Ethereum', '/ethereum', 610, 322, 270)}
-${row('bnb', 'BNB Smart Chain', '/bsc', 890, 322, 270)}
-${row('solana', 'Solana', '/solana', 610, 376, 270)}
-${row('elysium', 'Elysium', '/elysium', 890, 376, 270)}
-<text x="610" y="448" font-family="${FONT}" font-size="13" fill="${t.sec}">Preview lists on heyresearch.xyz, each checked by hand.</text>
-<text x="610" y="470" font-family="${FONT}" font-size="13" fill="${t.sec}">Solana: groundwork built, not read yet.</text>
-<text x="40" y="502" font-family="${FONT}" font-size="13" fill="${t.sec}">HEY reads these pages every day and shows each chain when it opens.</text>
+${small(eth, 'ethereum', 'Ethereum', 'beta · API chain=1', 40, 290, third)}
+${small(bnb, 'bnb', 'BNB Smart Chain', 'beta · on the website', 40 + third + 20, 290, third)}
+${small(ely, 'elysium', 'Elysium', 'beta · on the website', 40 + 2 * (third + 20), 290, third)}
+${heading(40, 462, 'TRACKED, NOT PUBLIC YET · CHECKED BY HAND')}
+${row('solana', 'Solana', 'read by the same rules, not shown yet', 40, 474, 550)}
+${row('solana', 'Solana preview list', 'heyresearch.xyz/solana', 610, 474, 550)}
 <text x="40" y="${h - 24}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc('Independent: not affiliated with or endorsed by any chain, company or foundation named here · heyresearch.xyz')}</text>
 </svg>
 `;

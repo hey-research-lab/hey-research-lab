@@ -205,6 +205,27 @@ try {
 const chainOf = (id) => (Array.isArray(baseChains) ? baseChains.find((c) => c.chainId === id && Number.isInteger(c.published) && Number.isInteger(c.verifiedBuilders)) : undefined);
 const homeChain = chainOf(4663);
 const baseChain = chainOf(8453);
+// The chains public on the website since 6–7 Dec 2026 (2026-12-07): Ethereum from the same catalogue.byChain when the API
+// reads it, else, like BNB Smart Chain and Elysium (on the website only, not in the API yet), from the chain page's own
+// counts (its `<slug>-counts` list). Each is counted on its own and never added; a page that does not say draws "not read".
+async function chainFromPage(slug, chainId, name) {
+  try {
+    const page = await (await heyFetch(`${HEY}/${slug}`)).text();
+    const block = page.match(new RegExp(`data-testid="${slug}-counts"[^>]*>([\\s\\S]*?)</dl>`))?.[1] ?? '';
+    const read = (label) => {
+      const m = block.match(new RegExp(`<dt[^>]*>${label}</dt><dd[^>]*>([0-9,]+)<`));
+      return m ? Number(m[1].replace(/,/g, '')) : undefined;
+    };
+    const published = read(`published on ${name}`);
+    const verifiedBuilders = read(`Verified Builders on ${name}`);
+    if (Number.isInteger(published) && Number.isInteger(verifiedBuilders)) return { chainId, chain: name, published, verifiedBuilders };
+  } catch {}
+  console.warn(`${name} not read from /${slug}`);
+  return undefined;
+}
+const ethereumChain = chainOf(1) ?? (await chainFromPage('ethereum', 1, 'Ethereum'));
+const bnbChain = chainOf(56) ?? (await chainFromPage('bsc', 56, 'BNB Smart Chain'));
+const elysiumChain = chainOf(99901) ?? (await chainFromPage('elysium', 99901, 'Elysium'));
 // How many launchpads the Token Passport credits for the Launched stamp (2026-12-01). The page feeds no API, so this
 // counts the partner links of its "launched" kind; a page that does not say leaves the number out of the picture.
 let launchpadsCredited;
@@ -245,7 +266,7 @@ const chainMarks = Object.fromEntries(Object.entries(MARK_FILES).map(([key, file
 writeFileSync('assets/stats-light.svg', card('light'));
 writeFileSync('assets/stats-dark.svg', card('dark'));
 for (const theme of ['light', 'dark']) {
-  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain], marks: chainMarks }, theme));
+  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain, ethereumChain, bnbChain, elysiumChain].filter(Boolean), marks: chainMarks }, theme));
   writeFileSync(`assets/advisories-${theme}.svg`, creditedAdvisories({ hand: securityData, published: publishedAdvisories }, theme));
   writeFileSync(`assets/chain-${theme}.svg`, constellation(building, theme));
   writeFileSync(`assets/ships-${theme}.svg`, shipTicker(week, theme));
@@ -293,6 +314,10 @@ if (homeChain && baseChain) between('BASE', `**${n(baseChain.published)} project
   + 'Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. '
   + 'The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. '
   + `**[heyresearch.xyz/base](${HEY}/base)** · <sub>refreshed daily</sub>`);
+if (homeChain && baseChain) {
+  const line = (c, name) => `**${name}** ${c ? `${n(c.published)} pages, ${n(c.verifiedBuilders)} Verified Builders on ${name}` : 'not read'}`;
+  between('CHAINS', `${[line(homeChain, 'Robinhood Chain'), line(baseChain, 'Base'), line(ethereumChain, 'Ethereum'), line(bnbChain, 'BNB Smart Chain'), line(elysiumChain, 'Elysium')].join(' · ')}. Each chain counted on its own, never added · <sub>refreshed daily</sub>`);
+}
 if (builtWith.length) between('BUILTWITH', [
   '| Product | Using HEY since | On HEY |',
   '| --- | --- | --- |',
@@ -315,4 +340,4 @@ if (builtWith.length) between('BUILTWITH', [
   }
 }
 writeFileSync('README.md', readme);
-console.log(`base=${baseChain ? `${baseChain.published}/${baseChain.verifiedBuilders}` : 'not read'} home=${homeChain ? `${homeChain.published}/${homeChain.verifiedBuilders}` : 'not read'} baseItems=${baseItems?.length ?? 'not read'} passportPads=${launchpadsCredited ?? 'not read'} launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);
+console.log(`eth=${ethereumChain ? `${ethereumChain.published}/${ethereumChain.verifiedBuilders}` : 'not read'} bsc=${bnbChain ? `${bnbChain.published}/${bnbChain.verifiedBuilders}` : 'not read'} elysium=${elysiumChain ? `${elysiumChain.published}/${elysiumChain.verifiedBuilders}` : 'not read'} base=${baseChain ? `${baseChain.published}/${baseChain.verifiedBuilders}` : 'not read'} home=${homeChain ? `${homeChain.published}/${homeChain.verifiedBuilders}` : 'not read'} baseItems=${baseItems?.length ?? 'not read'} passportPads=${launchpadsCredited ?? 'not read'} launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);
