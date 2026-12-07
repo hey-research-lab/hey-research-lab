@@ -204,11 +204,12 @@ Every HEY security review now ends with a crypto inventory: each place a project
 signature or key, and whether it can be rotated without a redeploy. Why, in r00k's post-quantum write-up:
 [the article](https://x.com/r00k0x/status/2128689660474069178) · [on X](https://x.com/HeyResearch/status/2128690658492006628).
 
-Maintain a Robinhood Chain project and want a second pair of eyes? Ask for a review: public code, a pinned commit,
-findings sent to you privately first with a test, free for now, and a review, not an audit
-([how it works](https://github.com/hey-research-lab/security#ask-for-a-review)). Or turn on
-[private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
-on your repository, and we report there.
+HEY Security Review covers projects on any chain: public code, a pinned commit, findings sent to the team privately first
+with a test, and a review, not an audit ([how it works](https://github.com/hey-research-lab/security#reviews)).
+Reviews are free until 15 December 2026. After that it is a paid service, and each week HEY still picks one or two
+projects for a free, one-time review; HEY picks them and is not taking new requests now. Maintain a repository? Turn on
+[private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository),
+and we report there.
 
 ## Fixes we sent upstream
 
@@ -376,7 +377,7 @@ Of the **33,834 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 po
 | [hey-agent-contract](https://github.com/hey-research-lab/hey-agent-contract) | The public contract of HEY's agent answers: schemas, types, fixtures and test vectors |
 | [hey-project-manifest](https://github.com/hey-research-lab/hey-project-manifest) | `/.well-known/hey-project.json`, a format for a project to declare its repos, contracts and sites |
 | [hey-research-receipts](https://github.com/hey-research-lab/hey-research-receipts) | A spec and validator for what an agent cited and concluded about a project |
-| [security](https://github.com/hey-research-lab/security) | How we report security issues to Robinhood Chain projects, and the teams that fixed them |
+| [security](https://github.com/hey-research-lab/security) | How we report security issues in projects on any chain, and the teams that fixed them |
 | [hey-edge-probe](https://github.com/hey-research-lab/hey-edge-probe) | An hourly outside check of heyresearch.xyz against our own performance budget |
 
 </details>
