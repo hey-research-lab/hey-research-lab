@@ -51,7 +51,7 @@
   a [preview list](https://heyresearch.xyz/solana), checked by hand, with no status, score or badge.
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,679 pages, 1,578 Verified Builders on Robinhood Chain · **Base** 359 pages, 119 Verified Builders on Base · **Ethereum** 106 pages, 26 Verified Builders on Ethereum · **BNB Smart Chain** 22 pages, 7 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,680 pages, 1,580 Verified Builders on Robinhood Chain · **Base** 359 pages, 119 Verified Builders on Base · **Ethereum** 107 pages, 26 Verified Builders on Ethereum · **BNB Smart Chain** 22 pages, 7 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -92,7 +92,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**359 project pages on Base, 119 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,679 pages and 1,578 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**359 project pages on Base, 119 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,680 pages and 1,580 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -227,10 +227,12 @@ and we report there.
 <summary><b>The latest fixes merged</b></summary>
 
 <!-- FIXES:START -->
-**278 pull requests** sent to **220 repositories** we don’t own, **55 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
+**278 pull requests** sent to **220 repositories** we don’t own, **57 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
 
 | Merged into | The fix |
 | --- | --- |
+| [electric-capital/open-dev-data](https://github.com/electric-capital/open-dev-data/pull/3138) | Robinhood Chain: add 178 repositories (monthly update) |
+| [electric-capital/open-dev-data](https://github.com/electric-capital/open-dev-data/pull/3139) | Robinhood Chain: remove 30 repositories that no longer exist |
 | [alloy-rs/chains](https://github.com/alloy-rs/chains/pull/347) | fix: set Robinhood Chain block time hints to measured values |
 | [EqualFiLabs/statics-sdk](https://github.com/EqualFiLabs/statics-sdk/pull/47) | fix(config): read the protocol manifest from the parent repository |
 | [EqualFiLabs/statics-sdk](https://github.com/EqualFiLabs/statics-sdk/pull/46) | fix(fees): route unavailable basket-staker share to treasury when POL share is zero |
@@ -241,8 +243,6 @@ and we report there.
 | [0xfnzero/FnzSafe](https://github.com/0xfnzero/FnzSafe/pull/10) | evm-services: replace the unreachable OrdoFi fallback for Robinhood Chain |
 | [graphprotocol/networks-registry](https://github.com/graphprotocol/networks-registry/pull/261) | Fix uniqueness check for firehose.firstStreamableBlock.id |
 | [Twigpine/openlaunch](https://github.com/Twigpine/openlaunch/pull/109) | fix(math): fmtCompact promotes the suffix when rounding reaches 1000 |
-| [1inch/sdks](https://github.com/1inch/sdks/pull/140) | fix(sdk-core): pad HexString.fromBigInt to whole bytes |
-| [RevokeCash/revoke.cash](https://github.com/RevokeCash/revoke.cash/pull/311) | fix: keep multicall3 in exploit stats for genesis predeploys |
 
 Every fix, open, merged or closed: **[heyresearch.xyz/contributions](https://heyresearch.xyz/contributions)** · <sub>refreshed daily</sub>
 <!-- FIXES:END -->
@@ -348,7 +348,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **33,834 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **202** are tied to **94 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **33,856 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **202** are tied to **94 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
