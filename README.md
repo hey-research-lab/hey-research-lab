@@ -51,7 +51,7 @@
   a [preview list](https://heyresearch.xyz/solana), checked by hand, with no status, score or badge.
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,724 pages, 1,603 Verified Builders on Robinhood Chain · **Base** 362 pages, 122 Verified Builders on Base · **Ethereum** 136 pages, 36 Verified Builders on Ethereum · **BNB Smart Chain** 45 pages, 9 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,734 pages, 1,611 Verified Builders on Robinhood Chain · **Base** 426 pages, 137 Verified Builders on Base · **Ethereum** 162 pages, 51 Verified Builders on Ethereum · **BNB Smart Chain** 52 pages, 13 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -92,7 +92,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**362 project pages on Base, 122 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,724 pages and 1,603 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**426 project pages on Base, 137 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,734 pages and 1,611 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -195,7 +195,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </details>
 
 <!-- NOTPUBLIC:START -->
-Read on 9 December: of the 161 advisories we filed on GitHub, 4 are accepted and awaiting publication, 103 are still in triage,
+Read on 11 December: of the 172 advisories we filed on GitHub, 5 are accepted and awaiting publication, 113 are still in triage,
 6 were closed by the team and 6 are no longer reachable. More reports went by email or direct message. We name none of them
 until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
@@ -348,7 +348,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,107 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **209** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,182 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **211** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
