@@ -53,7 +53,7 @@
   [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,742 pages, 1,621 Verified Builders on Robinhood Chain · **Base** 430 pages, 138 Verified Builders on Base · **Ethereum** 215 pages, 69 Verified Builders on Ethereum · **BNB Smart Chain** 68 pages, 17 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,744 pages, 1,621 Verified Builders on Robinhood Chain · **Base** 434 pages, 138 Verified Builders on Base · **Ethereum** 217 pages, 69 Verified Builders on Ethereum · **BNB Smart Chain** 68 pages, 17 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -94,7 +94,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**430 project pages on Base, 138 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,742 pages and 1,621 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**434 project pages on Base, 138 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,744 pages and 1,621 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -289,7 +289,7 @@ Products that read HEY's builder record and name themselves on their calls:
 | [OddsEngine](https://oddsengine.live) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/oddsengine) |
 | [Ostra](https://ostraagent.xyz) | 2026-11-05 or earlier | [its page](https://heyresearch.xyz/project/ostra-agent) |
 | [predict FWA](https://www.pfwa.fun) | 2026-10-22 or earlier | [its page](https://heyresearch.xyz/project/predict-fwa) |
-| [Quiver Executor Agent](https://quivervault.xyz) | 2026-11-27 or earlier | [its page](https://heyresearch.xyz/project/quivervault) |
+| [Quiver Executor Agent](https://quivervault.xyz) | 2026-11-27 or earlier | no page |
 | [Quotum](https://quotum.org) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/quotum) |
 | [Reinkeep](https://reinkeep.xyz) | 2026-11-23 or earlier | no page |
 | [Toll](https://t0ll.xyz) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/toll) |
@@ -354,7 +354,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,241 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,248 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
