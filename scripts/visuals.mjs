@@ -606,26 +606,28 @@ ${rows}
 
 /**
  * Every chain on HEY by its stage, each with its own mark, as heyresearch.xyz's chain switcher draws it: the mark
- * unmodified, Ethereum's on a light tile. Live and public (Robinhood Chain, home and every default, and Base), each
- * counted on its own from /api/projects?chain=8453's catalogue.byChain; tracked but not public yet (pages read daily,
- * not shown: Ethereum, BNB Smart Chain since 3 Dec 2026, Elysium); Solana, whose groundwork is built and which HEY does
- * not read yet; and the hand-checked preview lists. Never an endorsement: HEY is independent of every chain named.
+ * unmodified, Ethereum's and Algorand's on a light tile. Live and public: Robinhood Chain, home and every default, and
+ * Base, Ethereum, BNB Smart Chain and Elysium, each counted on its own from /api/projects?chain=8453's catalogue.byChain
+ * (the API and MCP read all four when a call names their chain id, since 11 Dec 2026); tracked but not public yet:
+ * Solana and, since 12 Dec 2026, Algorand, each with its hand-checked preview list. Never an endorsement: HEY is
+ * independent of every chain named.
  * `marks` maps a chain key to a data: URI, so the picture carries its marks and loads nothing (GitHub serves an SVG
  * image without its external references).
  */
 export function chains({ byChain, marks }, theme) {
   const t = THEMES[theme];
-  const w = 1200, h = 572;
+  const w = 1200, h = 626;
   const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
   const chainOf = (id) => (byChain ?? []).find((c) => c.chainId === id);
   let clipN = 0;
-  // A mark in a rounded square; Ethereum's black diamond sits on a white tile with a hairline, as on the site.
+  // A mark in a rounded square; Ethereum's diamond and Algorand's mark, black on a transparent ground, sit on a white
+  // tile with a hairline, as on the site.
   const markAt = (key, x, y, size) => {
     const uri = marks?.[key];
     if (!uri) return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size / 5}" fill="${t.line}"/>`;
     const id = `cm-${theme}-${clipN++}`;
     const r = (size / 5).toFixed(1);
-    if (key === 'ethereum') {
+    if (key === 'ethereum' || key === 'algorand') {
       const pad = Math.round(size * 0.12);
       return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" fill="#FFFFFF" stroke="${t.line}"/><image href="${uri}" x="${x + pad}" y="${y + pad}" width="${size - 2 * pad}" height="${size - 2 * pad}"/>`;
     }
@@ -663,7 +665,7 @@ ${markAt(key, x + 12, y + 10, 24)}
   const bnb = chainOf(56);
   const ely = chainOf(99901);
   const said = (name, c) => `${name}, ${figure(c?.published)} pages and ${figure(c?.verifiedBuilders)} Verified Builders on ${name}`;
-  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. Tracked, not public yet: Solana, with a hand-checked preview list. Independent of every chain named.`;
+  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. Tracked, not public yet: Solana and Algorand, each with a hand-checked preview list. Independent of every chain named.`;
   const third = (1120 - 2 * 20) / 3;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>.c{animation:in .7s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}}${REDUCED}</style>
@@ -675,11 +677,13 @@ ${heading(40, 108, 'LIVE AND PUBLIC ON HEYRESEARCH.XYZ')}
 ${live(home, 'robinhood', 'Robinhood Chain', 'home · every default', 40, t.lime, t.lime)}
 ${live(base, 'base', 'Base', 'public since 28 Nov 2026 · API chain=8453', 610, t.base, t.baseText ?? t.ink)}
 ${small(eth, 'ethereum', 'Ethereum', 'beta · API chain=1', 40, 290, third)}
-${small(bnb, 'bnb', 'BNB Smart Chain', 'beta · on the website', 40 + third + 20, 290, third)}
-${small(ely, 'elysium', 'Elysium', 'beta · on the website', 40 + 2 * (third + 20), 290, third)}
+${small(bnb, 'bnb', 'BNB Smart Chain', 'beta · API chain=56', 40 + third + 20, 290, third)}
+${small(ely, 'elysium', 'Elysium', 'beta · API chain=99901', 40 + 2 * (third + 20), 290, third)}
 ${heading(40, 462, 'TRACKED, NOT PUBLIC YET · CHECKED BY HAND')}
 ${row('solana', 'Solana', 'read by the same rules, not shown yet', 40, 474, 550)}
 ${row('solana', 'Solana preview list', 'heyresearch.xyz/solana', 610, 474, 550)}
+${row('algorand', 'Algorand', 'tracked since 12 Dec 2026, not shown yet', 40, 528, 550)}
+${row('algorand', 'Algorand preview list', 'heyresearch.xyz/algorand', 610, 528, 550)}
 <text x="40" y="${h - 24}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc('Independent: not affiliated with or endorsed by any chain, company or foundation named here · heyresearch.xyz')}</text>
 </svg>
 `;

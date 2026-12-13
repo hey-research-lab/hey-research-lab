@@ -205,8 +205,8 @@ try {
 const chainOf = (id) => (Array.isArray(baseChains) ? baseChains.find((c) => c.chainId === id && Number.isInteger(c.published) && Number.isInteger(c.verifiedBuilders)) : undefined);
 const homeChain = chainOf(4663);
 const baseChain = chainOf(8453);
-// The chains public on the website since 6–7 Dec 2026 (2026-12-07): Ethereum from the same catalogue.byChain when the API
-// reads it, else, like BNB Smart Chain and Elysium (on the website only, not in the API yet), from the chain page's own
+// The chains public on the website since 6–7 Dec 2026 (2026-12-07): Ethereum, BNB Smart Chain and Elysium from the same
+// catalogue.byChain (the API reads all three since 11 Dec 2026), else from the chain page's own
 // counts (its `<slug>-counts` list). Each is counted on its own and never added; a page that does not say draws "not read".
 async function chainFromPage(slug, chainId, name) {
   try {
@@ -260,7 +260,7 @@ if (!builtWith.length) console.warn('Built with HEY not read: keeping the README
 
 // The chains' own marks (2026-12-03), as heyresearch.xyz's chain switcher draws them (apps/web/public/brand/chains), kept
 // unmodified in assets/chains and carried inside the picture as data: URIs.
-const MARK_FILES = { robinhood: 'robinhood-chain.png', base: 'base.svg', ethereum: 'ethereum.svg', bnb: 'bnb-chain.png', solana: 'solana.png', elysium: 'elysium.png' };
+const MARK_FILES = { robinhood: 'robinhood-chain.png', base: 'base.svg', ethereum: 'ethereum.svg', bnb: 'bnb-chain.png', solana: 'solana.png', elysium: 'elysium.png', algorand: 'algorand.png' };
 const chainMarks = Object.fromEntries(Object.entries(MARK_FILES).map(([key, file]) => [key, `data:${file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'};base64,${readFileSync(`assets/chains/${file}`).toString('base64')}`]));
 
 writeFileSync('assets/stats-light.svg', card('light'));

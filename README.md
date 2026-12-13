@@ -38,20 +38,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chains-dark.svg">
-  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default; Base, public since 28 November 2026; and Ethereum, BNB Smart Chain and Elysium, in beta. Tracked, not public yet: Solana, with a hand-checked preview list" src="assets/chains-light.svg" width="100%">
+  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default; Base, public since 28 November 2026; and Ethereum, BNB Smart Chain and Elysium, in beta. Tracked, not public yet: Solana and Algorand, each with a hand-checked preview list" src="assets/chains-light.svg" width="100%">
 </picture>
 
 - **Live and public.** Robinhood Chain is home and every default. Base has been public since 28 November 2026;
   Ethereum, BNB Smart Chain and Elysium joined it on the website in December 2026, in beta. Each chain has its own
   pages and its own Verified Builders, published by the same gate, and the chains are never added together. The API and
-  the MCP server read Base (`chain=8453`) and Ethereum (`chain=1`) when asked; BNB Smart Chain and Elysium are on the
-  website only for now. Pages: [Base](https://heyresearch.xyz/base), [Ethereum](https://heyresearch.xyz/ethereum),
-  [BNB Smart Chain](https://heyresearch.xyz/bsc) and [Elysium](https://heyresearch.xyz/elysium).
-- **Tracked, not public yet.** HEY reads Solana pages by the same rules; they go public when Solana opens. Until then,
-  a [preview list](https://heyresearch.xyz/solana), checked by hand, with no status, score or badge.
+  the MCP server read Base (`chain=8453`), Ethereum (`chain=1`), BNB Smart Chain (`chain=56`) and Elysium
+  (`chain=99901`) when asked; every default stays Robinhood Chain. Pages: [Base](https://heyresearch.xyz/base),
+  [Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc) and
+  [Elysium](https://heyresearch.xyz/elysium).
+- **Tracked, not public yet.** HEY reads Solana pages, and since 12 December 2026 Algorand pages, by the same rules; they
+  go public when each chain opens. Until then, each has a preview list checked by hand, with no status, score or badge:
+  [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,747 pages, 1,615 Verified Builders on Robinhood Chain · **Base** 429 pages, 138 Verified Builders on Base · **Ethereum** 188 pages, 62 Verified Builders on Ethereum · **BNB Smart Chain** 68 pages, 17 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,742 pages, 1,621 Verified Builders on Robinhood Chain · **Base** 430 pages, 138 Verified Builders on Base · **Ethereum** 215 pages, 69 Verified Builders on Ethereum · **BNB Smart Chain** 68 pages, 17 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -92,7 +94,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**429 project pages on Base, 138 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,747 pages and 1,615 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**430 project pages on Base, 138 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,742 pages and 1,621 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -123,7 +125,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </a>
 
 <details>
-<summary><b>Published advisories we found (47)</b></summary>
+<summary><b>Published advisories we found (51)</b></summary>
 
 | Project | Advisory | Severity | Our credit |
 | --- | --- | --- | --- |
@@ -133,6 +135,8 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 | [Ocean Protocol](https://github.com/oceanprotocol/ocean-node) | [GHSA-v94x-xp6q-28g5](https://github.com/oceanprotocol/ocean-node/security/advisories/GHSA-v94x-xp6q-28g5): every admin command was authorised by one signature over the admin's address, a nonce and the command's name only, so a node relaying a signed `collectFees` could re-point it to another destination, and the signature could be replayed on the admin's other nodes | Medium | Reporter · ocean-node 6.0.0 named as the patched version |
 | [Ethernal](https://github.com/tryethernal/ethernal) | [GHSA-h95w-84r3-2wmx](https://github.com/tryethernal/ethernal/security/advisories/GHSA-h95w-84r3-2wmx): when `AUTH_SECRET` was unset, as the self-hosted installer left it, any request naming a user id was accepted as that user, so anyone could read an admin's API token and the faucet's private key | Critical | Reporter · fixed in 5.19.5 |
 | [Ethernal](https://github.com/tryethernal/ethernal) | [GHSA-gcv3-72c3-2jq3](https://github.com/tryethernal/ethernal/security/advisories/GHSA-gcv3-72c3-2jq3): one unauthenticated contract-verification request with crafted constructor arguments looped the backend forever | High | Reporter · fixed in 5.19.5 |
+| [Taho](https://github.com/tahowallet/extension) | [GHSA-fcx9-fc56-q5q9](https://github.com/tahowallet/extension/security/advisories/GHSA-fcx9-fc56-q5q9): during onboarding a new wallet's recovery phrase was written to the extension's storage in clear text, and on Chromium-based browsers the old record stayed on disk after Taho cleared it | Medium | Reporter · opened and published by the team, fixed in v0.67.2 within a day ([Taho's post](https://blog.taho.xyz/security-at-taho-patched-vulnerability-disclosures/)) |
+| [ApeWorX](https://github.com/ApeWorX/ape) | [GHSA-qx7h-4cg5-m4pm](https://github.com/ApeWorX/ape/security/advisories/GHSA-qx7h-4cg5-m4pm): `extract_archive` checked each tar member's name but not where a link pointed, so a `pypi:` contract dependency could write through a hard link to any file the user owns on Python 3.10 to 3.13 | High | Reporter · fixed in eth-ape 0.8.56 with our pull request [#2878](https://github.com/ApeWorX/ape/pull/2878) |
 | [Hookr](https://github.com/Hookr-fun/hookr-contracts) | [GHSA-m3fx-pjvg-cmf7](https://github.com/Hookr-fun/hookr-contracts/security/advisories/GHSA-m3fx-pjvg-cmf7): the per-wallet launch cap counted per contract for router swaps, so one buyer could hold many caps | Low | Reporter |
 | [Hookr](https://github.com/Hookr-fun/hookr-contracts) | [GHSA-43mv-935h-rpm7](https://github.com/Hookr-fun/hookr-contracts/security/advisories/GHSA-43mv-935h-rpm7): in the first-release time shares, a lock made after a drop could share in that drop | Low | Finder · fixed in the 29 Oct release |
 | [Priors](https://github.com/priors-agents/priors) | [GHSA-w9hf-749g-9jv9](https://github.com/priors-agents/priors/security/advisories/GHSA-w9hf-749g-9jv9): a loan paid to the LineKey contract's own address left the USDG there for good, since LineKey has no way to move a token | Medium | Reporter · Priors paid a bounty award for it on 7 Dec ([#37](https://github.com/priors-agents/priors/issues/37)) |
@@ -174,6 +178,8 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 | [Sigil](https://github.com/SeierkDeveloper/Sigil) | [GHSA-fqh9-xcrq-cgpg](https://github.com/SeierkDeveloper/Sigil/security/advisories/GHSA-fqh9-xcrq-cgpg): a review Sigil asked for. A token cap kept the form's default 18 decimals, so a "50 USDG" cap became 50 trillion on chain (Medium); every listed contract or token was a recipient on chain, and `transferIdentity` could name a new owner who never agreed (Low) | Medium | Reporter · fixed about two hours after the report, before the contracts went live |
 | [Elyora](https://github.com/elyora-liquidity/elyora-hook) | [GHSA-h542-v2v4-r3fj](https://github.com/elyora-liquidity/elyora-hook/security/advisories/GHSA-h542-v2v4-r3fj): the contracts read the amount Uniswap v4 returns from `modifyLiquidity`, which includes the fees a position has earned, as principal: a one-coin deposit into ElyoraStakes (live on Elysium) got the vault's own swap fee back at the stakers' cost, and an order placed in ElyoraHook (not yet deployed) could fail or take an open epoch's fees | Medium | Reporter · fixed within a day, in v2 |
 | [Furtive](https://github.com/furtiveapp/furtive-protocol) | [GHSA-g4jw-jmwq-7fm8](https://github.com/furtiveapp/furtive-protocol/security/advisories/GHSA-g4jw-jmwq-7fm8): a review Furtive asked for, on Robinhood Chain's testnet: a stop-loss order could be filled before its price was reached (Medium), plus four Lows and notes | Medium | Reporter · fixes within a day, on a new testnet vault |
+| [Mortise](https://github.com/mortiseagentvault/mortise) | [GHSA-mwjf-q7mj-v92q](https://github.com/mortiseagentvault/mortise/security/advisories/GHSA-mwjf-q7mj-v92q): MortiseQuantumCheckV2 counted a vault under the first lock as a locked guardian, though that vault's agents could reach Lock v2 | Low | Reporter · fixed within a day with a second check contract and SDK 0.7.2 |
+| [Mortise](https://github.com/mortiseagentvault/mortise) | [GHSA-jwv6-mg4g-rf4m](https://github.com/mortiseagentvault/mortise/security/advisories/GHSA-jwv6-mg4g-rf4m): a recovery that keeps a post-quantum key was approved, ran its whole delay and could never be applied | Low | Reporter · fixed within a day in the SDK and MCP server 0.7.2 |
 
 </details>
 
@@ -195,8 +201,8 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </details>
 
 <!-- NOTPUBLIC:START -->
-Read on 11 December: of the 172 advisories we filed on GitHub, 5 are accepted and awaiting publication, 113 are still in triage,
-6 were closed by the team and 6 are no longer reachable. More reports went by email or direct message. We name none of them
+Read on 13 December: of the 172 advisories we filed on GitHub, 5 are accepted and awaiting publication, 104 are still in triage,
+6 were closed by the team and 12 are no longer reachable. More reports went by email or direct message. We name none of them
 until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
 
@@ -227,10 +233,11 @@ and we report there.
 <summary><b>The latest fixes merged</b></summary>
 
 <!-- FIXES:START -->
-**280 pull requests** sent to **218 repositories** we don’t own, **57 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
+**281 pull requests** sent to **219 repositories** we don’t own, **58 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
 
 | Merged into | The fix |
 | --- | --- |
+| [ApeWorX/ape](https://github.com/ApeWorX/ape/pull/2878) | fix: extract tar members with the "data" filter |
 | [electric-capital/open-dev-data](https://github.com/electric-capital/open-dev-data/pull/3138) | Robinhood Chain: add 178 repositories (monthly update) |
 | [electric-capital/open-dev-data](https://github.com/electric-capital/open-dev-data/pull/3139) | Robinhood Chain: remove 30 repositories that no longer exist |
 | [alloy-rs/chains](https://github.com/alloy-rs/chains/pull/347) | fix: set Robinhood Chain block time hints to measured values |
@@ -242,7 +249,6 @@ and we report there.
 | [beefyfinance/beefy-api](https://github.com/beefyfinance/beefy-api/pull/1975) | fix(robinhood): drop the OrdoFi RPC, which no longer resolves |
 | [0xfnzero/FnzSafe](https://github.com/0xfnzero/FnzSafe/pull/10) | evm-services: replace the unreachable OrdoFi fallback for Robinhood Chain |
 | [graphprotocol/networks-registry](https://github.com/graphprotocol/networks-registry/pull/261) | Fix uniqueness check for firehose.firstStreamableBlock.id |
-| [Twigpine/openlaunch](https://github.com/Twigpine/openlaunch/pull/109) | fix(math): fmtCompact promotes the suffix when rounding reaches 1000 |
 
 Every fix, open, merged or closed: **[heyresearch.xyz/contributions](https://heyresearch.xyz/contributions)** · <sub>refreshed daily</sub>
 <!-- FIXES:END -->
@@ -329,8 +335,8 @@ with public on-chain data or a public API? Ask to join the [Token Passport](http
 | | |
 | --- | --- |
 | **Check a token** | [heyresearch.xyz](https://heyresearch.xyz) · `npx @hey-research-lab/check '$TICKER'` · [Telegram bot](https://t.me/HeyResearch_Bot) · [HEY Check](https://github.com/hey-research-lab/hey-check-extension), a browser extension that shows who is building behind a token on DEX Screener, Pons and Blockscout pages (Robinhood Chain and Base), on the [Chrome Web Store](https://chromewebstore.google.com/detail/hey-check/foohblfnmpnfgelgdmeihnpedhlembld) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hey-check/) |
-| **API** | free, no key: `GET /api/v1/builder?chain=4663&token=0x…`, or `chain=8453` for Base; Robinhood Chain is the default · [docs](https://heyresearch.xyz/developers) · SDK: `npm i @hey-research-lab/sdk` |
-| **Agents (MCP)** | `heyresearch.xyz/mcp`, no key, stdio or HTTP, Base on request with `chainId: 8453` · skills and plugins for Claude Code, AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents) |
+| **API** | free, no key: `GET /api/v1/builder?chain=4663&token=0x…`, or `chain=8453` for Base, `1` for Ethereum, `56` for BNB Smart Chain, `99901` for Elysium; Robinhood Chain is the default · [docs](https://heyresearch.xyz/developers) · SDK: `npm i @hey-research-lab/sdk` |
+| **Agents (MCP)** | `heyresearch.xyz/mcp`, no key, stdio or HTTP, other chains on request with `chainId` (8453, 1, 56 or 99901) · skills and plugins for Claude Code, AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents) |
 | **ERC-8004** | agent #8783 on Robinhood Chain (#56081 Ethereum, #1148006 Base), and a validator that answers one claim from counted ships: [how to ask](https://heyresearch.xyz/developers/agents#validate). It has answered its first shipping claim from a partner's agent on Robinhood Chain, restating the ships HEY counted ([the response](https://robinhoodchain.blockscout.com/tx/0xc68dd9777f9b685ba39e3b746d02c0d48228fe720e3c6e8d97984315444806bc)) |
 | **Proof of Ship** | an escrow that pays a builder only when HEY signs that it counted real ships: [Robinhood Chain ($WIF)](https://github.com/hey-research-lab/proof-of-ship) · [NEAR (USDC)](https://github.com/hey-research-lab/proof-of-ship-near) |
 | **Research Terminal** | a builder screener with saved views, a catalyst calendar with each lock's unlock date, who can change a project's contracts and whether an upgrade is queued in a timelock, Launch Check, a diligence pack PDF with every receipt, alerts to your own Telegram chat, and `=HEY()` in Google Sheets. Everything on the public site and its API stays free: [how access works](https://heyresearch.xyz/terminal/access) |
@@ -348,7 +354,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,224 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,241 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
@@ -388,5 +394,5 @@ Small, well-described issues are labelled
 [good first issue](https://github.com/search?q=user%3Ahey-research-lab+label%3A%22good+first+issue%22+state%3Aopen&type=issues).
 Found a security issue in one of our repositories? Write to hi@heyresearch.xyz or [x.com/HeyResearch](https://x.com/HeyResearch).
 
-<p align="center"><sub>Community-run by HEY Research Lab · not affiliated with or endorsed by Robinhood, Base, Coinbase, the Ethereum Foundation, BNB Chain, Binance, the Solana Foundation, Solana Labs, Kinetiq, Uniswap Labs, Hugging Face, NEAR, Google, Mozilla or any other project named here · a HEY badge is verified from
+<p align="center"><sub>Community-run by HEY Research Lab · not affiliated with or endorsed by Robinhood, Base, Coinbase, the Ethereum Foundation, BNB Chain, Binance, the Solana Foundation, Solana Labs, the Algorand Foundation, Kinetiq, Uniswap Labs, Hugging Face, NEAR, Google, Mozilla or any other project named here · a HEY badge is verified from
 public evidence, not a Robinhood certification · not investment advice.</sub></p>
