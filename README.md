@@ -53,7 +53,7 @@
   [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,766 pages, 1,625 Verified Builders on Robinhood Chain · **Base** 478 pages, 142 Verified Builders on Base · **Ethereum** 257 pages, 77 Verified Builders on Ethereum · **BNB Smart Chain** 78 pages, 19 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,788 pages, 1,630 Verified Builders on Robinhood Chain · **Base** 484 pages, 143 Verified Builders on Base · **Ethereum** 269 pages, 78 Verified Builders on Ethereum · **BNB Smart Chain** 80 pages, 20 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -94,7 +94,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**478 project pages on Base, 142 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,766 pages and 1,625 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**484 project pages on Base, 143 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,788 pages and 1,630 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -125,10 +125,11 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </a>
 
 <details>
-<summary><b>Published advisories we found (51)</b></summary>
+<summary><b>Published advisories we found (53)</b></summary>
 
 | Project | Advisory | Severity | Our credit |
 | --- | --- | --- | --- |
+| [Starknet](https://github.com/starknet-foundation/starknet.js) | [GHSA-9fpp-pp63-rhgr](https://github.com/starknet-foundation/starknet.js/security/advisories/GHSA-9fpp-pp63-rhgr): SNIP-12 typed data accepted type names the spec forbids (`Order*` next to `Order`, and a type named `enum`), so a signed order could verify with its amounts swapped | High | Reporter · fixed in starknet 11.14.1, which we re-tested |
 | [Sourcify](https://github.com/argotorg/sourcify) | [GHSA-726m-wjrf-m267](https://github.com/argotorg/sourcify/security/advisories/GHSA-726m-wjrf-m267): two input checks in the public verify endpoint could be combined so that anyone, with no account, made the verification server download a git repository and run a file from it | Critical | Reporter · fixed within about a day |
 | [Sourcify](https://github.com/argotorg/sourcify) | [GHSA-w97v-g4q9-998q](https://github.com/argotorg/sourcify/security/advisories/GHSA-w97v-g4q9-998q): a match on an old creation transaction alone stored an Exact Match for an address that now holds different code | Medium | Reporter · fixed within about a day |
 | [Sourcify](https://github.com/argotorg/sourcify) | [GHSA-mg7q-xhfh-rmfq](https://github.com/argotorg/sourcify/security/advisories/GHSA-mg7q-xhfh-rmfq): the library call protection left the first 21 bytes of on-chain code unchecked, so a library that starts with other code still got an Exact Match | Medium | Reporter · fixed within about a day |
@@ -180,6 +181,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 | [Furtive](https://github.com/furtiveapp/furtive-protocol) | [GHSA-g4jw-jmwq-7fm8](https://github.com/furtiveapp/furtive-protocol/security/advisories/GHSA-g4jw-jmwq-7fm8): a review Furtive asked for, on Robinhood Chain's testnet: a stop-loss order could be filled before its price was reached (Medium), plus four Lows and notes | Medium | Reporter · fixes within a day, on a new testnet vault |
 | [Mortise](https://github.com/mortiseagentvault/mortise) | [GHSA-mwjf-q7mj-v92q](https://github.com/mortiseagentvault/mortise/security/advisories/GHSA-mwjf-q7mj-v92q): MortiseQuantumCheckV2 counted a vault under the first lock as a locked guardian, though that vault's agents could reach Lock v2 | Low | Reporter · fixed within a day with a second check contract and SDK 0.7.2 |
 | [Mortise](https://github.com/mortiseagentvault/mortise) | [GHSA-jwv6-mg4g-rf4m](https://github.com/mortiseagentvault/mortise/security/advisories/GHSA-jwv6-mg4g-rf4m): a recovery that keeps a post-quantum key was approved, ran its whole delay and could never be applied | Low | Reporter · fixed within a day in the SDK and MCP server 0.7.2 |
+| [Magic Money](https://github.com/M2AF/Magic-Money-Wallet) | [GHSA-55rg-9gfh-j52m](https://github.com/M2AF/Magic-Money-Wallet/security/advisories/GHSA-55rg-9gfh-j52m): in the desktop wallet's built-in browser, any website could call every wallet handler and send funds with the unlocked seed | Critical | Reporter · fixed in v0.11.4 the same day, which we re-tested |
 
 </details>
 
@@ -201,7 +203,7 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </details>
 
 <!-- NOTPUBLIC:START -->
-Read on 13 December: of the 172 advisories we filed on GitHub, 5 are accepted and awaiting publication, 104 are still in triage,
+Read on 16 December: of the 175 advisories we filed on GitHub, 6 are accepted and awaiting publication, 104 are still in triage,
 6 were closed by the team and 12 are no longer reachable. More reports went by email or direct message. We name none of them
 until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
@@ -354,7 +356,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,310 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **214** are tied to **97 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,336 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **214** are tied to **97 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
