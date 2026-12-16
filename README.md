@@ -58,10 +58,10 @@
 <!-- CHAINS:END -->
 
 <p>
-  <a href="https://heyresearch.xyz"><img alt="heyresearch.xyz on 7 December 2026: the homepage, Robinhood Chain's Verified Builders and the projects shipping now" src="assets/site/home-2026-12-07.png" width="49%"></a>
-  <a href="https://heyresearch.xyz/ethereum"><img alt="heyresearch.xyz/ethereum on 7 December 2026: Ethereum builders, counted on Ethereum alone" src="assets/site/ethereum-2026-12-07.png" width="49%"></a>
+  <a href="https://heyresearch.xyz"><img alt="heyresearch.xyz on 16 December 2026: the homepage opens on all chains, with Verified Builders and the builders who shipped in the last 7 days for each of the seven chains, each counted on its own, and the projects shipping now" src="assets/site/home-2026-12-16.png" width="49%"></a>
+  <a href="https://heyresearch.xyz/algorand"><img alt="heyresearch.xyz/algorand on 16 December 2026: Algorand builders, counted on Algorand alone, on the website only, every page checked by hand" src="assets/site/algorand-2026-12-16.png" width="49%"></a>
 </p>
-<p align="center"><sub>heyresearch.xyz on 7 December 2026: the homepage, and the Ethereum builders page</sub></p>
+<p align="center"><sub>heyresearch.xyz on 16 December 2026: the homepage, and the Algorand builders page</sub></p>
 
 HEY is independent. No chain, company or foundation named here endorses or works with HEY, and HEY speaks for none of them.
 
