@@ -226,6 +226,11 @@ async function chainFromPage(slug, chainId, name) {
 const ethereumChain = chainOf(1) ?? (await chainFromPage('ethereum', 1, 'Ethereum'));
 const bnbChain = chainOf(56) ?? (await chainFromPage('bsc', 56, 'BNB Smart Chain'));
 const elysiumChain = chainOf(99901) ?? (await chainFromPage('elysium', 99901, 'Elysium'));
+// Algorand (public on the website since 13 Dec 2026) and Solana (since 14 Dec 2026) are on the website only: the API and
+// MCP do not read them, so their counts come from each chain page's own list. Every page published on either was checked
+// by hand. Counted on their own and never added; a page that does not say draws "not read".
+const solanaChain = await chainFromPage('solana', 792703809, 'Solana');
+const algorandChain = await chainFromPage('algorand', 4160, 'Algorand');
 // How many launchpads the Token Passport credits for the Launched stamp (2026-12-01). The page feeds no API, so this
 // counts the partner links of its "launched" kind; a page that does not say leaves the number out of the picture.
 let launchpadsCredited;
@@ -266,7 +271,7 @@ const chainMarks = Object.fromEntries(Object.entries(MARK_FILES).map(([key, file
 writeFileSync('assets/stats-light.svg', card('light'));
 writeFileSync('assets/stats-dark.svg', card('dark'));
 for (const theme of ['light', 'dark']) {
-  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain, ethereumChain, bnbChain, elysiumChain].filter(Boolean), marks: chainMarks }, theme));
+  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain, ethereumChain, bnbChain, elysiumChain, solanaChain, algorandChain].filter(Boolean), marks: chainMarks }, theme));
   writeFileSync(`assets/advisories-${theme}.svg`, creditedAdvisories({ hand: securityData, published: publishedAdvisories }, theme));
   writeFileSync(`assets/chain-${theme}.svg`, constellation(building, theme));
   writeFileSync(`assets/ships-${theme}.svg`, shipTicker(week, theme));
@@ -316,7 +321,7 @@ if (homeChain && baseChain) between('BASE', `**${n(baseChain.published)} project
   + `**[heyresearch.xyz/base](${HEY}/base)** · <sub>refreshed daily</sub>`);
 if (homeChain && baseChain) {
   const line = (c, name) => `**${name}** ${c ? `${n(c.published)} pages, ${n(c.verifiedBuilders)} Verified Builders on ${name}` : 'not read'}`;
-  between('CHAINS', `${[line(homeChain, 'Robinhood Chain'), line(baseChain, 'Base'), line(ethereumChain, 'Ethereum'), line(bnbChain, 'BNB Smart Chain'), line(elysiumChain, 'Elysium')].join(' · ')}. Each chain counted on its own, never added · <sub>refreshed daily</sub>`);
+  between('CHAINS', `${[line(homeChain, 'Robinhood Chain'), line(baseChain, 'Base'), line(ethereumChain, 'Ethereum'), line(bnbChain, 'BNB Smart Chain'), line(elysiumChain, 'Elysium')].join(' · ')} · on the website only, every page checked by hand: ${[line(solanaChain, 'Solana'), line(algorandChain, 'Algorand')].join(' · ')}. Each chain counted on its own, never added · <sub>refreshed daily</sub>`);
 }
 if (builtWith.length) between('BUILTWITH', [
   '| Product | Using HEY since | On HEY |',

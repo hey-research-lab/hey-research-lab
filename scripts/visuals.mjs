@@ -608,15 +608,15 @@ ${rows}
  * Every chain on HEY by its stage, each with its own mark, as heyresearch.xyz's chain switcher draws it: the mark
  * unmodified, Ethereum's and Algorand's on a light tile. Live and public: Robinhood Chain, home and every default, and
  * Base, Ethereum, BNB Smart Chain and Elysium, each counted on its own from /api/projects?chain=8453's catalogue.byChain
- * (the API and MCP read all four when a call names their chain id, since 11 Dec 2026); tracked but not public yet:
- * Solana and, since 12 Dec 2026, Algorand, each with its hand-checked preview list. Never an endorsement: HEY is
- * independent of every chain named.
+ * (the API and MCP read all four when a call names their chain id, since 11 Dec 2026); on the website only, every page
+ * checked by hand: Algorand (public since 13 Dec 2026) and Solana (since 14 Dec 2026), counted from each chain page's
+ * own list. Never an endorsement: HEY is independent of every chain named.
  * `marks` maps a chain key to a data: URI, so the picture carries its marks and loads nothing (GitHub serves an SVG
  * image without its external references).
  */
 export function chains({ byChain, marks }, theme) {
   const t = THEMES[theme];
-  const w = 1200, h = 626;
+  const w = 1200, h = 666;
   const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
   const chainOf = (id) => (byChain ?? []).find((c) => c.chainId === id);
   let clipN = 0;
@@ -664,8 +664,10 @@ ${markAt(key, x + 12, y + 10, 24)}
   const eth = chainOf(1);
   const bnb = chainOf(56);
   const ely = chainOf(99901);
+  const sol = chainOf(792703809);
+  const alg = chainOf(4160);
   const said = (name, c) => `${name}, ${figure(c?.published)} pages and ${figure(c?.verifiedBuilders)} Verified Builders on ${name}`;
-  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. Tracked, not public yet: Solana and Algorand, each with a hand-checked preview list. Independent of every chain named.`;
+  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. On the website only, every page checked by hand: ${said('Solana', sol)}; ${said('Algorand', alg)}. Independent of every chain named.`;
   const third = (1120 - 2 * 20) / 3;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>.c{animation:in .7s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}}${REDUCED}</style>
@@ -679,11 +681,9 @@ ${live(base, 'base', 'Base', 'public since 28 Nov 2026 · API chain=8453', 610, 
 ${small(eth, 'ethereum', 'Ethereum', 'beta · API chain=1', 40, 290, third)}
 ${small(bnb, 'bnb', 'BNB Smart Chain', 'beta · API chain=56', 40 + third + 20, 290, third)}
 ${small(ely, 'elysium', 'Elysium', 'beta · API chain=99901', 40 + 2 * (third + 20), 290, third)}
-${heading(40, 462, 'TRACKED, NOT PUBLIC YET · CHECKED BY HAND')}
-${row('solana', 'Solana', 'read by the same rules, not shown yet', 40, 474, 550)}
-${row('solana', 'Solana preview list', 'heyresearch.xyz/solana', 610, 474, 550)}
-${row('algorand', 'Algorand', 'tracked since 12 Dec 2026, not shown yet', 40, 528, 550)}
-${row('algorand', 'Algorand preview list', 'heyresearch.xyz/algorand', 610, 528, 550)}
+${heading(40, 462, 'ON THE WEBSITE ONLY · EVERY PAGE CHECKED BY HAND')}
+${small(sol, 'solana', 'Solana', 'beta · public since 14 Dec 2026 · not in the API yet', 40, 474, 550)}
+${small(alg, 'algorand', 'Algorand', 'beta · public since 13 Dec 2026 · not in the API yet', 610, 474, 550)}
 <text x="40" y="${h - 24}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc('Independent: not affiliated with or endorsed by any chain, company or foundation named here · heyresearch.xyz')}</text>
 </svg>
 `;

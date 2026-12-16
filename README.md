@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>Reads</b> the code, releases and deployments of teams building onchain: live on Robinhood Chain, Base, Ethereum, BNB Smart Chain and Elysium.<br>
+  <b>Reads</b> the code, releases and deployments of teams building onchain: live on Robinhood Chain, Base, Ethereum, BNB Smart Chain, Elysium, Solana and Algorand.<br>
   <b>Answers</b> one question with evidence: who is still building, and what did they ship?<br>
   <b>Links</b> every claim to its source. Price is context, never the verdict. Free, no wallet, nothing for sale.
 </p>
@@ -38,7 +38,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chains-dark.svg">
-  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default; Base, public since 28 November 2026; and Ethereum, BNB Smart Chain and Elysium, in beta. Tracked, not public yet: Solana and Algorand, each with a hand-checked preview list" src="assets/chains-light.svg" width="100%">
+  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default; Base, public since 28 November 2026; and Ethereum, BNB Smart Chain and Elysium, in beta. On the website only, every page checked by hand: Solana and Algorand" src="assets/chains-light.svg" width="100%">
 </picture>
 
 - **Live and public.** Robinhood Chain is home and every default. Base has been public since 28 November 2026;
@@ -48,12 +48,13 @@
   (`chain=99901`) when asked; every default stays Robinhood Chain. Pages: [Base](https://heyresearch.xyz/base),
   [Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc) and
   [Elysium](https://heyresearch.xyz/elysium).
-- **Tracked, not public yet.** HEY reads Solana pages, and since 12 December 2026 Algorand pages, by the same rules; they
-  go public when each chain opens. Until then, each has a preview list checked by hand, with no status, score or badge:
-  [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
+- **On the website only, every page checked by hand.** Algorand has been public on the website since 13 December 2026
+  and Solana since 14 December 2026, in beta. Their pages are published by the same gate, with their own Verified
+  Builders on each chain, and a moderator checked every published page by hand. The API and the MCP server do not read
+  either chain yet. Pages: [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,811 pages, 1,638 Verified Builders on Robinhood Chain · **Base** 486 pages, 144 Verified Builders on Base · **Ethereum** 283 pages, 82 Verified Builders on Ethereum · **BNB Smart Chain** 80 pages, 20 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,813 pages, 1,639 Verified Builders on Robinhood Chain · **Base** 486 pages, 144 Verified Builders on Base · **Ethereum** 283 pages, 82 Verified Builders on Ethereum · **BNB Smart Chain** 80 pages, 20 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 5 pages, 5 Verified Builders on Solana · **Algorand** 8 pages, 5 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -94,7 +95,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**486 project pages on Base, 144 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,811 pages and 1,638 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**486 project pages on Base, 144 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,813 pages and 1,639 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -214,8 +215,10 @@ signature or key, and whether it can be rotated without a redeploy. Why, in r00k
 
 HEY Security Review covers projects on any chain: public code, a pinned commit, findings sent to the team privately first
 with a test, and a review, not an audit ([how it works](https://github.com/hey-research-lab/security#reviews)).
-Reviews are free until 15 December 2026. After that it is a paid service, and each week HEY still picks one or two
-projects for a free, one-time review; HEY picks them and is not taking new requests now. Maintain a repository? Turn on
+Free review requests closed on 15 December 2026, and HEY Security Review is now a paid service: from $250 for a diff
+review, with one retest included. Paying in $HEY takes 25% off and starts now; USDC on Base and USDG on Robinhood Chain
+open on 1 January 2027 ([prices and how to pay](https://github.com/hey-research-lab/security#prices)). Each week HEY
+still picks one project for a free, one-time review. Maintain a repository? Turn on
 [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository),
 and we report there.
 
@@ -235,7 +238,7 @@ and we report there.
 <summary><b>The latest fixes merged</b></summary>
 
 <!-- FIXES:START -->
-**282 pull requests** sent to **220 repositories** we don’t own, **58 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
+**283 pull requests** sent to **221 repositories** we don’t own, **58 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
 
 | Merged into | The fix |
 | --- | --- |
@@ -356,7 +359,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,364 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **214** are tied to **97 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,367 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **214** are tied to **97 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
@@ -385,7 +388,7 @@ Of the **34,364 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 po
 | [hey-agent-contract](https://github.com/hey-research-lab/hey-agent-contract) | The public contract of HEY's agent answers: schemas, types, fixtures and test vectors |
 | [hey-project-manifest](https://github.com/hey-research-lab/hey-project-manifest) | `/.well-known/hey-project.json`, a format for a project to declare its repos, contracts and sites |
 | [hey-research-receipts](https://github.com/hey-research-lab/hey-research-receipts) | A spec and validator for what an agent cited and concluded about a project |
-| [security](https://github.com/hey-research-lab/security) | How we report security issues in projects on any chain, and the teams that fixed them |
+| [security](https://github.com/hey-research-lab/security) | HEY Security Review: how we review code on any chain, what it costs, how we report issues, and the teams that fixed them |
 | [hey-edge-probe](https://github.com/hey-research-lab/hey-edge-probe) | An hourly outside check of heyresearch.xyz against our own performance budget |
 
 </details>
