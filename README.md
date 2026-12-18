@@ -54,7 +54,7 @@
   either chain yet. Pages: [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,836 pages, 1,642 Verified Builders on Robinhood Chain · **Base** 488 pages, 144 Verified Builders on Base · **Ethereum** 286 pages, 85 Verified Builders on Ethereum · **BNB Smart Chain** 80 pages, 20 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 5 pages, 5 Verified Builders on Solana · **Algorand** 8 pages, 5 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,885 pages, 1,658 Verified Builders on Robinhood Chain · **Base** 489 pages, 145 Verified Builders on Base · **Ethereum** 286 pages, 85 Verified Builders on Ethereum · **BNB Smart Chain** 80 pages, 20 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 8 pages, 8 Verified Builders on Solana · **Algorand** 8 pages, 5 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -95,7 +95,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**488 project pages on Base, 144 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,836 pages and 1,642 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**489 project pages on Base, 145 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,885 pages and 1,658 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -297,7 +297,7 @@ Products that read HEY's builder record and name themselves on their calls:
 | [Quiver Executor Agent](https://quivervault.xyz) | 2026-11-27 or earlier | no page |
 | [Quotum](https://quotum.org) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/quotum) |
 | [Reinkeep](https://reinkeep.xyz) | 2026-11-23 or earlier | no page |
-| [Toll](https://t0ll.xyz) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/toll) |
+| [Toll](https://t0ll.xyz) | 2026-11-08 or earlier | no page |
 | [Trnch](https://trnch.fun) | 2026-11-10 or earlier | [its page](https://heyresearch.xyz/project/trnch) |
 | [Wafermap](https://wafermap.xyz) | 2026-11-06 or earlier | [its page](https://heyresearch.xyz/project/wafermap) |
 
@@ -359,7 +359,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,395 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **211** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,439 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **211** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
