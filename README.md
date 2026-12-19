@@ -54,7 +54,7 @@
   either chain yet. Pages: [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 5,885 pages, 1,658 Verified Builders on Robinhood Chain · **Base** 489 pages, 145 Verified Builders on Base · **Ethereum** 286 pages, 85 Verified Builders on Ethereum · **BNB Smart Chain** 80 pages, 20 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 8 pages, 8 Verified Builders on Solana · **Algorand** 8 pages, 5 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 5,910 pages, 1,670 Verified Builders on Robinhood Chain · **Base** 492 pages, 146 Verified Builders on Base · **Ethereum** 287 pages, 85 Verified Builders on Ethereum · **BNB Smart Chain** 82 pages, 21 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 8 pages, 8 Verified Builders on Solana · **Algorand** 8 pages, 5 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -95,7 +95,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**489 project pages on Base, 145 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,885 pages and 1,658 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**492 project pages on Base, 146 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 5,910 pages and 1,670 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -238,10 +238,11 @@ and we report there.
 <summary><b>The latest fixes merged</b></summary>
 
 <!-- FIXES:START -->
-**283 pull requests** sent to **221 repositories** we don’t own, **59 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
+**283 pull requests** sent to **221 repositories** we don’t own, **60 merged** so far. When we read a team’s code to check what they shipped and find a bug we can fix, we send the fix: dead explorer links, wrong chain config, block-time maths, stale contract addresses. Each one is the team’s call to take.
 
 | Merged into | The fix |
 | --- | --- |
+| [tirante-dev/gascurve](https://github.com/tirante-dev/gascurve/pull/168) | fix: point Robinhood explorer links at Robinscan and the testnet Blockscout |
 | [RWA-ID/x402fi](https://github.com/RWA-ID/x402fi/pull/2) | Reviews: paid flow with HEY Research Lab |
 | [ApeWorX/ape](https://github.com/ApeWorX/ape/pull/2878) | fix: extract tar members with the "data" filter |
 | [electric-capital/open-dev-data](https://github.com/electric-capital/open-dev-data/pull/3138) | Robinhood Chain: add 178 repositories (monthly update) |
@@ -253,7 +254,6 @@ and we report there.
 | [priors-agents/priors](https://github.com/priors-agents/priors/pull/28) | Drop the OrdoFi RPC (domain gone) and fix the skill's explorer link |
 | [ethereum-lists/chains](https://github.com/ethereum-lists/chains/pull/8997) | Remove unresolvable OrdoFi RPC from Robinhood Chain (eip155-4663) |
 | [beefyfinance/beefy-api](https://github.com/beefyfinance/beefy-api/pull/1975) | fix(robinhood): drop the OrdoFi RPC, which no longer resolves |
-| [0xfnzero/FnzSafe](https://github.com/0xfnzero/FnzSafe/pull/10) | evm-services: replace the unreachable OrdoFi fallback for Robinhood Chain |
 
 Every fix, open, merged or closed: **[heyresearch.xyz/contributions](https://heyresearch.xyz/contributions)** · <sub>refreshed daily</sub>
 <!-- FIXES:END -->
@@ -287,18 +287,21 @@ Products that read HEY's builder record and name themselves on their calls:
 | Product | Using HEY since | On HEY |
 | --- | --- | --- |
 | [Bucks (undertow)](https://www.undertow.agency) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/cleared) |
+| [dido.surf](https://dido.surf) | 2026-12-18 or earlier | no page |
 | [Factor](https://factoragents.fun) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/factor) |
 | [Fillmark](https://fillmark.trade) | 2026-12-04 or earlier | [its page](https://heyresearch.xyz/project/fillmark-agents) |
 | [Loudscene](https://www.loudscene.com) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/loudscene) |
 | [OakAgentKit](https://oakagentkit.org) | 2026-10-29 or earlier | [its page](https://heyresearch.xyz/project/oakagentkit) |
 | [OddsEngine](https://oddsengine.live) | 2026-11-08 or earlier | [its page](https://heyresearch.xyz/project/oddsengine) |
 | [Ostra](https://ostraagent.xyz) | 2026-11-05 or earlier | [its page](https://heyresearch.xyz/project/ostra-agent) |
+| [Oxva](https://oxva.cloud) | 2026-12-18 or earlier | [its page](https://heyresearch.xyz/project/oxva-0eefdb) |
 | [predict FWA](https://www.pfwa.fun) | 2026-10-22 or earlier | [its page](https://heyresearch.xyz/project/predict-fwa) |
 | [Quiver Executor Agent](https://quivervault.xyz) | 2026-11-27 or earlier | no page |
 | [Quotum](https://quotum.org) | 2026-11-04 or earlier | [its page](https://heyresearch.xyz/project/quotum) |
 | [Reinkeep](https://reinkeep.xyz) | 2026-11-23 or earlier | no page |
 | [Toll](https://t0ll.xyz) | 2026-11-08 or earlier | no page |
 | [Trnch](https://trnch.fun) | 2026-11-10 or earlier | [its page](https://heyresearch.xyz/project/trnch) |
+| [Velta](https://usevelta.xyz) | 2026-12-18 or earlier | [its page](https://heyresearch.xyz/project/velta) |
 | [Wafermap](https://wafermap.xyz) | 2026-11-06 or earlier | [its page](https://heyresearch.xyz/project/wafermap) |
 
 As listed on **[heyresearch.xyz/developers/built-with](https://heyresearch.xyz/developers/built-with)**, A to Z, a credit and never a ranking. "Using HEY since" is the oldest call HEY's request log still holds (it keeps 90 days) · <sub>refreshed daily</sub>
@@ -359,7 +362,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,439 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **211** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,471 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **210** are tied to **94 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
