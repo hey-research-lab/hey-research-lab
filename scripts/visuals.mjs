@@ -370,11 +370,12 @@ ${weekBars}
 /**
  * The profile's hero: HEY's line on the left, and on the right the last 14 days on Robinhood Chain as columns of squares,
  * one square for every five builders HEY read shipping that day (rounded up), today's column lighter while it is read.
- * Complete at rest: the squares only rise in.
+ * Under the line, the seven chains as HEY stages them: Robinhood Chain, then Base, Ethereum, BNB Smart Chain and Elysium
+ * (website, API and MCP), then Solana and Algorand on a second row (website only). Complete at rest: the squares only rise in.
  */
 export function hero({ chain, builders, pages, baseChain }, theme) {
   const t = THEMES[theme];
-  const w = 1200, h = 380;
+  const w = 1200, h = 424;
   const days = (chain.days ?? []).filter((d) => Number.isFinite(d.buildersShipping)).slice(-14);
   const today = days.at(-1)?.day;
   const per = 5, base = 286;
@@ -393,17 +394,18 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
     const label = i === 0 || i === days.length - 1 ? `<text x="${x + size / 2}" y="${base + 22}" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${t.sec}">${esc(shortDay(d.day))}</text>` : '';
     return `<g><title>${esc(`${d.day}: ${n(d.buildersShipping)} builders shipped${partial ? ' (day in progress)' : ''}`)}</title>${cells}</g>${label}`;
   }).join('');
-  // Robinhood Chain's chip in HEY's green; the chains added since in one neutral chip, never pooled with home's count.
-  const chip = (x, label, sub, accent, soft) => {
+  // Robinhood Chain's chip in HEY's green; the chains added since in neutral chips, never pooled with home's count:
+  // the four the API and MCP also read beside it, and the two on the website only on a row of their own.
+  const chip = (x, label, sub, accent, soft, y = 300) => {
     const wch = 24 + label.length * 8.6 + sub.length * 7.2 + 16;
-    return `<g><rect x="${x}" y="300" width="${wch.toFixed(0)}" height="36" rx="18" fill="${soft}" stroke="${accent}"/>
-<circle cx="${x + 20}" cy="318" r="4.5" fill="${accent}"/>
-<text x="${x + 34}" y="323" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(label)}<tspan font-weight="400" fill="${t.sec}">${esc(sub)}</tspan></text></g>`;
+    return `<g><rect x="${x}" y="${y}" width="${wch.toFixed(0)}" height="36" rx="18" fill="${soft}" stroke="${accent}"/>
+<circle cx="${x + 20}" cy="${y + 18}" r="4.5" fill="${accent}"/>
+<text x="${x + 34}" y="${y + 23}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(label)}<tspan font-weight="400" fill="${t.sec}">${esc(sub)}</tspan></text></g>`;
   };
   const homeSub = ` · home · ${n(builders)} Verified Builders`;
   const homeW = 24 + 'Robinhood Chain'.length * 8.6 + homeSub.length * 7.2 + 16;
   const baseLine = Number.isFinite(baseChain?.verifiedBuilders) ? `${n(baseChain.verifiedBuilders)} Verified Builders on Base` : null;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain — every ship with its source. Live on Robinhood Chain, Base, Ethereum, BNB Smart Chain and Elysium. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages.${baseLine ? ` ${baseLine}.` : ''} Each chain is counted on its own.`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain — every ship with its source. Live on Robinhood Chain, Base, Ethereum, BNB Smart Chain and Elysium; Solana and Algorand on the website only. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages.${baseLine ? ` ${baseLine}.` : ''} Each chain is counted on its own.`)}">
 <style>.q{transform-box:fill-box;transform-origin:bottom;animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:scaleY(.2)}}.k{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="16" fill="${t.bg}"/>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="15.5" fill="none" stroke="${t.line}"/>
@@ -415,6 +417,7 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
 <text x="48" y="278" font-family="${FONT}" font-size="17" fill="${t.sec}">${esc(`Price is context, never the verdict. Each chain counted on its own · free, no wallet.`)}</text>
 ${chip(48, 'Robinhood Chain', homeSub, t.lime, t.limeSoft)}
 ${chip(48 + homeW + 12, 'Also live', ' · Base · Ethereum · BNB Smart Chain · Elysium', t.sec, t.panel)}
+${chip(48, 'Website only', ' · Solana · Algorand', t.sec, t.panel, 346)}
 <text x="${gridRight}" y="63" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.lime}">ROBINHOOD CHAIN · BUILDERS SHIPPING · 14 DAYS</text>
 <text x="${gridRight}" y="84" text-anchor="end" font-family="${FONT}" font-size="13" fill="${t.sec}">one square, five builders who shipped that day</text>
 <line x1="${gridLeft - 4}" x2="${gridRight + 4}" y1="${base + 4}" y2="${base + 4}" stroke="${t.line}"/>
