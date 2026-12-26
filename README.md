@@ -54,7 +54,7 @@
   either chain yet. Pages: [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 6,053 pages, 1,735 Verified Builders on Robinhood Chain · **Base** 493 pages, 146 Verified Builders on Base · **Ethereum** 290 pages, 87 Verified Builders on Ethereum · **BNB Smart Chain** 84 pages, 22 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 44 pages, 31 Verified Builders on Solana · **Algorand** 8 pages, 7 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 6,054 pages, 1,735 Verified Builders on Robinhood Chain · **Base** 493 pages, 146 Verified Builders on Base · **Ethereum** 290 pages, 87 Verified Builders on Ethereum · **BNB Smart Chain** 84 pages, 22 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 44 pages, 31 Verified Builders on Solana · **Algorand** 8 pages, 7 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 <p>
@@ -95,7 +95,7 @@ version" when it points at something anyone can check, and "Project's own word" 
 </picture>
 
 <!-- BASE:START -->
-**493 project pages on Base, 146 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 6,053 pages and 1,735 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**493 project pages on Base, 146 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 6,054 pages and 1,735 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
 ## Security credits
@@ -362,7 +362,7 @@ It is also listed in the [Official MCP Registry](https://registry.modelcontextpr
 <!-- MCP:END -->
 
 <!-- HOOKS:START -->
-Of the **34,770 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **213** are tied to **96 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,771 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **213** are tied to **96 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
