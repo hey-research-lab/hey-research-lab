@@ -338,7 +338,7 @@ if (builtWith.length) between('BUILTWITH', [
   const asOf = new Date(`${securityData.asOf}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
   const st = securityData.states;
   if (st && [st.acceptedNotPublished, st.triage, st.closed, st.notReachable].every(Number.isInteger)) {
-    between('NOTPUBLIC', `Read on ${asOf}: of the ${n(securityData.filed.advisories)} advisories we filed on GitHub, ${n(st.acceptedNotPublished)} are accepted and awaiting publication, ${n(st.triage)} are still in triage,\n${n(st.closed)} were closed by the team and ${n(st.notReachable)} are no longer reachable. More reports went by email or direct message. We name none of them\nuntil the team has fixed the issue and published it.`);
+    between('NOTPUBLIC', `Read on ${asOf}: of the ${n(securityData.filed.advisories)} advisories we filed on GitHub across ${n(securityData.filed.projects)} projects, ${n(st.acceptedNotPublished)} are accepted and awaiting publication, ${n(st.triage)} are still in triage,\n${n(st.closed)} were closed by the team and ${n(st.notReachable)} are no longer reachable. ${Number.isInteger(securityData.elsewhere?.moreThan) ? `More than ${n(securityData.elsewhere.moreThan)} other reports` : 'More reports'} went by email,\ndirect message or a bounty programme. We name none of them until the team has fixed the issue and published it.`);
   } else {
     const notPublic = securityData.filed.advisories - publishedAdvisories.length;
     if (notPublic >= 0) between('NOTPUBLIC', `As of ${asOf}, ${n(notPublic)} more advisories we filed on GitHub are not public yet, and more reports went by email or direct\nmessage. We name none of them until the team has fixed the issue and published it.`);

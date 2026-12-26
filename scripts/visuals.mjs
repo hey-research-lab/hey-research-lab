@@ -309,22 +309,25 @@ export function creditedAdvisories({ hand, published }, theme, now = new Date())
 
   const w = 1200, top = 112, rowH = 46, size = 22, gap = 7, sq = 650;
   // A row wraps its squares onto more lines once it reaches the right edge (the filed row runs to dozens).
-  const perLine = Math.floor((w - 40 - 56 - sq) / (size + gap));
-  const lineH = size + gap;
+  // The ones that are not public (in triage, closed) are drawn smaller, so the published ones stay what the eye meets.
+  const grid = (cell, space) => ({ cell, step: cell + space, perLine: Math.floor((w - 40 - 56 - sq) / (cell + space)) });
+  const full = grid(size, gap), small = { ...grid(12, 5), perLine: 18 }; // 18 leaves room for the note after the last square
   let cursor = top;
   const squares = rows.map((r, i) => {
     const y = cursor;
     const total = r.published + r.accepted + (r.filed ?? 0);
-    const lines = Math.max(1, Math.ceil(total / perLine));
-    cursor += rowH + (lines - 1) * lineH;
-    const at = (k) => ({ x: sq + (k % perLine) * (size + gap), y: y + Math.floor(k / perLine) * lineH });
+    const g = r.filed ? small : full;
+    const lines = Math.max(1, Math.ceil(total / g.perLine));
+    cursor += rowH + (lines - 1) * g.step;
+    const inset = r.filed ? 5 : 0;
+    const at = (k) => ({ x: sq + (k % g.perLine) * g.step, y: y + inset + Math.floor(k / g.perLine) * g.step });
     const cells = [];
     for (let k = 0; k < r.published; k++) { const c = at(k); cells.push(`<rect class="m" style="animation-delay:${((i + k) * 0.31 % 4).toFixed(2)}s" x="${c.x}" y="${c.y}" width="${size}" height="${size}" rx="5" fill="${t.lime}"/>`); }
     for (let k = 0; k < r.accepted; k++) { const c = at(r.published + k); cells.push(`<rect x="${c.x + 0.75}" y="${c.y + 0.75}" width="${size - 1.5}" height="${size - 1.5}" rx="5" fill="${t.panel}" stroke="${t.lime}" stroke-width="1.5"/>`); }
-    for (let k = 0; k < (r.filed ?? 0); k++) { const c = at(k); cells.push(`<rect x="${c.x}" y="${c.y}" width="${size}" height="${size}" rx="5" fill="${t.line}"/>`); }
+    for (let k = 0; k < (r.filed ?? 0); k++) { const c = at(k); cells.push(`<rect x="${c.x}" y="${c.y}" width="${g.cell}" height="${g.cell}" rx="3" fill="${t.line}"/>`); }
     const note = r.filed ? (r.note ?? `${r.filed}`) : [r.published && `${r.published} published`, r.accepted && `${r.accepted} accepted`].filter(Boolean).join(' · ');
     const end = at(total - 1);
-    return `<text x="380" y="${y + 16}" font-family="${FONT}" font-size="15" font-weight="${r.filed ? 400 : 600}" fill="${r.filed ? t.sec : t.ink}">${esc(r.label)}</text>${cells.join('')}<text x="${end.x + size + 8}" y="${end.y + 16}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text>`;
+    return `<text x="380" y="${y + 16}" font-family="${FONT}" font-size="15" font-weight="${r.filed ? 400 : 600}" fill="${r.filed ? t.sec : t.ink}">${esc(r.label)}</text>${cells.join('')}<text x="${end.x + g.cell + 8}" y="${end.y + (r.filed ? 10 : 16)}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(note)}</text>`;
   }).join('\n');
   const weeksTop = Math.max(cursor, top + 230) + 40;
   const h = weeksTop + 196;
