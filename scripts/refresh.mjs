@@ -164,7 +164,7 @@ try {
 } catch {
   console.warn('npm badge not read: keeping the file as it is');
 }
-// Security advisories that credit this account (2026-11-03). The counts of unpublished ones are hand-kept in the
+// Security advisories that credit this account (2026-11-03). The counts of unpublished ones are kept in the
 // security repository (counts only, a project named only once its hall of fame lists it); published ones are read live.
 const securityData = await (await fetch('https://raw.githubusercontent.com/hey-research-lab/security/main/data/advisories.json', { headers: { 'user-agent': headers['user-agent'] } })).json();
 if (!Number.isInteger(securityData?.filed?.advisories) || !Number.isInteger(securityData?.acceptedOrPublished?.total)) throw new Error('security data/advisories.json did not parse');

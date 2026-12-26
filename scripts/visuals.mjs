@@ -294,7 +294,8 @@ export function creditedAdvisories({ hand, published }, theme, now = new Date())
     return { label: p.project, published: live, accepted: Math.max(p.count - live, 0) };
   });
   // Accepted but not yet public: a count only, never a project (2026-12-03).
-  if (hand.acceptedOrPublished.unnamed) rows.push({ label: 'Accepted, not yet public', published: 0, accepted: hand.acceptedOrPublished.unnamed });
+  const awaiting = hand.states?.acceptedNotPublished ?? hand.acceptedOrPublished.unnamed;
+  if (awaiting) rows.push({ label: 'Accepted, not yet public', published: 0, accepted: awaiting });
   const acceptedOrPublished = Math.max(hand.acceptedOrPublished.total, rows.reduce((s, r) => s + r.published + r.accepted, 0));
   // The rest of what we filed, by its state on GitHub (data/advisories.json's states); without them, one row as before.
   const st = hand.states;
