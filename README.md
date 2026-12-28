@@ -135,8 +135,8 @@ it links to: a commit, a transaction or a package version when anyone can check 
 
 ## Security
 
-When we find something that could put funds at risk, it goes to the team privately first, through their own channel. We
-publish nothing until the team has fixed it. How we report: [github.com/hey-research-lab/security](https://github.com/hey-research-lab/security).
+When we find something that could put funds at risk, it goes to the team privately first, through their own channel. No
+exploit detail goes public before a fix ships. How we report: [github.com/hey-research-lab/security](https://github.com/hey-research-lab/security).
 
 <p>
 <a href="https://github.com/hey-research-lab/security">
@@ -497,5 +497,5 @@ Small, well-described issues are labelled
 [good first issue](https://github.com/search?q=user%3Ahey-research-lab+label%3A%22good+first+issue%22+state%3Aopen&type=issues).
 Found a security issue in one of our repositories? Write to hi@heyresearch.xyz or [x.com/HeyResearch](https://x.com/HeyResearch).
 
-<p align="center"><sub>Community-run by HEY Research Lab · not affiliated with or endorsed by Robinhood, Base, Coinbase, the Ethereum Foundation, BNB Chain, Binance, the Solana Foundation, Solana Labs, the Algorand Foundation, Kinetiq, Uniswap Labs, Hugging Face, NEAR, Google, Mozilla or any other project named here · a HEY badge is verified from
-public evidence, not a Robinhood certification · not investment advice.</sub></p>
+<p align="center"><sub>Community-run by HEY Research Lab · not affiliated with or endorsed by Robinhood, Base, Coinbase, the Ethereum Foundation, BNB Chain, Binance, the Solana Foundation, Solana Labs, the Algorand Foundation, Kinetiq, Uniswap Labs, Hugging Face, NEAR, Google, Mozilla or any other project named here · a HEY badge rests on
+public evidence and is not a Robinhood certification · not investment advice.</sub></p>
