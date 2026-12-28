@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { agentCard, agentsChart, baseLive, chains, constellation, creditedAdvisories, fixesMap, fixesTimeline, hero, launchesVsBuilders, launchpads, shipTicker, THEMES, validator } from './visuals.mjs';
+import { builtOn, chainsPhone, heroPhone, how, howPhone, statsPhone, teams } from './visuals-dec.mjs';
 
 const ACCOUNT = 'hey-research-lab';
 const HEY = 'https://heyresearch.xyz';
@@ -78,27 +79,30 @@ const n = (v) => v.toLocaleString('en-US');
 const today = new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------- the stats card
+// The figures, once: the wide card and the phone card draw the same ones. The third marks the ones drawn in lime.
+const statTiles = () => [
+  [n(records), 'Robinhood Chain projects and tokens on record'],
+  [n(pages), 'project pages on Robinhood Chain, each claim with its source'],
+  [n(builders), 'Verified Builders on Robinhood Chain', true],
+  // Base, counted on its own and never added to Robinhood Chain's figures (2026-12-03).
+  [baseChain ? n(baseChain.verifiedBuilders) : 'not read', baseChain ? `Verified Builders on Base, of ${n(baseChain.published)} Base pages` : 'Verified Builders on Base'],
+  [n(prs.length), `fixes sent upstream, ${n(merged.length)} merged by their teams`],
+  [n(publishedAdvisories.length), 'security advisories teams published with our credit'],
+];
 function card(theme) {
+  const tiles = statTiles();
   // The same palette as every other picture on this profile (2026-11-01): HEY's ground, panels and lime.
   const t = { ...THEMES[theme], green: THEMES[theme].lime };
-  const tiles = [
-    [n(records), 'Robinhood Chain projects and tokens on record'],
-    [n(pages), 'Robinhood Chain project pages, each claim with its source'],
-    [n(builders), 'Verified Builders on Robinhood Chain'],
-    // Base, counted on its own and never added to Robinhood Chain's figures (2026-12-03).
-    [baseChain ? n(baseChain.verifiedBuilders) : 'not read', baseChain ? `Verified Builders on Base, of ${n(baseChain.published)} Base pages` : 'Verified Builders on Base'],
-    [n(prs.length), `fixes sent upstream, ${n(merged.length)} merged by their teams`],
-  ];
-  const w = 1200, h = 170, gap = 14, tw = (w - 48 - gap * (tiles.length - 1)) / tiles.length;
+  const w = 1200, h = 188, gap = 12, tw = (w - 48 - gap * (tiles.length - 1)) / tiles.length;
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const body = tiles.map(([value, label], i) => {
     const x = 24 + i * (tw + gap);
     const words = label.split(' ');
     const lines = [''];
-    for (const word of words) (lines[lines.length - 1] + ' ' + word).trim().length > 26 ? lines.push(word) : (lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + word).trim());
+    for (const word of words) (lines[lines.length - 1] + ' ' + word).trim().length > 22 ? lines.push(word) : (lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + word).trim());
     return `<g><rect x="${x}" y="24" width="${tw}" height="${h - 48}" rx="10" fill="${t.panel}" stroke="${t.line}"/>
-<text x="${x + 18}" y="72" font-size="34" font-weight="700" fill="${i === 2 ? t.green : i === 3 ? t.baseText : t.ink}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" letter-spacing="-1">${esc(value)}</text>
-${lines.map((line, j) => `<text x="${x + 18}" y="${98 + j * 17}" font-size="13" fill="${t.sec}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">${esc(line)}</text>`).join('\n')}</g>`;
+<text x="${x + 16}" y="70" font-size="32" font-weight="700" fill="${i === 2 ? t.green : i === 3 ? t.baseText : t.ink}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" letter-spacing="-1">${esc(value)}</text>
+${lines.map((line, j) => `<text x="${x + 16}" y="${96 + j * 17}" font-size="13" fill="${t.sec}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">${esc(line)}</text>`).join('\n')}</g>`;
   }).join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="HEY Research Lab in numbers">
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
@@ -203,7 +207,9 @@ try {
   console.warn(`Base not read (${error.message}): keeping the README line as it is`);
 }
 const chainOf = (id) => (Array.isArray(baseChains) ? baseChains.find((c) => c.chainId === id && Number.isInteger(c.published) && Number.isInteger(c.verifiedBuilders)) : undefined);
-const homeChain = chainOf(4663);
+// One number for Robinhood Chain's Verified Builders everywhere on the page (2026-12-28): the count on that chain alone, as
+// the website's homepage shows it. The listing's own byChain also counts pages whose badge is held on another chain.
+const homeChain = chainOf(4663) && { ...chainOf(4663), published: pages, verifiedBuilders: builders };
 const baseChain = chainOf(8453);
 // The chains public on the website since 6–7 Dec 2026 (2026-12-07): Ethereum, BNB Smart Chain and Elysium from the same
 // catalogue.byChain (the API reads all three since 11 Dec 2026), else from the chain page's own
@@ -231,6 +237,19 @@ const elysiumChain = chainOf(99901) ?? (await chainFromPage('elysium', 99901, 'E
 // by hand. Counted on their own and never added; a page that does not say draws "not read".
 const solanaChain = await chainFromPage('solana', 792703809, 'Solana');
 const algorandChain = await chainFromPage('algorand', 4160, 'Algorand');
+// Arbitrum One (2026-12-28): a first preview on the website, a list checked by hand with no status, score or badge. The
+// page's own count and check date; when the page stops saying either, the preview leaves the pictures.
+let arbitrumPreview = null;
+try {
+  const page = (await (await heyFetch(`${HEY}/arbitrum`)).text()).replace(/<!--[\s\S]*?-->/g, '');
+  const total = Number(page.match(/Showing 1[–-]\d+ of (\d+)\s+Arbitrum One builders/)?.[1]);
+  const checked = page.match(/checked by hand on (\d{1,2} [A-Z][a-z]{2} \d{4})/)?.[1];
+  if (Number.isInteger(total) && total > 0 && checked) arbitrumPreview = { total, checked };
+} catch {}
+if (!arbitrumPreview) console.warn('Arbitrum One preview not read: leaving it out');
+// The teams that fixed what we reported, as the security repository's hall of fame lists them (public, kept by hand).
+const hall = (await (await fetch('https://raw.githubusercontent.com/hey-research-lab/security/main/data/hall-of-fame.json', { headers: { 'user-agent': headers['user-agent'] } })).json()).teams;
+if (!Array.isArray(hall) || !hall.length || !hall.every((x) => x.team && x.timeToFix)) throw new Error('security data/hall-of-fame.json did not parse');
 // How many launchpads the Token Passport credits for the Launched stamp (2026-12-01). The page feeds no API, so this
 // counts the partner links of its "launched" kind; a page that does not say leaves the number out of the picture.
 let launchpadsCredited;
@@ -265,25 +284,37 @@ if (!builtWith.length) console.warn('Built with HEY not read: keeping the README
 
 // The chains' own marks (2026-12-03), as heyresearch.xyz's chain switcher draws them (apps/web/public/brand/chains), kept
 // unmodified in assets/chains and carried inside the picture as data: URIs.
-const MARK_FILES = { robinhood: 'robinhood-chain.png', base: 'base.svg', ethereum: 'ethereum.svg', bnb: 'bnb-chain.png', solana: 'solana.png', elysium: 'elysium.png', algorand: 'algorand.png' };
+const MARK_FILES = { robinhood: 'robinhood-chain.png', base: 'base.svg', ethereum: 'ethereum.svg', bnb: 'bnb-chain.png', solana: 'solana.png', elysium: 'elysium.png', algorand: 'algorand.png', arbitrum: 'arbitrum.png' };
 const chainMarks = Object.fromEntries(Object.entries(MARK_FILES).map(([key, file]) => [key, `data:${file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'};base64,${readFileSync(`assets/chains/${file}`).toString('base64')}`]));
 
 writeFileSync('assets/stats-light.svg', card('light'));
 writeFileSync('assets/stats-dark.svg', card('dark'));
 for (const theme of ['light', 'dark']) {
-  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain, ethereumChain, bnbChain, elysiumChain, solanaChain, algorandChain].filter(Boolean), marks: chainMarks }, theme));
+  if (homeChain && baseChain) writeFileSync(`assets/chains-${theme}.svg`, chains({ byChain: [homeChain, baseChain, ethereumChain, bnbChain, elysiumChain, solanaChain, algorandChain].filter(Boolean), marks: chainMarks, preview: arbitrumPreview }, theme));
   writeFileSync(`assets/advisories-${theme}.svg`, creditedAdvisories({ hand: securityData, published: publishedAdvisories }, theme));
-  writeFileSync(`assets/chain-${theme}.svg`, constellation(building, theme));
+  writeFileSync(`assets/chain-${theme}.svg`, constellation(building, theme, Date.now(), week));
   writeFileSync(`assets/ships-${theme}.svg`, shipTicker(week, theme));
   writeFileSync(`assets/fixes-${theme}.svg`, fixesMap(prs, repoOf, theme));
   writeFileSync(`assets/launches-${theme}.svg`, launchesVsBuilders(chain, theme));
   writeFileSync(`assets/agents-${theme}.svg`, agentsChart(agentStats, theme));
   writeFileSync(`assets/fixes-timeline-${theme}.svg`, fixesTimeline(prs, theme));
   writeFileSync(`assets/agent-${theme}.svg`, agentCard(theme));
-  writeFileSync(`assets/hero-${theme}.svg`, hero({ chain, builders, pages, baseChain }, theme));
+  writeFileSync(`assets/hero-${theme}.svg`, hero({ chain, builders, pages, baseChain, preview: arbitrumPreview }, theme));
   writeFileSync(`assets/base-${theme}.svg`, baseLive({ byChain: [homeChain, baseChain].filter(Boolean), items: baseItems, total: baseTotal }, theme));
   writeFileSync(`assets/launchpads-${theme}.svg`, launchpads({ pads: PADS, factories, credited: launchpadsCredited }, theme));
   writeFileSync(`assets/validator-${theme}.svg`, validator(agentStats, theme));
+  writeFileSync(`assets/how-${theme}.svg`, how(theme));
+  writeFileSync(`assets/teams-${theme}.svg`, teams(hall, theme));
+  if (builtWith.length) writeFileSync(`assets/built-${theme}.svg`, builtOn(builtWith, theme));
+  // What a phone is served instead: the same figures, drawn to be read at 300 px.
+  writeFileSync(`assets/hero-phone-${theme}.svg`, heroPhone({ chain, builders }, theme));
+  writeFileSync(`assets/stats-phone-${theme}.svg`, statsPhone(statTiles(), theme));
+  writeFileSync(`assets/how-phone-${theme}.svg`, howPhone(theme));
+  writeFileSync(`assets/teams-phone-${theme}.svg`, teams(hall, theme, true));
+  if (builtWith.length) writeFileSync(`assets/built-phone-${theme}.svg`, builtOn(builtWith, theme, true));
+  if (homeChain && baseChain) writeFileSync(`assets/chains-phone-${theme}.svg`, chainsPhone({
+    rows: [['robinhood', 'Robinhood Chain', homeChain], ['base', 'Base', baseChain], ['ethereum', 'Ethereum', ethereumChain], ['bnb', 'BNB Smart Chain', bnbChain], ['elysium', 'Elysium', elysiumChain], ['solana', 'Solana', solanaChain], ['algorand', 'Algorand', algorandChain]].map(([key, name, c]) => ({ key, name, published: c?.published, verifiedBuilders: c?.verifiedBuilders })),
+    marks: chainMarks, preview: arbitrumPreview }, theme));
 }
 
 // ---------------------------------------------------------------- the README's live sections
@@ -315,13 +346,10 @@ between('LISTED', listedLinks.length
   : '**Where HEY is listed:** none merged yet.');
 between('HOOKS', `Of the **${n(hooksAggregate.seen)} hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **${n(hooksAggregate.listed)}** are tied to **${n(hooksAggregate.listedProjects)} published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](${HEY}/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>`);
 if (mcpVersion) between('MCP', `It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/${encodeURIComponent(MCP_NAME)}/versions/latest) as \`${MCP_NAME}\`, version ${mcpVersion}, and on [mcptry](https://mcptry.com/servers/${MCP_NAME}).`);
-if (homeChain && baseChain) between('BASE', `**${n(baseChain.published)} project pages on Base, ${n(baseChain.verifiedBuilders)} of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's ${n(homeChain.published)} pages and ${n(homeChain.verifiedBuilders)} Verified Builders. `
-  + 'Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. '
-  + 'The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. '
-  + `**[heyresearch.xyz/base](${HEY}/base)** · <sub>refreshed daily</sub>`);
+if (homeChain && baseChain) between('BASE', `**${n(baseChain.published)} project pages on Base, ${n(baseChain.verifiedBuilders)} of them Verified Builders on Base.** Same rules as every page, no price or valuation: HEY measures no market on Base yet. **[heyresearch.xyz/base](${HEY}/base)** · <sub>refreshed daily</sub>`);
 if (homeChain && baseChain) {
-  const line = (c, name) => `**${name}** ${c ? `${n(c.published)} pages, ${n(c.verifiedBuilders)} Verified Builders on ${name}` : 'not read'}`;
-  between('CHAINS', `${[line(homeChain, 'Robinhood Chain'), line(baseChain, 'Base'), line(ethereumChain, 'Ethereum'), line(bnbChain, 'BNB Smart Chain'), line(elysiumChain, 'Elysium')].join(' · ')} · on the website only, every page checked by hand: ${[line(solanaChain, 'Solana'), line(algorandChain, 'Algorand')].join(' · ')}. Each chain counted on its own, never added · <sub>refreshed daily</sub>`);
+  const line = (c, name) => `**${name}** ${c ? `${n(c.published)} pages, ${n(c.verifiedBuilders)} Verified Builders` : 'not read'}`;
+  between('CHAINS', `${[line(homeChain, 'Robinhood Chain'), line(baseChain, 'Base'), line(ethereumChain, 'Ethereum'), line(bnbChain, 'BNB Smart Chain'), line(elysiumChain, 'Elysium')].join(' · ')} · on the website only, every page checked by hand: ${[line(solanaChain, 'Solana'), line(algorandChain, 'Algorand')].join(' · ')}. ${arbitrumPreview ? ` First preview, no status, score or badge: **Arbitrum One** ${n(arbitrumPreview.total)} builders, checked by hand on ${arbitrumPreview.checked}.` : ''} Each chain counted on its own, never added · <sub>refreshed daily</sub>`);
 }
 if (builtWith.length) between('BUILTWITH', [
   '| Product | Using HEY since | On HEY |',
@@ -345,4 +373,4 @@ if (builtWith.length) between('BUILTWITH', [
   }
 }
 writeFileSync('README.md', readme);
-console.log(`eth=${ethereumChain ? `${ethereumChain.published}/${ethereumChain.verifiedBuilders}` : 'not read'} bsc=${bnbChain ? `${bnbChain.published}/${bnbChain.verifiedBuilders}` : 'not read'} elysium=${elysiumChain ? `${elysiumChain.published}/${elysiumChain.verifiedBuilders}` : 'not read'} base=${baseChain ? `${baseChain.published}/${baseChain.verifiedBuilders}` : 'not read'} home=${homeChain ? `${homeChain.published}/${homeChain.verifiedBuilders}` : 'not read'} baseItems=${baseItems?.length ?? 'not read'} passportPads=${launchpadsCredited ?? 'not read'} launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);
+console.log(`arbitrum=${arbitrumPreview ? `${arbitrumPreview.total} on ${arbitrumPreview.checked}` : 'not read'} hall=${hall.length} eth=${ethereumChain ? `${ethereumChain.published}/${ethereumChain.verifiedBuilders}` : 'not read'} bsc=${bnbChain ? `${bnbChain.published}/${bnbChain.verifiedBuilders}` : 'not read'} elysium=${elysiumChain ? `${elysiumChain.published}/${elysiumChain.verifiedBuilders}` : 'not read'} base=${baseChain ? `${baseChain.published}/${baseChain.verifiedBuilders}` : 'not read'} home=${homeChain ? `${homeChain.published}/${homeChain.verifiedBuilders}` : 'not read'} baseItems=${baseItems?.length ?? 'not read'} passportPads=${launchpadsCredited ?? 'not read'} launchpads=${PADS.map((p) => `${p.key}:${p.pages ?? 'not read'}`).join(',')} factories=${factories ?? 'not read'} hooks=${hooksAggregate.listed}/${hooksAggregate.seen} mcp=${mcpVersion ?? 'not read'} advisories=${publishedAdvisories.length} prs=${prs.length} repos=${repos.size} merged=${merged.length} listings=${allPrs.length - prs.length} listed=${listedIn.length} pages=${pages} builders=${builders} records=${records}`);

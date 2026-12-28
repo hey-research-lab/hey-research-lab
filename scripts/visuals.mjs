@@ -18,7 +18,7 @@ const brand = (s) => String(s).replace(/\bHey(?= Research Lab\b)/g, 'HEY');
 const REDUCED = '@media (prefers-reduced-motion: reduce){*{animation:none!important}}';
 
 /** Every shipping or active project as a star; the newest ship at the centre, last week's ships lit. */
-export function constellation(projects, theme, now = Date.now()) {
+export function constellation(projects, theme, now = Date.now(), week7 = null) {
   const t = THEMES[theme];
   const w = 1200, h = 520, cx = 600, cy = 250, R = 225;
   const sorted = [...projects].sort((a, b) => (b.lastShippedAt ?? '').localeCompare(a.lastShippedAt ?? ''));
@@ -45,6 +45,7 @@ export function constellation(projects, theme, now = Date.now()) {
 <text x="40" y="160" font-family="${FONT}" font-size="15" fill="${t.sec}">${n(sorted.length)} projects HEY reads as</text>
 <text x="40" y="180" font-family="${FONT}" font-size="15" fill="${t.sec}">shipping or active, newest ship</text>
 <text x="40" y="200" font-family="${FONT}" font-size="15" fill="${t.sec}">at the centre.</text>
+${[[week7?.shipped?.projects, 'projects shipped this week'], [week7?.shipped?.ships, 'ships, each with its source'], [week7?.newBuilders?.total, 'new Verified Builders'], [week7?.backToShipping?.total, 'back to shipping']].filter(([v]) => Number.isInteger(v)).map(([v, l], i) => `<text x="${w - 40}" y="${86 + i * 92}" text-anchor="end" font-family="${FONT}" font-size="36" font-weight="700" letter-spacing="-1" fill="${i === 0 ? t.lime : t.ink}">${n(v)}</text><text x="${w - 40}" y="${110 + i * 92}" text-anchor="end" font-family="${FONT}" font-size="15" fill="${t.sec}">${esc(l)}</text>`).join('')}
 <circle cx="48" cy="${h - 52}" r="4" fill="${t.lime}"/><text x="60" y="${h - 47}" font-family="${FONT}" font-size="13" fill="${t.sec}">shipped in the last 7 days</text>
 <circle cx="48" cy="${h - 30}" r="3" fill="${t.faint}"/><text x="60" y="${h - 25}" font-family="${FONT}" font-size="13" fill="${t.sec}">shipped earlier, still active</text>
 <text x="${w - 40}" y="${h - 25}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">heyresearch.xyz · every ship with its source</text>
@@ -160,14 +161,14 @@ export function launchesVsBuilders(chain, theme) {
     return `<text x="${left}" y="${panel.top - 16}" font-family="${FONT}" font-size="15" font-weight="600" fill="${t.ink}">${esc(panel.label)}</text>${grid}${bars}`;
   }).join('');
   const labels = days.map((d, i) => (i % 2 === 0 || i === days.length - 1 ? `<text x="${(left + i * bw + bw / 2).toFixed(1)}" y="${h - 46}" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${t.sec}">${esc(shortDay(d.day))}</text>` : '')).join('');
-  const first = days[0], last = days.at(-2) ?? days.at(-1);
+  const first = days[0], launched = days.slice(0, -1).reduce((sum, d) => sum + (d.launches ?? 0), 0);
   const builders = days.slice(0, -1).map((d) => d.buildersShipping);
   const range = builders.length ? `${Math.min(...builders)} to ${Math.max(...builders)}` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`Token launches a day and builders who shipped a day on Robinhood Chain, ${first?.day} to ${days.at(-1)?.day}`)}">
 <style>.b{transform-box:fill-box;transform-origin:bottom;animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleY(0)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
 <text x="40" y="44" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${t.lime}">THE LAST 14 DAYS ON ROBINHOOD CHAIN</text>
-<text x="${w - 40}" y="44" text-anchor="end" font-family="${FONT}" font-size="14" fill="${t.sec}">${esc(`Launches went from ${compact(first?.launches ?? 0)} to ${compact(last?.launches ?? 0)} a day. ${range} builders still shipped every day.`)}</text>
+<text x="${w - 40}" y="44" text-anchor="end" font-family="${FONT}" font-size="14" fill="${t.sec}">${esc(`${compact(launched)} token launches in ${days.length - 1} full days. ${range} builders shipped on each of them.`)}</text>
 ${parts}
 ${labels}
 <text x="40" y="${h - 20}" font-family="${MONO}" font-size="12" fill="${t.sec}">Today's bars are lighter: the day is still being read. Source: heyresearch.xyz/api/chain</text>
@@ -377,14 +378,14 @@ ${weekBars}
  * Under the line, the seven chains as HEY stages them: Robinhood Chain, then Base, Ethereum, BNB Smart Chain and Elysium
  * (website, API and MCP), then Solana and Algorand on a second row (website only). Complete at rest: the squares only rise in.
  */
-export function hero({ chain, builders, pages, baseChain }, theme) {
+export function hero({ chain, builders, pages, baseChain, preview }, theme) {
   const t = THEMES[theme];
   const w = 1200, h = 424;
   const days = (chain.days ?? []).filter((d) => Number.isFinite(d.buildersShipping)).slice(-14);
   const today = days.at(-1)?.day;
-  const per = 5, base = 286;
+  const per = 5, base = 332;
   const rowsMax = Math.max(1, ...days.map((d) => Math.ceil(d.buildersShipping / per)));
-  const colW = Math.max(12, Math.min(20, Math.floor(186 / rowsMax))), gap = colW >= 16 ? 5 : 4, size = colW - gap;
+  const colW = Math.max(8, Math.min(20, Math.floor(224 / rowsMax))), gap = colW >= 16 ? 5 : colW >= 12 ? 4 : 3, size = colW - gap;
   const gridRight = w - 56, gridLeft = gridRight - days.length * colW + gap;
   const cols = days.map((d, i) => {
     const count = Math.ceil(d.buildersShipping / per);
@@ -409,19 +410,20 @@ export function hero({ chain, builders, pages, baseChain }, theme) {
   const homeSub = ` · home · ${n(builders)} Verified Builders`;
   const homeW = 24 + 'Robinhood Chain'.length * 8.6 + homeSub.length * 7.2 + 16;
   const baseLine = Number.isFinite(baseChain?.verifiedBuilders) ? `${n(baseChain.verifiedBuilders)} Verified Builders on Base` : null;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain — every ship with its source. Live on Robinhood Chain, Base, Ethereum, BNB Smart Chain and Elysium; Solana and Algorand on the website only. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages.${baseLine ? ` ${baseLine}.` : ''} Each chain is counted on its own.`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`HEY Research Lab: the public record of building onchain, every ship with its source. Live on Robinhood Chain, Base, Ethereum, BNB Smart Chain and Elysium; Solana and Algorand on the website only${preview ? '; a first preview of Arbitrum One' : ''}. Robinhood Chain, home: ${n(builders)} Verified Builders, ${n(pages)} project pages.${baseLine ? ` ${baseLine}.` : ''} Each chain is counted on its own.`)}">
 <style>.q{transform-box:fill-box;transform-origin:bottom;animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:scaleY(.2)}}.k{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="16" fill="${t.bg}"/>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="15.5" fill="none" stroke="${t.line}"/>
 <rect x="48" y="50" width="14" height="14" rx="3" fill="${t.lime}"/>
 <text x="72" y="63" font-family="${MONO}" font-size="14" letter-spacing="3" fill="${t.ink}">HEY RESEARCH LAB<tspan class="k" fill="${t.lime}"> _</tspan></text>
 <text x="48" y="128" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">The public record of building</text>
-<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.lime}">onchain<tspan fill="${t.ink}"> — every ship</tspan></text>
+<text x="48" y="184" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.lime}">onchain<tspan fill="${t.ink}">, every ship</tspan></text>
 <text x="48" y="240" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">with its source.</text>
 <text x="48" y="278" font-family="${FONT}" font-size="17" fill="${t.sec}">${esc(`Price is context, never the verdict. Each chain counted on its own · free, no wallet.`)}</text>
 ${chip(48, 'Robinhood Chain', homeSub, t.lime, t.limeSoft)}
 ${chip(48 + homeW + 12, 'Also live', ' · Base · Ethereum · BNB Smart Chain · Elysium', t.sec, t.panel)}
 ${chip(48, 'Website only', ' · Solana · Algorand', t.sec, t.panel, 346)}
+${preview ? chip(48 + 24 + 'Website only'.length * 8.6 + ' · Solana · Algorand'.length * 7.2 + 16 + 12, 'First preview', ' · Arbitrum One', t.sec, t.panel, 346) : ''}
 <text x="${gridRight}" y="63" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="2" fill="${t.lime}">ROBINHOOD CHAIN · BUILDERS SHIPPING · 14 DAYS</text>
 <text x="${gridRight}" y="84" text-anchor="end" font-family="${FONT}" font-size="13" fill="${t.sec}">one square, five builders who shipped that day</text>
 <line x1="${gridLeft - 4}" x2="${gridRight + 4}" y1="${base + 4}" y2="${base + 4}" stroke="${t.line}"/>
@@ -580,7 +582,7 @@ export function baseLive({ byChain, items, total }, theme) {
     const y = 288 + i * 40;
     return `<g class="r" style="animation-delay:${(0.3 + i * 0.15).toFixed(2)}s"><rect x="${barX}" y="${y - 24}" width="${barW}" height="32" rx="8" fill="${t.panel}" stroke="${t.line}"/>
 <text x="${barX + 16}" y="${y - 3}" font-family="${FONT}" font-size="14" font-weight="600" fill="${t.ink}">${esc(clip(brand(p.name ?? ''), 22))}</text>
-<text x="${barX + 200}" y="${y - 3}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(clip(p.latestShip.title, 52))}</text>
+<text x="${barX + 200}" y="${y - 3}" font-family="${FONT}" font-size="13" fill="${t.sec}">${esc(clip(p.latestShip.title.replace(/^Code changes, week of \d{4}-\d{2}-\d{2} – (\d{4}-\d{2}-\d{2})$/, (_, end) => `Code changes, week to ${shortDay(end)}`), 52))}</text>
 <text x="${barX + barW - 14}" y="${y - 3}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc((p.latestShip.publishedAt ?? '').slice(0, 10))}</text></g>`;
   }).join('\n');
   const both = read ? items.filter((p) => p.alsoOnRobinhoodChain).length : null;
@@ -621,9 +623,9 @@ ${rows}
  * `marks` maps a chain key to a data: URI, so the picture carries its marks and loads nothing (GitHub serves an SVG
  * image without its external references).
  */
-export function chains({ byChain, marks }, theme) {
+export function chains({ byChain, marks, preview }, theme) {
   const t = THEMES[theme];
-  const w = 1200, h = 666;
+  const w = 1200, h = preview ? 762 : 666;
   const figure = (v) => (Number.isFinite(v) ? n(v) : 'not read');
   const chainOf = (id) => (byChain ?? []).find((c) => c.chainId === id);
   let clipN = 0;
@@ -634,7 +636,7 @@ export function chains({ byChain, marks }, theme) {
     if (!uri) return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size / 5}" fill="${t.line}"/>`;
     const id = `cm-${theme}-${clipN++}`;
     const r = (size / 5).toFixed(1);
-    if (key === 'ethereum' || key === 'algorand') {
+    if (key === 'ethereum' || key === 'algorand' || key === 'arbitrum') {
       const pad = Math.round(size * 0.12);
       return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" fill="#FFFFFF" stroke="${t.line}"/><image href="${uri}" x="${x + pad}" y="${y + pad}" width="${size - 2 * pad}" height="${size - 2 * pad}"/>`;
     }
@@ -674,7 +676,7 @@ ${markAt(key, x + 12, y + 10, 24)}
   const sol = chainOf(792703809);
   const alg = chainOf(4160);
   const said = (name, c) => `${name}, ${figure(c?.published)} pages and ${figure(c?.verifiedBuilders)} Verified Builders on ${name}`;
-  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. On the website only, every page checked by hand: ${said('Solana', sol)}; ${said('Algorand', alg)}. Independent of every chain named.`;
+  const label = `The chains HEY reads, each counted on its own and never added. Live and public: Robinhood Chain, home and every default, ${figure(home?.published)} published pages and ${figure(home?.verifiedBuilders)} Verified Builders; ${said('Base', base)}; ${said('Ethereum', eth)}; ${said('BNB Smart Chain', bnb)}; ${said('Elysium', ely)}. On the website only, every page checked by hand: ${said('Solana', sol)}; ${said('Algorand', alg)}.${preview ? ` A first preview, with no status, score or badge: ${n(preview.total)} builders on Arbitrum One, checked by hand on ${preview.checked}.` : ''} Independent of every chain named.`;
   const third = (1120 - 2 * 20) / 3;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <style>.c{animation:in .7s ease-out both}@keyframes in{from{opacity:.4;transform:translateY(4px)}}${REDUCED}</style>
@@ -691,6 +693,7 @@ ${small(ely, 'elysium', 'Elysium', 'beta · API chain=99901', 40 + 2 * (third + 
 ${heading(40, 462, 'ON THE WEBSITE ONLY · EVERY PAGE CHECKED BY HAND')}
 ${small(sol, 'solana', 'Solana', 'beta · public since 14 Dec 2026 · not in the API yet', 40, 474, 550)}
 ${small(alg, 'algorand', 'Algorand', 'beta · public since 13 Dec 2026 · not in the API yet', 610, 474, 550)}
+${preview ? `${heading(40, 646, 'FIRST PREVIEW · NO STATUS, SCORE OR BADGE YET')}${row('arbitrum', 'Arbitrum One', `${n(preview.total)} builders shipping there, checked by hand on ${preview.checked}`, 40, 658, 1120)}` : ''}
 <text x="40" y="${h - 24}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc('Independent: not affiliated with or endorsed by any chain, company or foundation named here · heyresearch.xyz')}</text>
 </svg>
 `;

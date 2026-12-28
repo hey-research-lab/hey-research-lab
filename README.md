@@ -1,132 +1,173 @@
+<p>
 <a href="https://heyresearch.xyz">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img alt="HEY Research Lab: the public record of building onchain — every ship with its source" src="assets/hero-light.svg" width="100%">
+    <img alt="HEY Research Lab: the public record of building onchain, every ship with its source" src="assets/hero-light.svg" width="100%">
   </picture>
 </a>
+</p>
 
 <p align="center">
   <a href="https://heyresearch.xyz"><img alt="Website" src="assets/badges/web-heyresearch-xyz.svg"></a>
   <a href="https://x.com/HeyResearch"><img alt="X" src="assets/badges/x-heyresearch.svg"></a>
+  <a href="https://t.me/HeyResearchLab"><img alt="Telegram" src="assets/badges/telegram.svg"></a>
   <a href="https://heyresearch.xyz/mcp"><img alt="MCP server" src="assets/badges/mcp-heyresearch-xyz-mcp.svg"></a>
   <a href="https://www.npmjs.com/package/@hey-research-lab/sdk"><img alt="npm" src="assets/badges/npm-sdk.svg"></a>
   <a href="https://heyresearch.xyz/data"><img alt="Open data" src="assets/badges/open-data-cc-by-4-0.svg"></a>
 </p>
 
 <p align="center">
-  <b>Reads</b> the code, releases and deployments of teams building onchain: live on Robinhood Chain, Base, Ethereum, BNB Smart Chain, Elysium, Solana and Algorand.<br>
-  <b>Answers</b> one question with evidence: who is still building, and what did they ship?<br>
-  <b>Links</b> every claim to its source. Price is context, never the verdict. Free, no wallet, nothing for sale.
+  HEY reads the code, releases and contracts of teams building onchain, and answers one question with evidence:<br>
+  <b>who is still building, and what did they ship?</b><br>
+  Every claim links to its source. Reading it is free and needs no wallet.
 </p>
 
 <p align="center">
+  <a href="#how-it-works">How it works</a> ·
   <a href="#the-chains-hey-reads">Chains</a> ·
-  <a href="#robinhood-chain-live">Robinhood Chain</a> ·
+  <a href="#this-week-on-robinhood-chain">This week</a> ·
   <a href="#base-live">Base</a> ·
-  <a href="#security-credits">Security</a> ·
-  <a href="#fixes-we-sent-upstream">Fixes upstream</a> ·
+  <a href="#security">Security</a> ·
+  <a href="#fixes-we-sent-upstream">Fixes</a> ·
   <a href="#built-on-hey">Built on HEY</a> ·
+  <a href="#for-agents">Agents</a> ·
   <a href="#use-it">Use it</a>
 </p>
 
+<p>
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stats-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/stats-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <img alt="HEY Research Lab in numbers" src="assets/stats-light.svg" width="100%">
 </picture>
+</p>
+
+## How it works
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/how-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/how-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-dark.svg">
+  <img alt="How HEY reads a project: it reads code and releases, packages, contracts and changelogs; keeps each ship with its source; says whether the team is shipping, active, quiet or dormant; and answers on the website, the API, the MCP server, the Telegram bot and HEY Check" src="assets/how-light.svg" width="100%">
+</picture>
+</p>
+
+<p>
+<a href="https://heyresearch.xyz">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/site/heyresearch-dark.webp">
+    <img alt="heyresearch.xyz in December 2026: the homepage, with Verified Builders and the builders who shipped in the last 7 days counted chain by chain, and the Base builders page on a phone" src="assets/site/heyresearch-light.webp" width="100%">
+  </picture>
+</a>
+</p>
+<p align="center"><sub>heyresearch.xyz in December 2026, in fourteen languages, on a computer and on a phone</sub></p>
 
 ## The chains HEY reads
 
+<p>
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/chains-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/chains-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/chains-dark.svg">
-  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default; Base, public since 28 November 2026; and Ethereum, BNB Smart Chain and Elysium, in beta. On the website only, every page checked by hand: Solana and Algorand" src="assets/chains-light.svg" width="100%">
+  <img alt="The chains HEY reads, each with its own mark and counted on its own. Live and public: Robinhood Chain, home and every default; Base; and Ethereum, BNB Smart Chain and Elysium, in beta. On the website only, every page checked by hand: Solana and Algorand. A first preview: Arbitrum One" src="assets/chains-light.svg" width="100%">
 </picture>
+</p>
 
-- **Live and public.** Robinhood Chain is home and every default. Base has been public since 28 November 2026;
-  Ethereum, BNB Smart Chain and Elysium joined it on the website in December 2026, in beta. Each chain has its own
-  pages and its own Verified Builders, published by the same gate, and the chains are never added together. The API and
-  the MCP server read Base (`chain=8453`), Ethereum (`chain=1`), BNB Smart Chain (`chain=56`) and Elysium
-  (`chain=99901`) when asked; every default stays Robinhood Chain. Pages: [Base](https://heyresearch.xyz/base),
-  [Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc) and
-  [Elysium](https://heyresearch.xyz/elysium).
-- **On the website only, every page checked by hand.** Algorand has been public on the website since 13 December 2026
-  and Solana since 14 December 2026, in beta. Their pages are published by the same gate, with their own Verified
-  Builders on each chain, and a moderator checked every published page by hand. The API and the MCP server do not read
-  either chain yet. Pages: [Solana](https://heyresearch.xyz/solana) and [Algorand](https://heyresearch.xyz/algorand).
+Robinhood Chain is home and every default. The API and the MCP server also read [Base](https://heyresearch.xyz/base),
+[Ethereum](https://heyresearch.xyz/ethereum), [BNB Smart Chain](https://heyresearch.xyz/bsc) and
+[Elysium](https://heyresearch.xyz/elysium) when a call names the chain. [Solana](https://heyresearch.xyz/solana) and
+[Algorand](https://heyresearch.xyz/algorand) are on the website only, and [Arbitrum One](https://heyresearch.xyz/arbitrum)
+is a first preview: a list checked by hand, with no status, score or badge yet.
+
+<details>
+<summary><b>The same figures as text</b></summary>
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 6,065 pages, 1,737 Verified Builders on Robinhood Chain · **Base** 493 pages, 147 Verified Builders on Base · **Ethereum** 289 pages, 87 Verified Builders on Ethereum · **BNB Smart Chain** 84 pages, 22 Verified Builders on BNB Smart Chain · **Elysium** 3 pages, 2 Verified Builders on Elysium · on the website only, every page checked by hand: **Solana** 44 pages, 31 Verified Builders on Solana · **Algorand** 8 pages, 7 Verified Builders on Algorand. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 6,075 pages, 1,740 Verified Builders · **Base** 493 pages, 147 Verified Builders · **Ethereum** 289 pages, 87 Verified Builders · **BNB Smart Chain** 85 pages, 22 Verified Builders · **Elysium** 3 pages, 2 Verified Builders · on the website only, every page checked by hand: **Solana** 45 pages, 32 Verified Builders · **Algorand** 8 pages, 7 Verified Builders.  First preview, no status, score or badge: **Arbitrum One** 50 builders, checked by hand on 22 Dec 2026. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
-<p>
-  <a href="https://heyresearch.xyz"><img alt="heyresearch.xyz on 16 December 2026: the homepage opens on all chains, with Verified Builders and the builders who shipped in the last 7 days for each of the seven chains, each counted on its own, and the projects shipping now" src="assets/site/home-2026-12-16.png" width="49%"></a>
-  <a href="https://heyresearch.xyz/algorand"><img alt="heyresearch.xyz/algorand on 16 December 2026: Algorand builders, counted on Algorand alone, on the website only, every page checked by hand" src="assets/site/algorand-2026-12-16.png" width="49%"></a>
-</p>
-<p align="center"><sub>heyresearch.xyz on 16 December 2026: the homepage, and the Algorand builders page</sub></p>
+</details>
 
 HEY is independent. No chain, company or foundation named here endorses or works with HEY, and HEY speaks for none of them.
 
-## Robinhood Chain, live
+## This week on Robinhood Chain
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/chain-dark.svg">
-  <img alt="Every Robinhood Chain project HEY reads as shipping or active, newest ship at the centre" src="assets/chain-light.svg" width="100%">
+  <img alt="Every Robinhood Chain project HEY reads as shipping or active, newest ship at the centre, beside the week in figures" src="assets/chain-light.svg" width="100%">
 </picture>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/launches-dark.svg">
   <img alt="Token launches a day against builders who shipped that day, the last 14 days" src="assets/launches-light.svg" width="100%">
 </picture>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ships-dark.svg">
   <img alt="This week's newest ships on Robinhood Chain, each with its source on heyresearch.xyz" src="assets/ships-light.svg" width="100%">
 </picture>
+</p>
 
-Redrawn every day from [heyresearch.xyz](https://heyresearch.xyz)'s public API. Browsing HEY needs no wallet, and nothing on it is for sale.
-
-Each ship from a changelog or feed says what it links to: "Links a commit", "Links a transaction" or "Links a package
-version" when it points at something anyone can check, and "Project's own word" when it does not.
+Redrawn every day from [heyresearch.xyz](https://heyresearch.xyz)'s public API. A ship from a changelog or feed says what
+it links to: a commit, a transaction or a package version when anyone can check it, and "Project's own word" when not.
 
 ## Base, live
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/base-dark.svg">
   <img alt="Base beside Robinhood Chain, each counted on its own: published pages and Verified Builders per chain, the activity status of every page on Base, and the newest Base ships" src="assets/base-light.svg" width="100%">
 </picture>
+</p>
 
 <!-- BASE:START -->
-**493 project pages on Base, 147 of them Verified Builders on Base**, counted on their own and never added to Robinhood Chain's 6,065 pages and 1,737 Verified Builders. Base has been public on HEY since 28 November 2026; Robinhood Chain stays home and every default. Each Base page carries its activity status, read by the same rules as every page, and its standing on Base. The API and the MCP server read Base when asked (`chain=8453`). HEY reads no market on Base yet, so no price or valuation is shown there. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
+**493 project pages on Base, 147 of them Verified Builders on Base.** Same rules as every page, no price or valuation: HEY measures no market on Base yet. **[heyresearch.xyz/base](https://heyresearch.xyz/base)** · <sub>refreshed daily</sub>
 <!-- BASE:END -->
 
-## Security credits
+## Security
 
-When we find something that could put funds at risk, it goes to the team privately first, through their own channel.
-We publish nothing until they do. How we report, and the teams that fixed what we found:
-[github.com/hey-research-lab/security](https://github.com/hey-research-lab/security).
+When we find something that could put funds at risk, it goes to the team privately first, through their own channel. We
+publish nothing until the team has fixed it. How we report: [github.com/hey-research-lab/security](https://github.com/hey-research-lab/security).
 
+<p>
 <a href="https://github.com/hey-research-lab/security">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hey-research-lab/security/main/assets/numbers-dark.svg">
     <img alt="Security work in numbers: private advisories filed and accepted, pull requests sent and merged, teams in the hall of fame" src="https://raw.githubusercontent.com/hey-research-lab/security/main/assets/numbers-light.svg" width="100%">
   </picture>
 </a>
+</p>
 
+<p>
 <a href="https://github.com/hey-research-lab/security/blob/main/HALL_OF_FAME.md">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hey-research-lab/security/main/assets/hall-dark.svg">
-    <img alt="Hall of fame: the teams that fixed what we reported and credited us, with how fast each fixed it" src="https://raw.githubusercontent.com/hey-research-lab/security/main/assets/hall-light.svg" width="100%">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/teams-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/teams-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/teams-dark.svg">
+    <img alt="The teams that fixed what we reported and said so in public, with how fast each one fixed it" src="assets/teams-light.svg" width="100%">
   </picture>
 </a>
-
-<a href="https://github.com/hey-research-lab/security">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/advisories-dark.svg">
-    <img alt="Security advisories that credit HEY Research Lab: filed privately on GitHub, accepted, and published with our credit, by week" src="assets/advisories-light.svg" width="100%">
-  </picture>
-</a>
+</p>
+<p align="center"><sub>What we reported to each team, and its credit: the <a href="https://github.com/hey-research-lab/security/blob/main/HALL_OF_FAME.md">hall of fame</a></sub></p>
 
 <details>
 <summary><b>Published advisories we found (53)</b></summary>
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/advisories-dark.svg">
+  <img alt="Security advisories that credit HEY Research Lab: filed privately on GitHub, accepted, and published with our credit, by week" src="assets/advisories-light.svg" width="100%">
+</picture>
+</p>
 
 | Project | Advisory | Severity | Our credit |
 | --- | --- | --- | --- |
@@ -204,35 +245,33 @@ We publish nothing until they do. How we report, and the teams that fixed what w
 </details>
 
 <!-- NOTPUBLIC:START -->
-Read on 27 December: of the 259 advisories we filed on GitHub across 124 projects, 6 are accepted and awaiting publication, 180 are still in triage,
-11 were closed by the team and 15 are no longer reachable. More than 160 other reports went by email,
+Read on 28 December: of the 270 advisories we filed on GitHub across 129 projects, 6 are accepted and awaiting publication, 190 are still in triage,
+12 were closed by the team and 15 are no longer reachable. More than 160 other reports went by email,
 direct message or a bounty programme. We name none of them until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
 
-Every HEY security review now ends with a crypto inventory: each place a project's contracts trust an elliptic-curve
-signature or key, and whether it can be rotated without a redeploy. Why, in r00k's post-quantum write-up:
-[the article](https://x.com/r00k0x/status/2128689660474069178) · [on X](https://x.com/HeyResearch/status/2128690658492006628).
-
-HEY Security Review covers projects on any chain: public code, a pinned commit, findings sent to the team privately first
-with a test, and a review, not an audit ([how it works](https://github.com/hey-research-lab/security#reviews)).
-Free review requests closed on 15 December 2026, and HEY Security Review is now a paid service: from $250 for a diff
-review, with one retest included. Paying in $HEY takes 25% off and starts now; USDC on Base and USDG on Robinhood Chain
-open on 1 January 2027 ([prices and how to pay](https://github.com/hey-research-lab/security#prices)). Each week HEY
-still picks one project for a free, one-time review. Maintain a repository? Turn on
-[private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository),
-and we report there.
+**Want your code read?** HEY Security Review covers projects on any chain: public code, a pinned commit, findings sent to
+you privately with a test for each, and one retest of your fixes. It is a review, not an audit. A diff review is $250, a
+small codebase $800, a full product $2,000, and paying in $HEY takes 25% off
+([prices and how to pay](https://github.com/hey-research-lab/security#prices)). Paying for one changes nothing HEY says
+about your project. Every review ends with a list of each place your contracts trust an elliptic-curve key, and whether
+it can be rotated without a redeploy ([why](https://x.com/r00k0x/status/2128689660474069178)).
 
 ## Fixes we sent upstream
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fixes-dark.svg">
   <img alt="One square per repository we sent a fix to: merged, open or closed" src="assets/fixes-light.svg" width="100%">
 </picture>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fixes-timeline-dark.svg">
   <img alt="Pull requests sent upstream and merged, day by day" src="assets/fixes-timeline-light.svg" width="100%">
 </picture>
+</p>
 
 <details>
 <summary><b>The latest fixes merged</b></summary>
@@ -260,10 +299,6 @@ Every fix, open, merged or closed: **[heyresearch.xyz/contributions](https://hey
 
 </details>
 
-<!-- LISTED:START -->
-**Where HEY is listed:** [punkpeye/awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/1769) · [AIAnytime/Awesome-MCP-Servers](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/330) · [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis/pull/1520) · [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers/pull/423) · [davepoon/buildwithclaude](https://github.com/davepoon/buildwithclaude/pull/563) · [collabnix/awesome-mcp-lists](https://github.com/collabnix/awesome-mcp-lists/pull/272) · [ahmet/awesome-web3](https://github.com/ahmet/awesome-web3/pull/863) · [awesomedata/apd-core](https://github.com/awesomedata/apd-core/pull/955) · [public-apis/public-apis](https://github.com/public-apis/public-apis/pull/8411) · [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers/pull/16368) · [SecretiveShell/Awesome-llms-txt](https://github.com/SecretiveShell/Awesome-llms-txt/pull/344). These are pull requests that add HEY to someone else's list or directory, so they are not counted as fixes.
-<!-- LISTED:END -->
-
 <details>
 <summary><b>Fixes teams shipped in their own commits</b></summary>
 
@@ -276,12 +311,33 @@ Some teams take a fix into their own commit instead of merging ours. These count
 
 </details>
 
-Merged one of our fixes and liked it? A shout-out on X helps a small team keep sending them: tag
-[x.com/HeyResearch](https://x.com/HeyResearch) and say what we fixed. That's the only thank-you we ask for.
+<details>
+<summary><b>Where HEY is listed</b></summary>
+
+<!-- LISTED:START -->
+**Where HEY is listed:** [punkpeye/awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/1769) · [AIAnytime/Awesome-MCP-Servers](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/330) · [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis/pull/1520) · [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers/pull/423) · [davepoon/buildwithclaude](https://github.com/davepoon/buildwithclaude/pull/563) · [collabnix/awesome-mcp-lists](https://github.com/collabnix/awesome-mcp-lists/pull/272) · [ahmet/awesome-web3](https://github.com/ahmet/awesome-web3/pull/863) · [awesomedata/apd-core](https://github.com/awesomedata/apd-core/pull/955) · [public-apis/public-apis](https://github.com/public-apis/public-apis/pull/8411) · [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers/pull/16368) · [SecretiveShell/Awesome-llms-txt](https://github.com/SecretiveShell/Awesome-llms-txt/pull/344). These are pull requests that add HEY to someone else's list or directory, so they are not counted as fixes.
+<!-- LISTED:END -->
+
+</details>
+
+Merged one of our fixes and liked it? Tag [x.com/HeyResearch](https://x.com/HeyResearch) and say what we fixed. It is the
+only thank-you we ask for.
 
 ## Built on HEY
 
-Products that read HEY's builder record and name themselves on their calls:
+<p>
+<a href="https://heyresearch.xyz/developers/built-with">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/built-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/built-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/built-dark.svg">
+    <img alt="Products that read HEY's builder record and name themselves on their calls, A to Z" src="assets/built-light.svg" width="100%">
+  </picture>
+</a>
+</p>
+
+<details>
+<summary><b>Each product, its site and its page on HEY</b></summary>
 
 <!-- BUILTWITH:START -->
 | Product | Using HEY since | On HEY |
@@ -307,6 +363,8 @@ Products that read HEY's builder record and name themselves on their calls:
 As listed on **[heyresearch.xyz/developers/built-with](https://heyresearch.xyz/developers/built-with)**, A to Z, a credit and never a ranking. "Using HEY since" is the oldest call HEY's request log still holds (it keeps 90 days) · <sub>refreshed daily</sub>
 <!-- BUILTWITH:END -->
 
+</details>
+
 <details>
 <summary><b>Teams that show HEY's record, and protocols whose facts HEY reads</b></summary>
 
@@ -329,14 +387,61 @@ What each does with HEY, A to Z:
 
 </details>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/launchpads-dark.svg">
   <img alt="Three launchpads whose launches HEY reads closely, A to Z: FOBO, Pons and Torch, with how many published project pages on HEY were launched on each, how many launchpads the Token Passport credits, and the launch factories HEY indexes" src="assets/launchpads-light.svg" width="100%">
 </picture>
+</p>
 
-Every token is credited to the launchpad that made it, in its [Token Passport](https://heyresearch.xyz/passport). Want builder context in your product? The API, the embed and the badge are free:
-[heyresearch.xyz/developers/partners](https://heyresearch.xyz/developers/partners). Running a protocol on Robinhood Chain
-with public on-chain data or a public API? Ask to join the [Token Passport](https://heyresearch.xyz/passport).
+Every token is credited to the launchpad that made it, in its [Token Passport](https://heyresearch.xyz/passport), and the
+builder list says "via Pons" or "via Torch" beside the project. Want builder context in your product? The API, the embed
+and the badge are free: [heyresearch.xyz/developers/partners](https://heyresearch.xyz/developers/partners).
+
+## For agents
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/agent-dark.svg">
+  <img alt="HEY as one agent on three chains, with its ERC-8004 ids, and what an agent gets free with no key: the MCP server, the A2A card, the public API and llms.txt" src="assets/agent-light.svg" width="100%">
+</picture>
+</p>
+
+```bash
+claude mcp add --transport http hey-research https://heyresearch.xyz/mcp
+```
+
+Fourteen read-only tools and no key. Ask who is still building, what changed this week, or who made a contract, and get
+the answer with its sources. The hosted server is a community connector in
+[Claude's Connectors Directory](https://claude.ai/directory/hey-research-lab). Skills and plugins for Claude Code,
+AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents).
+
+<!-- MCP:START -->
+It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.hey-research-lab%2Fhey-research/versions/latest) as `io.github.hey-research-lab/hey-research`, version 0.5.0, and on [mcptry](https://mcptry.com/servers/io.github.hey-research-lab/hey-research).
+<!-- MCP:END -->
+
+<details>
+<summary><b>Agents checking agents: HEY's ERC-8004 validator</b></summary>
+
+An agent can ask HEY to check one claim, that a project shipped in a given window. HEY answers on chain from the ships it
+counted ([how to ask](https://heyresearch.xyz/developers/agents#validate),
+[its first answer](https://robinhoodchain.blockscout.com/tx/0xc68dd9777f9b685ba39e3b746d02c0d48228fe720e3c6e8d97984315444806bc)).
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/validator-dark.svg">
+  <img alt="HEY's ERC-8004 validator: an agent asks about one claim, HEY checks the tie and answers on chain from its counted ships, with the requests read and answered on each chain" src="assets/validator-light.svg" width="100%">
+</picture>
+</p>
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/agents-dark.svg">
+  <img alt="AI agents registered on Robinhood Chain in the ERC-8004 Identity Registry, day by day" src="assets/agents-light.svg" width="100%">
+</picture>
+</p>
+
+</details>
 
 ## Use it
 
@@ -344,9 +449,6 @@ with public on-chain data or a public API? Ask to join the [Token Passport](http
 | --- | --- |
 | **Check a token** | [heyresearch.xyz](https://heyresearch.xyz) · `npx @hey-research-lab/check '$TICKER'` · [Telegram bot](https://t.me/HeyResearch_Bot) · [HEY Check](https://github.com/hey-research-lab/hey-check-extension), a browser extension that shows who is building behind a token on DEX Screener, Pons and Blockscout pages (Robinhood Chain and Base), on the [Chrome Web Store](https://chromewebstore.google.com/detail/hey-check/foohblfnmpnfgelgdmeihnpedhlembld) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/hey-check/) |
 | **API** | free, no key: `GET /api/v1/builder?chain=4663&token=0x…`, or `chain=8453` for Base, `1` for Ethereum, `56` for BNB Smart Chain, `99901` for Elysium; Robinhood Chain is the default · [docs](https://heyresearch.xyz/developers) · SDK: `npm i @hey-research-lab/sdk` |
-| **Agents (MCP)** | `heyresearch.xyz/mcp`, no key, stdio or HTTP, other chains on request with `chainId` (8453, 1, 56 or 99901) · skills and plugins for Claude Code, AgentKit, GOAT, Virtuals and ElizaOS: [developers/agents](https://heyresearch.xyz/developers/agents) |
-| **ERC-8004** | agent #8783 on Robinhood Chain (#56081 Ethereum, #1148006 Base), and a validator that answers one claim from counted ships: [how to ask](https://heyresearch.xyz/developers/agents#validate). It has answered its first shipping claim from a partner's agent on Robinhood Chain, restating the ships HEY counted ([the response](https://robinhoodchain.blockscout.com/tx/0xc68dd9777f9b685ba39e3b746d02c0d48228fe720e3c6e8d97984315444806bc)) |
-| **Proof of Ship** | an escrow that pays a builder only when HEY signs that it counted real ships: [Robinhood Chain ($WIF)](https://github.com/hey-research-lab/proof-of-ship) · [NEAR (USDC)](https://github.com/hey-research-lab/proof-of-ship-near) |
 | **Research Terminal** | a builder screener with saved views, a catalyst calendar with each lock's unlock date, who can change a project's contracts and whether an upgrade is queued in a timelock, Launch Check, a diligence pack PDF with every receipt, alerts to your own Telegram chat, and `=HEY()` in Google Sheets. Everything on the public site and its API stays free: [how access works](https://heyresearch.xyz/terminal/access) |
 | **For builders** | your page, a live [badge](https://heyresearch.xyz/badges), fixes sent as pull requests, security notes sent privately. None of it buys a place: what you ship decides |
 | **Open data** | daily snapshots, CC BY 4.0, no price or holder field: [heyresearch.xyz/data](https://heyresearch.xyz/data) · [Hugging Face](https://huggingface.co/datasets/heyresearch/robinhood-chain-builders) |
@@ -356,13 +458,8 @@ with public on-chain data or a public API? Ask to join the [Token Passport](http
   <a href="https://addons.mozilla.org/en-US/firefox/addon/hey-check/"><img alt="HEY Check: get the add-on for Firefox" src="assets/badges/firefox-add-ons.png" height="58"></a>
 </p>
 
-The hosted MCP server is listed as a community connector in [Claude's Connectors Directory](https://claude.ai/directory/hey-research-lab).
-<!-- MCP:START -->
-It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.hey-research-lab%2Fhey-research/versions/latest) as `io.github.hey-research-lab/hey-research`, version 0.5.0, and on [mcptry](https://mcptry.com/servers/io.github.hey-research-lab/hey-research).
-<!-- MCP:END -->
-
 <!-- HOOKS:START -->
-Of the **34,812 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,858 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
@@ -383,8 +480,8 @@ Of the **34,812 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 po
 | [hey-agentkit](https://github.com/hey-research-lab/hey-agentkit) · [hey-goat-plugin](https://github.com/hey-research-lab/hey-goat-plugin) · [hey-virtuals-plugin](https://github.com/hey-research-lab/hey-virtuals-plugin) · [plugin-hey-research](https://github.com/hey-research-lab/plugin-hey-research) | HEY's builder research as tools for Coinbase AgentKit, GOAT, Virtuals GAME and ElizaOS agents, each on npm |
 | [robinhood-chain-starter](https://github.com/hey-research-lab/robinhood-chain-starter) | A Foundry and viem starter for Robinhood Chain (4663): a contract, tests, deploy and Multicall3 read scripts |
 | [hey-data](https://github.com/hey-research-lab/hey-data) | Research snapshots of HEY's public builder records as NDJSON, the hooks file and the Hugging Face copy |
-| [proof-of-ship](https://github.com/hey-research-lab/proof-of-ship) | A $WIF bounty escrow on Robinhood Chain that pays a builder when HEY signs that it counted real ships |
-| [proof-of-ship-near](https://github.com/hey-research-lab/proof-of-ship-near) | The same escrow on NEAR, in USDC, verifying HEY's signature on chain with `ecrecover` |
+| [proof-of-ship](https://github.com/hey-research-lab/proof-of-ship) | Retired on 21 December 2026, kept as a record: a $WIF bounty escrow on Robinhood Chain that paid builders for counted ships |
+| [proof-of-ship-near](https://github.com/hey-research-lab/proof-of-ship-near) | Retired on 21 December 2026, kept as a record: the same escrow on NEAR, in USDC |
 | [hey-research-open](https://github.com/hey-research-lab/hey-research-open) | The open part of the platform: SDK, MCP server, scoring and source adapters |
 | [hey-embed](https://github.com/hey-research-lab/hey-embed) | A dependency-free `<hey-project>` web component, with a React wrapper, to embed a project's builder evidence |
 | [hey-telegram-bot](https://github.com/hey-research-lab/hey-telegram-bot) | A self-hostable, read-only Telegram bot for HEY lookups, powered only by the public API |
@@ -396,8 +493,6 @@ Of the **34,812 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 po
 
 </details>
 
-Every public repository, including data snapshots, embeds and agent-framework plugins:
-[github.com/hey-research-lab](https://github.com/hey-research-lab?tab=repositories&type=source).
 Small, well-described issues are labelled
 [good first issue](https://github.com/search?q=user%3Ahey-research-lab+label%3A%22good+first+issue%22+state%3Aopen&type=issues).
 Found a security issue in one of our repositories? Write to hi@heyresearch.xyz or [x.com/HeyResearch](https://x.com/HeyResearch).
