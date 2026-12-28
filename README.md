@@ -87,7 +87,7 @@ is a first preview: a list checked by hand, with no status, score or badge yet.
 <summary><b>The same figures as text</b></summary>
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 6,075 pages, 1,740 Verified Builders · **Base** 493 pages, 147 Verified Builders · **Ethereum** 289 pages, 87 Verified Builders · **BNB Smart Chain** 85 pages, 22 Verified Builders · **Elysium** 3 pages, 2 Verified Builders · on the website only, every page checked by hand: **Solana** 45 pages, 32 Verified Builders · **Algorand** 8 pages, 7 Verified Builders.  First preview, no status, score or badge: **Arbitrum One** 50 builders, checked by hand on 22 Dec 2026. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 6,076 pages, 1,737 Verified Builders · **Base** 493 pages, 147 Verified Builders · **Ethereum** 289 pages, 87 Verified Builders · **BNB Smart Chain** 85 pages, 22 Verified Builders · **Elysium** 3 pages, 2 Verified Builders · on the website only, every page checked by hand: **Solana** 45 pages, 32 Verified Builders · **Algorand** 8 pages, 7 Verified Builders.  First preview, no status, score or badge: **Arbitrum One** 50 builders, checked by hand on 22 Dec 2026. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 </details>
@@ -459,7 +459,7 @@ counted ([how to ask](https://heyresearch.xyz/developers/agents#validate),
 </p>
 
 <!-- HOOKS:START -->
-Of the **34,858 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,862 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **212** are tied to **95 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
