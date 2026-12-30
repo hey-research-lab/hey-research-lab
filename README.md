@@ -87,7 +87,7 @@ is a first preview: a list checked by hand, with no status, score or badge yet.
 <summary><b>The same figures as text</b></summary>
 
 <!-- CHAINS:START -->
-**Robinhood Chain** 6,086 pages, 1,745 Verified Builders · **Base** 494 pages, 147 Verified Builders · **Ethereum** 289 pages, 88 Verified Builders · **BNB Smart Chain** 85 pages, 22 Verified Builders · **Elysium** 4 pages, 2 Verified Builders · on the website only, every page checked by hand: **Solana** 45 pages, 32 Verified Builders · **Algorand** 8 pages, 7 Verified Builders.  First preview, no status, score or badge: **Arbitrum One** 50 builders, checked by hand on 22 Dec 2026. Each chain counted on its own, never added · <sub>refreshed daily</sub>
+**Robinhood Chain** 6,088 pages, 1,751 Verified Builders · **Base** 494 pages, 147 Verified Builders · **Ethereum** 291 pages, 90 Verified Builders · **BNB Smart Chain** 85 pages, 22 Verified Builders · **Elysium** 4 pages, 2 Verified Builders · on the website only, every page checked by hand: **Solana** 45 pages, 32 Verified Builders · **Algorand** 8 pages, 7 Verified Builders.  First preview, no status, score or badge: **Arbitrum One** 50 builders, checked by hand on 22 Dec 2026. Each chain counted on its own, never added · <sub>refreshed daily</sub>
 <!-- CHAINS:END -->
 
 </details>
@@ -245,8 +245,8 @@ exploit detail goes public before a fix ships. How we report: [github.com/hey-re
 </details>
 
 <!-- NOTPUBLIC:START -->
-Read on 28 December: of the 270 advisories we filed on GitHub across 129 projects, 6 are accepted and awaiting publication, 190 are still in triage,
-12 were closed by the team and 15 are no longer reachable. More than 160 other reports went by email,
+Read on 30 December: of the 302 advisories we filed on GitHub across 148 projects, 8 are accepted and awaiting publication, 213 are still in triage,
+19 were closed by the team and 15 are no longer reachable. More than 160 other reports went by email,
 direct message or a bounty programme. We name none of them until the team has fixed the issue and published it.
 <!-- NOTPUBLIC:END -->
 
@@ -459,7 +459,7 @@ counted ([how to ask](https://heyresearch.xyz/developers/agents#validate),
 </p>
 
 <!-- HOOKS:START -->
-Of the **34,912 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **208** are tied to **96 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
+Of the **34,970 hook contracts** HEY has seen in Robinhood Chain's Uniswap v4 pools, **208** are tied to **96 published projects**, each with the evidence that ties it: on chain, an address linked to the project, the project's factory, or HEY's review. **[heyresearch.xyz/integrations/uniswap/hooks](https://heyresearch.xyz/integrations/uniswap/hooks)** · <sub>refreshed daily</sub>
 <!-- HOOKS:END -->
 
 ## Open source
